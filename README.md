@@ -54,6 +54,19 @@ Cheese-ocr-V1是基于百度PPv6-small训练得来的专用于语言学内容进
 
 **未公开**：训练数据集、真书裁图、原书、转写标注及私人运行记录。开放的原始权重可用于继续研究，但本仓库不是包含全部历史数据和训练环境的一键重训包。
 
+## 哪些是百度飞桨原版，哪些是本项目的工作？
+
+感谢**百度飞桨（PaddlePaddle）及 PaddleOCR、PaddleX 团队和社区贡献者**。本项目基于他们公开的代码和模型开发，并非百度官方发布或联合开发。相关上游代码与下列官方模型卡均标注 Apache-2.0。
+
+| 部分 | 使用方式 |
+|:--|:--|
+| 文字识别器 | 以百度飞桨 [PP-OCRv6_small_rec](https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec) 为基础。**Cheese-ocr-V1 不是百度原版识别权重**：本项目扩充字典，针对国际音标、组合附标、声调和方言用字训练，加入时序修正头。正文和表格中的文字均由本项目的识别器读出。 |
+| 检测和方向 | 原版 [PP-OCRv6_small_det](https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det) 负责定位文字，原版 [PP-LCNet_x1_0_textline_ori](https://huggingface.co/PaddlePaddle/PP-LCNet_x1_0_textline_ori) 判断文字行是否倒置。CPU 快速文字路径使用由上述模型转换的 ONNX 图，转换没有重新训练。 |
+| 版面与表格 | 使用飞桨原版 [PP-DocLayout-L](https://huggingface.co/PaddlePaddle/PP-DocLayout-L)、[PP-LCNet_x1_0_table_cls](https://huggingface.co/PaddlePaddle/PP-LCNet_x1_0_table_cls)，以及 SLANeXt 和 RT-DETR-L 各自的有线、无线表模型，负责版面、表格结构与单元格，不负责读出文字。 |
+| 引擎源码与应用 | 随附 `ppocr.zip` 中的 253 个 Python 文件与上游提交逐文件一致。完整排版接入 PaddleX 的 PP-StructureV3；快速文字前后处理是在 PaddleX 代码基础上适配的。桌面界面、本机接口、校对与导出、设备调度和模型整合由本项目实现。 |
+
+[查看逐项上游来源、模型文件位置和原权重校验值](./UPSTREAM.md)。八套辅助模型的 Paddle 参数、推理图和配置已与官方发布文件逐一比对。
+
 ## 下载和使用
 
 [首版发布与详细操作步骤](https://github.com/Chunliang-Li/cheese-ocr/releases/tag/v1.0.0) · [文件校验值](https://github.com/Chunliang-Li/cheese-ocr/releases/download/v1.0.0/SHA256SUMS.txt)
@@ -125,6 +138,7 @@ Intel Core i5-12500H，16 GB 内存，静态 CPU 后端 6 线程。以下是引�
 
 - 项目作者：[Chunliang-Li](https://github.com/Chunliang-Li)，负责训练方向、数据整理与校对、问题解决方案和版本发布。
 - AI 协作贡献者：**DeepSeek** 与 **ChatGPT（OpenAI）**，协助训练、代码开发与问题排查。
+- 上游项目与致谢：**百度飞桨 PaddlePaddle、PaddleOCR、PaddleX 团队及社区贡献者**，提供基础模型、识别框架和文档解析组件。
 
 详见[贡献者名单及致谢](./CONTRIBUTORS.md)。
 

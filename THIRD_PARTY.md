@@ -17,6 +17,8 @@
 
 ## 识别引擎与其他依赖
 
+百度飞桨上游代码与模型的逐项对应、官方模型卡和八套未重新训练的辅助模型文件摘要见[上游来源清单](./UPSTREAM.md)。基础识别器与项目微调模型不能混用名称或校验值。
+
 - 上游 PP-OCR 系列、PaddleOCR、PaddlePaddle 与 PaddleX：保留原项目版权、模型配置和许可。此项目在基础识别器上扩展语言学字符、调整训练材料，加入时序头，并提供单视图读字、静态导出与桌面集成。相关声明位于 `app/engine/LICENSE-upstream.txt`、`LICENSE-PaddleOCR.txt` 和 `LICENSE-UNICODE.txt`；独立模型包也保留 `licenses/`。
 - Python、NumPy、OpenCV、ONNX Runtime、PDFium 等软件的许可各自适用。应用中 Python 库的元数据和许可还保存在 `app/ppsv3-env/Lib/site-packages/runtime.zip` 内，ONNX Runtime 声明见 `app/ppsv3-tables/static_cpu/runtime/onnxruntime/`。程序运行时直接读取 ZIP，请不要自行解开或删减。
 - GPU 包额外包含 NVIDIA CUDA Runtime、cuBLAS、cuDNN 的运行组件，许可文件在上述运行库 ZIP 内对应的 `nvidia_*.dist-info/licenses/` 目录。NVIDIA 软件不按本项目开源许可重新授权。显卡驱动由用户按其系统单独安装。
