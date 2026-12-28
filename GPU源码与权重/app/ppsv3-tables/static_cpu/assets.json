@@ -1,0 +1,39 @@
+{
+  "graphs": {
+    "det.onnx": "e6260ca39b7e0738c2f1a8701aff40da1ebedae7c978af7aeb75263652ef4ceb",
+    "cls.onnx": "ee3f047f54fc43c8fe586996fb9d5cb84f9771101b7ba4eccbfa86304c03e720",
+    "rec.onnx": "d7521002ac900bf93748db9e54d48207fbad7dd817bb0e2ba52882eb0e1e5411"
+  },
+  "runtime": {
+    "onnxruntime-1.32.0.dist-info/METADATA": "206f37f65f1b4e61890ea454b9c66f352a4ccff3f43fcce6b857d7816e68a983",
+    "onnxruntime-1.32.0.dist-info/WHEEL": "1a9f3a5de102f19bf0005d0de545de9e5cc56b984c2ab5fc88ff8293ef5cc2c2",
+    "onnxruntime-1.32.0.dist-info/top_level.txt": "ce4fdf2447a4ad39bd0cbc57d8bc067a0a2456a3fa6e5a8f845a0c22e87436ff",
+    "onnxruntime/LICENSE": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674",
+    "onnxruntime/Privacy.md": "8c26e1fc8581d9553e475250fe014e3d1e5ea4ae9f1cb084a068ff8601703dc9",
+    "onnxruntime/ThirdPartyNotices.txt": "bf8073fd6a112ac2a656bb60799652127e881689e51d37ad20df446cd5188b2d",
+    "onnxruntime/__init__.py": "0594c7fdec78001001d198f5f4ed905c7b3d7eeaf80b69373e1215ed4798f2c3",
+    "onnxruntime/capi/__init__.py": "b91a78a4cb5fa1ac81859804b2216a1420f5dd8e8b528f3615d66c417f17f0b2",
+    "onnxruntime/capi/_ld_preload.py": "962e9c6d9eb88437d49dd6ade26a6b516ce8c0b6b7450770d2ad84e7ab171701",
+    "onnxruntime/capi/_pybind_state.py": "9db5299d49dcc01bf9a60240f32ba00d82510384d37c2d206983840f98c3f920",
+    "onnxruntime/capi/build_and_package_info.py": "e9dbfb08592f7b4dcd38d978adbc7c45c015f2288cd25aeadd828b7627c6579c",
+    "onnxruntime/capi/onnxruntime_inference_collection.py": "d8238915120038b6367a9c4e90c0947316d679962dccc489a054755ba0b2456e",
+    "onnxruntime/capi/onnxruntime_providers_shared.dll": "f5d764608b85d8715bceb373517ca7fe48d214b47f3bab8937e3ce6661c86572",
+    "onnxruntime/capi/onnxruntime_pybind11_state.pyd": "645ce3a13646dc58ce7fd12cb9c9fb11f811c2169fcffeeab98cf63f0db4070b",
+    "onnxruntime/capi/onnxruntime_validation.py": "a7d02f7973eeefc07e15de303ad0528acbd6de56ae32641ff42c498abb6d7e4f",
+    "onnxruntime/capi/version_info.py": "f269b55535c5f31831e8df2f14d7b44e28a4f6a760f55be2f5fdf66cf13d92dc",
+    "flatbuffers-26.12.11.dist-info/METADATA": "584cce2444f861d05d9222b6b3fb1ab1cb9ffb729b4150fcbcbd6217b823bbaf",
+    "flatbuffers-26.12.11.dist-info/WHEEL": "98e75747d0b7c0c568bfb71263c3d8f970b3a374a6996087bc642be5cb09a1aa",
+    "flatbuffers-26.12.11.dist-info/licenses/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "flatbuffers-26.12.11.dist-info/top_level.txt": "5175562c0f32b3a1dea93cfaadf29eb28714aba967f992fc9a1642fdcab90447",
+    "flatbuffers/__init__.py": "bc966ba9938e4ca74134c6bf89329403a5891bf73f373286a455ce7b5220b62c",
+    "flatbuffers/_version.py": "c9a9903febcde60bc830d1d2ac6eec9eda773d0b64057273fcae81774d0f05d6",
+    "flatbuffers/builder.py": "14ce5dba96fe28f98fe3cf5cbb2d2f11e833dd0abe4a4c8206572efec1ad9c29",
+    "flatbuffers/compat.py": "8a1052a560c248bfaf80b4b266d72ef0b5f7648df0cfd2e1b6a22d6361906608",
+    "flatbuffers/encode.py": "d8eaf79a05910242625a0f868186ac0d4e33207a505375b4e9f9888706f3e6e3",
+    "flatbuffers/flexbuffers.py": "c85f16af82e8f1625bfa98fd34d6886312f0ce51c7c93ae833488ef1fc83c1b5",
+    "flatbuffers/number_types.py": "8a33b441c262bb19507a0a0139e774bfd9b40ddcd36475b1a5305952acec5870",
+    "flatbuffers/packer.py": "2cd5b29bc620151a878dc3de1a9618de29c21961fa5e76e440ab403ed14455ab",
+    "flatbuffers/table.py": "7226139aafc2cc0b98a5bdca0159e5ef933ce2278285f6f22a77be7451f3c305",
+    "flatbuffers/util.py": "991550d55a07a7430930db514d4195cc02f03784ff0be535e2d31b8fdf69cb60"
+  }
+}

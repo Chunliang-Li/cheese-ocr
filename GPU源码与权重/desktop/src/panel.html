@@ -1,0 +1,86 @@
+<header class="top">
+  <div class="brand" title="cheese-ocr-V1" aria-label="cheese-ocr"><svg class="stamp" viewBox="0 0 60 32" aria-hidden="true"><rect width="60" height="32" rx="2" fill="#ffbf05"/><g fill="var(--paper)"><circle cx="13" cy="0" r="5"/><circle cx="15" cy="19" r="5.4"/><circle cx="33" cy="11" r="3"/><path d="M36 32a11 11 0 0 1 22 0Z M60 7a4 4 0 0 0 0 8Z"/></g></svg><span>cheese-ocr</span></div>
+  <nav id="sections" aria-label="功能导航">{{nav}}</nav>
+  <div class="top-actions"><button id="output" title="打开识别结果目录">@folder@<span>结果目录</span></button><button data-tab="settings" title="设置" aria-label="设置">@settings@<span>设置</span></button></div>
+</header>
+<main><h1 id="title" class="sr-only">文档识别</h1>
+<div class="surface">
+<section id="work" class="pane on">
+  <aside class="side" aria-label="文件与识别选项">
+    <div class="pad between"><h2>文件队列 <span id="count" class="count">0</span></h2><div class="tools"><button class="icon" id="clear" title="清空队列，保留文件">@clear@</button><button class="icon" data-act="folder" title="导入文件夹">@folder@</button><button class="icon" data-act="files" title="添加文件 (Ctrl+O)">@plus@</button></div></div>
+    <div id="queue" class="scroll"></div>
+    <div class="config" id="config">
+      <div class="between"><label for="strategy">识别方式</label><button class="link" id="area">@mask@<span>忽略区域</span></button></div>
+      <select id="strategy"><option value="scan">整页识别</option><option value="mixed">文档原文与图片识别</option><option value="native">仅提取文档原文</option><option value="images">仅识别文档内图片</option></select>
+      <div id="modes" class="segment"><button data-mode="text" class="on">快速文字</button><button data-mode="structure">完整排版</button></div>
+      <div class="formrow"><label>文档页码<input id="pages" spellcheck="false" placeholder="全部" title="例如 1,3-5；留空处理全部页"></label><label>分辨率<select id="dpi"><option value="150">150 DPI</option><option value="200" selected>200 DPI</option><option value="240">240 DPI</option><option value="300">300 DPI</option><option value="400">400 DPI</option></select></label></div>
+      <details><summary>更多选项</summary><label>打开密码<input type="password" id="password" autocomplete="off" placeholder="仅限加密文档，不保存"></label><label class="inline"><input type="checkbox" id="skipdone" checked> 跳过已成功的文件</label></details>
+      <div class="actions"><button class="primary grow" id="start" title="开始识别 (Ctrl+Enter)">@play@开始识别</button><button id="cancel" title="停止本批任务" hidden class="icon">@stop@</button></div>
+    </div>
+  </aside>
+  <div class="studio">
+    <div id="welcome" class="center"><div class="dropart">
+<svg class="specimen" viewBox="0 0 300 148" aria-hidden="true" fill="none">
+  <path d="M37 30H241V133H37Z" fill="var(--under)" stroke="var(--line-strong)"/>
+  <path d="M46 22H249V125H46Z" fill="var(--paper)" stroke="var(--line-strong)"/>
+  <path d="M55 14H258V117H55Z" fill="var(--paper)" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M188 15h69v101h-69z" fill="#ffbf05"/>
+  <path d="M188 15v101" stroke="currentColor" stroke-width="1.5"/>
+  <g fill="var(--paper)"><circle cx="208" cy="60" r="8"/><circle cx="237" cy="32" r="5"/><path d="M218 116a23 23 0 0 1 39-16.5V116Z M200 15a9.5 9.5 0 0 0 19 0Z M257 51a7.5 7.5 0 0 0 0 15Z"/></g>
+  <path d="M70 46h101 M70 82h101 M70 99h101" stroke="var(--guide)" stroke-dasharray="3 3"/>
+  <path d="M88 37h-8v57h8m68-57h8v57h-8" stroke="currentColor" stroke-width="2"/>
+  <text x="121" y="82" text-anchor="middle" fill="currentColor" font-family="Cambria,Times New Roman,serif" font-size="68">ŋ</text>
+  <path d="M268 14h10 M258 4v5 M55 4v5 M32 133h-10 M37 138v6" stroke="currentColor" stroke-width="1.4"/>
+</svg>
+      <h2 id="headline">将文档或图片拖到这里</h2>
+      <p id="hint">支持 PDF、电子书与图片，可批量导入</p>
+      <div class="centerrow"><button class="primary" data-act="files">@plus@选择文件</button><button data-act="folder">@folder@导入文件夹</button></div>
+      <div class="quick"><button class="link" data-act="capture">@clip@截图识别</button><i></i><button class="link" data-act="paste">@paste@粘贴图片<kbd>Ctrl V</kbd></button></div>
+    </div></div>
+    <div id="review" hidden>
+      <div class="bar"><button class="icon" id="side-btn" title="展开或收起文件队列" aria-expanded="true">@list@</button><b id="docname"></b><div class="grow"></div><button id="prev" class="icon" title="上一页">@back@</button><select id="page" aria-label="页码"></select><button id="next" class="icon" title="下一页">@next@</button><button id="open" class="icon" title="打开当前结果目录">@open@</button></div>
+      <div class="pair">
+        <section class="original" aria-label="原图校对">
+          <div class="between subbar"><strong>原图</strong><div class="tools"><button id="dezoom" class="icon" title="缩小 (Ctrl+−)">@minus@</button><button class="scale" id="scale" title="按预览原始像素显示">100%</button><button id="zoom" class="icon" title="放大 (Ctrl++)">@plus@</button><button class="icon" id="zoom-fit" title="适合窗口 (Ctrl+0)">@fit@</button></div></div>
+          <div id="viewer" class="viewer scroll" tabindex="0" aria-label="原图预览。Ctrl 加滚轮缩放，拖动平移。" aria-describedby="zoom-tip">
+            <div id="canvas"><div id="picture"><img id="image" draggable="false" alt="原文预览"><div id="marks"></div></div></div>
+            <span id="no-image" hidden>此页没有预览图</span>
+          </div>
+          <div class="footnote" id="zoom-tip">Ctrl + 滚轮缩放<span>拖动平移</span></div>
+        </section>
+        <section class="result" aria-label="识别结果">
+          <div class="subbar between"><select id="format" aria-label="校对文本显示方式"><option value="raw">逐行原文</option><option value="md">Markdown</option><option value="paragraph">合并段落</option><option value="flow">去除换行</option><option value="codes">附标码位</option></select><div class="tools"><button class="icon" id="save" title="另存当前页校订稿到结果目录">@edit@</button><button class="icon" id="copy" title="复制本页文本">@copy@</button></div></div>
+          <textarea class="scroll" id="text" spellcheck="false" aria-label="识别结果，可编辑" placeholder="此页未检出文字"></textarea><div class="between footnote"><span id="characters"></span><button class="link" id="whole">复制整份</button></div>
+        </section>
+      </div>
+      <div class="bar bottom"><span id="pageinfo"></span><div class="grow"></div><div class="export-actions" aria-label="导出整份文档"><button id="txt" title="另存整份纯文本">@down@TXT</button><button id="md" title="另存整份 Markdown">@down@Markdown</button><button id="pdftext">纯文字 PDF</button><button id="pdf" class="primary">@down@可搜索 PDF</button></div></div>
+    </div>
+    <div class="job" id="job" hidden><progress id="progress"></progress><div id="job-msg" role="status"></div></div>
+  </div>
+</section>
+<section id="clip" class="pane center"><div class="dropart">
+  <div class="clip-sample" aria-hidden="true"><span>tɕʰ</span></div><h2>截图识别</h2><p>框选屏幕上的文字与音标，或直接粘贴剪贴板中的图片。</p>
+  <div class="centerrow"><button class="primary" data-act="capture">@clip@框选截图</button><button data-act="paste">@paste@粘贴图片</button></div>
+  <label class="inline centerrow"><input type="checkbox" id="autocopy"> 识别后自动复制文字</label><small>仅在你操作时读取，图片保存在结果目录。</small>
+</div></section>
+<section id="codes" class="pane scroll"><div class="content"><h2>条码与二维码</h2><p>读取图片中的多个码，或把一段内容保存成码图。</p><div class="code-grid">
+<article><h3>@cursor@识别码图</h3><div class="btns"><button data-act="files">@img@选择图片</button><button data-act="capture">@clip@截图</button><button data-act="paste">@paste@粘贴</button></div><textarea id="decoded" placeholder="也可以直接拖入码图。识别的链接不会自动打开。" aria-label="读码结果" spellcheck="false" readonly></textarea><button id="copy-code">@copy@复制结果</button></article>
+<article><h3>@codes@生成码图</h3><label>编码内容<textarea id="encode" placeholder="输入文字或链接" spellcheck="false"></textarea></label><div class="formrow"><label>类型<select id="type">{{types}}</select></label><label>纠错等级<select id="level"><option>L</option><option selected>M</option><option>Q</option><option>H</option></select></label></div><button id="generate" class="primary">@down@生成并保存 PNG</button><img id="generated" alt="生成的码图" hidden></article></div></div></section>
+<section id="history" class="pane scroll"><div class="content"><div class="between"><h2>最近识别</h2><button id="clear-history">@clear@清空记录</button></div><p>保留最近 80 份成功记录。清空记录不会删除原件或识别结果。</p><div id="records"></div></div></section>
+<section id="settings" class="pane scroll"><div class="content"><h2>设置</h2>
+<h3>识别设备</h3><div class="prefs">
+<label>运行设备<select id="device"><option value="auto">自动选择</option><option value="cpu">仅 CPU</option><option value="gpu:0">NVIDIA GPU</option></select></label>
+<div class="hardware"><div class="grow"><b id="hardware-title">正在检测识别设备</b><p id="hardware-detail" aria-live="polite"></p></div><button id="detect">重新检测</button></div>
+<div><span>空闲时可手动释放识别引擎</span><button id="release">释放内存</button></div></div>
+<h3>导入与快捷操作</h3><div class="prefs">
+<label>导入文件夹时包含子文件夹<input id="recursive" type="checkbox" checked></label>
+<label>全局快捷键（截图 Ctrl+Alt+L，粘贴 Ctrl+Alt+V）<input id="hotkeys" type="checkbox"></label>
+<label>关闭窗口时保留在系统托盘<input id="tray" type="checkbox"></label></div>
+<h3>外观与校对</h3><div class="prefs"><label>主题<select id="theme"><option value="light">日间</option><option value="dark">夜间</option><option value="system">跟随系统</option></select></label><label>校对字号<select id="size"><option>15</option><option selected>18</option><option>21</option><option>24</option><option>28</option></select></label><label>校对字体<select id="family"><option value="serif">音标与宋体</option><option value="sans">无衬线</option><option value="mono">等宽</option></select></label></div>
+<h3>数据与隐私</h3><div class="prefs"><div>结果保存位置<button data-act="open">@folder@打开</button></div><small id="directory"></small><p>文档仅在本机处理。校订稿单独保存，不改动原始识别结果。</p></div></div></section>
+</div></main>
+<footer><button id="deviceLabel" class="link" title="查看识别设备与兼容性"></button><span id="info" aria-live="polite">就绪</span><span class="grow"></span><span id="status">@safe@本机离线</span></footer>
+<div id="overlay" hidden>松开即添加文件</div><div id="toast" role="status" hidden></div>
+<dialog id="area-dialog"><div class="between"><h2>忽略区域</h2><button class="icon" id="area-close" title="关闭">@close@</button></div><p>在预览中拖框，或填写百分比坐标。识别前遮挡该区域，按相对位置应用到本批页面，不修改原件。</p><div class="area-stage"><div id="area-picture"><img id="area-img" alt="用于选择忽略区域的预览"><div id="rects"></div></div></div><div id="coords"><label>左 %<input type="number" value="0"></label><label>上 %<input type="number" value="0"></label><label>右 %<input type="number" value="100"></label><label>下 %<input type="number" value="5"></label><button id="area-add">添加</button></div><div class="between"><button id="area-clear">移除全部</button><button class="primary" id="area-ok">应用</button></div></dialog>
+<dialog id="confirm"><h2 id="confirm-title"></h2><p id="confirm-text"></p><form method="dialog" class="centerrow"><button value="cancel" autofocus>取消</button><button value="ok" class="primary">确定</button></form></dialog>
+<dialog id="draft-dialog"><h2 id="draft-title">导出整份文档</h2><p id="draft-info"></p><form method="dialog" class="dialog-actions"><button value="cancel" autofocus>取消</button><button value="original">只导出原稿</button><button id="include" value="edited" class="primary">含校订导出</button></form></dialog>

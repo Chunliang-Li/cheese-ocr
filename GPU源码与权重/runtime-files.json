@@ -1,0 +1,1330 @@
+{
+ "app/ppsv3-env/DLLs/_asyncio.pyd": [
+  55296,
+  "63224dbe4c4b294c9ab9dd581fc97e8f183cbfb0b323755603e3bffca0b542b2"
+ ],
+ "app/ppsv3-env/DLLs/_bz2.pyd": [
+  24064,
+  "b450ff366da1681a051dac900e59d9a8a26360312b7c0087cdcccfeb6349daeb"
+ ],
+ "app/ppsv3-env/DLLs/_ctypes.pyd": [
+  121344,
+  "0ebce82ff2f04e7adec8fc335e6991eb199ab0da5e8a1753d67662f849434757"
+ ],
+ "app/ppsv3-env/DLLs/_decimal.pyd": [
+  290816,
+  "882e7076ba2d1e493e31cdd759dc2689d6482736970e24ebbd7a29b2c7d82790"
+ ],
+ "app/ppsv3-env/DLLs/_elementtree.pyd": [
+  60928,
+  "a05c39ae7d8444259cde515bfecef50e17df1efd1cda927e9b65ac57eb00a684"
+ ],
+ "app/ppsv3-env/DLLs/_hashlib.pyd": [
+  49152,
+  "5eb353731d9abb51bfb8e1b19ebd9ff5dedb86aeb8f2d62fbf67b606cff5e69f"
+ ],
+ "app/ppsv3-env/DLLs/_lzma.pyd": [
+  37376,
+  "11f3eededd501ab0f3466a3ae6b11a835d57ead245f4e288356caf48ef71aef0"
+ ],
+ "app/ppsv3-env/DLLs/_msi.pyd": [
+  33280,
+  "1c7fa16bdd79f0f4784d08d7080bc287975cb49ddc7b3255220fe6594b257082"
+ ],
+ "app/ppsv3-env/DLLs/_multiprocessing.pyd": [
+  24064,
+  "0bd9b2d6071490967916bfcd4b80e5ef1aa6b38ea56dbfedafc987dd9493b259"
+ ],
+ "app/ppsv3-env/DLLs/_overlapped.pyd": [
+  41984,
+  "b71a9fc4b42de8ecc2eb8ab7f1ed383220d27704709f8d1d9543a45576c6b758"
+ ],
+ "app/ppsv3-env/DLLs/_queue.pyd": [
+  19968,
+  "7a53229cc826de664fb1646cfc0319a09c9990ed2a3e20c50bb28685429a54aa"
+ ],
+ "app/ppsv3-env/DLLs/_socket.pyd": [
+  69632,
+  "ef193d2e9d01d26ec90863ce3841573dc46002f3ed8ff8f0c96a352db5f714b5"
+ ],
+ "app/ppsv3-env/DLLs/_sqlite3.pyd": [
+  99328,
+  "06342bff1cb1b47abf5ef23778e9980a30c94f67a09a9b8bcd499cc89a3cc7fa"
+ ],
+ "app/ppsv3-env/DLLs/_ssl.pyd": [
+  172032,
+  "644a6485ea81162c9be9c4b9403809e92cd680ca80547c4ba3de5f3f29b3637f"
+ ],
+ "app/ppsv3-env/DLLs/_uuid.pyd": [
+  13824,
+  "994b1f7ae42f47c9ac9b7613c451cc7aca23eb1b5533401c9cfa585a5afae0a6"
+ ],
+ "app/ppsv3-env/DLLs/_zoneinfo.pyd": [
+  33792,
+  "c63a569c71bc7f71230a398bc26119e80768269f691d859e747428f1525a95a5"
+ ],
+ "app/ppsv3-env/DLLs/pyexpat.pyd": [
+  60928,
+  "93cb4bc45a4b47e4fa3a10e9bfed5cb9b3bf89d8af2e63121ea7942d1148de16"
+ ],
+ "app/ppsv3-env/DLLs/select.pyd": [
+  19456,
+  "d11dffde4c4d5fda3233f4fb320f379f44230e57384c182624db4cf103a58d92"
+ ],
+ "app/ppsv3-env/DLLs/unicodedata.pyd": [
+  1128448,
+  "761565a8d878b1750da2cd72ac884814832b02773a4f1dfba41a4e56a540ebfe"
+ ],
+ "app/ppsv3-env/DLLs/winsound.pyd": [
+  19456,
+  "fe873121d5e3712dea8f9664ba89d49387703fe8a08189671cd91b6968600974"
+ ],
+ "app/ppsv3-env/LICENSE_PYTHON.txt": [
+  13936,
+  "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+ ],
+ "app/ppsv3-env/Lib/os.py": [
+  39530,
+  "8a5d4ac7b87c6c5b31fcb5081f7f7c06f8403a2fdb3eb23692c48933baeb899e"
+ ],
+ "app/ppsv3-env/Lib/site-packages/00-lingocr.pth": [
+  33,
+  "3618e78c1a987ce700615cc82ff328518994f4c554d557c12ce44a6cdbe470f3"
+ ],
+ "app/ppsv3-env/Lib/site-packages/PIL/_imaging.cp311-win_amd64.pyd": [
+  2662400,
+  "1ead5ef5fb2b0b40d5a92c4baa5e4e111b187e9f9f4e895a1ab8cea8e12318f2"
+ ],
+ "app/ppsv3-env/Lib/site-packages/PIL/_imagingcms.cp311-win_amd64.pyd": [
+  275968,
+  "6b2b71a29b684727c100cbe2810a69cde03d32fd489150f90ef7ca155556a5fe"
+ ],
+ "app/ppsv3-env/Lib/site-packages/PIL/_imagingft.cp311-win_amd64.pyd": [
+  2250240,
+  "6661a925b55bc9c0465699a64327b3b7602d1b04391caf5ab88efa77e8569838"
+ ],
+ "app/ppsv3-env/Lib/site-packages/PIL/_imagingmath.cp311-win_amd64.pyd": [
+  21504,
+  "c7b33008753087a66980ea6e79e59b38191f0a8e3eb61b6bba030d8058128359"
+ ],
+ "app/ppsv3-env/Lib/site-packages/PIL/_imagingmorph.cp311-win_amd64.pyd": [
+  12288,
+  "5fb6ac5e4421ca73765ce283fc13f49d67e0932bba9d5155435baecada5c316a"
+ ],
+ "app/ppsv3-env/Lib/site-packages/PIL/_webp.cp311-win_amd64.pyd": [
+  415744,
+  "2d5846f349212f73e613ab18076851d360d3deb0dd7b41db76357ed06e65f39d"
+ ],
+ "app/ppsv3-env/Lib/site-packages/_cffi_backend.cp311-win_amd64.pyd": [
+  179712,
+  "0b5c05bf3e9da14c33566d2c546fb7618ac7fc2b89365a66cfb1082ffe3d898d"
+ ],
+ "app/ppsv3-env/Lib/site-packages/_distutils_hack/__init__.py": [
+  6800,
+  "ced72e54431ecf2d8d7dbd8a1e27724f1b171af3ca1503c304bf11c59a7fe861"
+ ],
+ "app/ppsv3-env/Lib/site-packages/_distutils_hack/override.py": [
+  44,
+  "12efecf8d17a5486780aa774b5b6c0e70b56932d8864f35df1eb7a18bb759b3a"
+ ],
+ "app/ppsv3-env/Lib/site-packages/_ling_runtime.py": [
+  2533,
+  "3fab9a8f586155327c90ca773935c92ca4c6134b326e76431161b5bb5bdc5a73"
+ ],
+ "app/ppsv3-env/Lib/site-packages/bidi/bidi.cp311-win_amd64.pyd": [
+  263680,
+  "5576af78c09006c1d58a73b1e734b8df1771779ccbf32028cff7dab99649d215"
+ ],
+ "app/ppsv3-env/Lib/site-packages/certifi/cacert.pem": [
+  223646,
+  "bb92c6ac31c92f4f553bffd6bf093db02c858c23e111b0b4df9bafa3fdbe00d1"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/_kernel.cp311-win_amd64.pyd": [
+  138240,
+  "89b700b4cca7c057a45f34c63ab59544d9829b346b2342e4938f4fcb4d56a306"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/models/_format.cp311-win_amd64.pyd": [
+  10752,
+  "c5b728c2d08166460000114e170108e93043aac74ad71ac75e72a42474344691"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/models/_format__mypyc.cp311-win_amd64.pyd": [
+  87552,
+  "935e19d54c7d4d62406af525ff4b8bd6939431c55ebdb04a9584b1bd4454913f"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/models/confusion.bin": [
+  8214,
+  "1c853cd04b400bd2d3772fcaddc4466b32d32db703a7aa415df5a20810bf9ecb"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/models/idf.bin": [
+  65536,
+  "37c51eea179643870b8ff5e441655ee8f21c68d4d94618df3371055d16c12f3d"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/models/langnorm.bin": [
+  2860,
+  "0d633eb028b7f7847f9840974799b2247a9d2fc2ea66e7846bd04ab59850a417"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/models/models.bin": [
+  589357,
+  "47371a8ad8422dc67df2f46db6e9a8e67551d6f5472d7d0c957655759e4922f0"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/models/rowmax.bin": [
+  90404,
+  "9a966228520b7e424525cd56bd11ea41038c29e0c375545d32d82375943b3e39"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/models/training_metadata.yaml": [
+  82469,
+  "a1781a2fbaf8123830c0223ab47be12e5207f5bf985fb2ae6dcf357e954671c2"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/ascii.cp311-win_amd64.pyd": [
+  10752,
+  "c497473c8271d41eaca403f3368f3a98072a2d674145905de7c74a606fb3d6cb"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/ascii__mypyc.cp311-win_amd64.pyd": [
+  37376,
+  "9b6ef74f0d8d4718df454ab6feb75ed99d9e8a2d1c2a11d172a9ffe734e3fe9e"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/confusion.cp311-win_amd64.pyd": [
+  10752,
+  "d6774ba9da32ba3716646e40f74d2a3f69cba1b6cf71aa8dce5b773390f238d2"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/confusion__mypyc.cp311-win_amd64.pyd": [
+  122368,
+  "172444e9ff0459999ec66b1f0917c46e9abe098ffc0c7df0298fd67c935d0db4"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/escape.cp311-win_amd64.pyd": [
+  10752,
+  "cb02e15e8abd94e89842f1b96d967af659c0f932f298e44c247e9943aebd6d39"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/escape__mypyc.cp311-win_amd64.pyd": [
+  68096,
+  "afd451482673d6cff1b057e430ee364a673582e8964097d494cb41f8dd3956f5"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/language.cp311-win_amd64.pyd": [
+  10752,
+  "cf6316e17938fe8875d24bfbeed660f7d60413884c8f0fb8fdbd148344d0a315"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/language__mypyc.cp311-win_amd64.pyd": [
+  46592,
+  "ce8fd251e56f01c86ff69279e8a335d901a667946527a0f90a4b40bd887a6a5e"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/magic.cp311-win_amd64.pyd": [
+  10752,
+  "6e281d0914517e883897d6dd1a3d663fee425dd836f5dcf33b0a04ccb013a3b4"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/magic__mypyc.cp311-win_amd64.pyd": [
+  62976,
+  "0dfbdf8d1e00ddf2c90005029ea517d4b69113c3af25c5b92ec7ce0dcbac3310"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/markup.cp311-win_amd64.pyd": [
+  10752,
+  "39dc3ab615e38bad22cfddbd691031a2d78bd0af2a1da4db1d28ef40f366b09a"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/markup__mypyc.cp311-win_amd64.pyd": [
+  84992,
+  "7d34edb7c0e927ff7712b689b0d634dc57744399306c5548673780e9d5116fa4"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/orchestrator.cp311-win_amd64.pyd": [
+  10752,
+  "dd643cdd3945ad22b1b86091e73cbd580d8dc7a92ab50c9c20c68449bf17e177"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/orchestrator__mypyc.cp311-win_amd64.pyd": [
+  92672,
+  "c8190ce7bae73aa5b49f901b2f967ed2bcd366130cac263589a1e4842f108708"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/postprocess.cp311-win_amd64.pyd": [
+  10752,
+  "5d1969425d55520c079b1bcd885f87616ce36706cd608f8bcdaff288d483a9e5"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/postprocess__mypyc.cp311-win_amd64.pyd": [
+  102400,
+  "33c8da0821a3e1eeadd1cc5375570dc9254ad2bb2286e316f94c2607bd45467c"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/statistical.cp311-win_amd64.pyd": [
+  10752,
+  "06aa5dd6772e3311db5e8395ba1d0d6882fd567ff2402713acf698995527ef9e"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/statistical__mypyc.cp311-win_amd64.pyd": [
+  82432,
+  "6656238d81e3c63ae6b37f3b9e76e44b1fda1d687be39407909fc863c60658ee"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/structural.cp311-win_amd64.pyd": [
+  10752,
+  "cbd126fb0b64ca3c8b112bc5d776db1943a37a614330fa78e60f1af4f9aa4a53"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/structural__mypyc.cp311-win_amd64.pyd": [
+  82944,
+  "1b220a7867b5d0862ace0a738623e2f5d2b10b073b93994113ad262905d4aabc"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/utf1632.cp311-win_amd64.pyd": [
+  10752,
+  "a576bd0264533bef1a1858ea89f57d4701fa0645c8d34b2cee8f25301e55dcde"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/utf1632__mypyc.cp311-win_amd64.pyd": [
+  59904,
+  "f7d7e61c3127f34cee22ecd146b729c88352c6b37abb0336712e3733616f3192"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/utf8.cp311-win_amd64.pyd": [
+  10752,
+  "6787e99debd5d9b68366b62a224c49213e9a58f309bc0fe29edfacc2287e1b6f"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/utf8__mypyc.cp311-win_amd64.pyd": [
+  47104,
+  "9e9b25abe85321dda63c6c8563bf1bc8c14b91343d6f4cab142994d823b32d62"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/validity.cp311-win_amd64.pyd": [
+  10752,
+  "47376c1b8a8bbe911dcd5ee599fb0a4dfc2725ed3a83fa384a8b73a3cf077d6a"
+ ],
+ "app/ppsv3-env/Lib/site-packages/chardet/pipeline/validity__mypyc.cp311-win_amd64.pyd": [
+  35840,
+  "dc2e13478625d1b86386dc2813b655c3814d797c1c315bb438ede7df8f3844de"
+ ],
+ "app/ppsv3-env/Lib/site-packages/charset_normalizer/cd.cp311-win_amd64.pyd": [
+  115712,
+  "42058bfb6663cd4be1c2eebf82b135fade71cf5bb0e5e33dd57bbbd7b85ab6ca"
+ ],
+ "app/ppsv3-env/Lib/site-packages/charset_normalizer/md.cp311-win_amd64.pyd": [
+  205824,
+  "401bc90a15999ad7c628b540d7f87a6066d7035e4d5b0f600f31eeb9e39fe6fd"
+ ],
+ "app/ppsv3-env/Lib/site-packages/cryptography/hazmat/bindings/_rust.pyd": [
+  10275328,
+  "2ae1a27cbab160132751b03aea62b83a397ba1c050e17e786204c1061dc3468b"
+ ],
+ "app/ppsv3-env/Lib/site-packages/cv2/LICENSE-3RD-PARTY.txt": [
+  184750,
+  "161002b0db58605237b44519c36b693520c43a531bb3a35c2ef0eea1842694ba"
+ ],
+ "app/ppsv3-env/Lib/site-packages/cv2/LICENSE.txt": [
+  1090,
+  "edef0fac1eb08d29d34563f724742e078da2513e196133a12c6ad9ff01e26107"
+ ],
+ "app/ppsv3-env/Lib/site-packages/cv2/__init__.py": [
+  6969,
+  "30be05f65e1b087d9e086cfdd16b198d1d4c7110d4b82b1b4f10143369e63f9a"
+ ],
+ "app/ppsv3-env/Lib/site-packages/cv2/config-3.py": [
+  748,
+  "de28c7b5213cca148f09469916584611b3d66c1c8c432880259d6a3a92380213"
+ ],
+ "app/ppsv3-env/Lib/site-packages/cv2/config.py": [
+  123,
+  "6c6367abce55995ae4a8d3c199420ec53afab287cb17dfc2f430378af75dd301"
+ ],
+ "app/ppsv3-env/Lib/site-packages/cv2/cv2.pyd": [
+  90479616,
+  "42a68e5dc8779ebc7413f5b7c13d5d5e7cd908ba91e151984fa20ec76ef97e82"
+ ],
+ "app/ppsv3-env/Lib/site-packages/cv2/data/__init__.py": [
+  73,
+  "f4ce16721ed7f623a4dcc443ba600d1856db610cb2c3d53c13a8ca028cc68f6d"
+ ],
+ "app/ppsv3-env/Lib/site-packages/cv2/gapi/__init__.py": [
+  10621,
+  "74f5fd2a142a31b0a4707b70c0be3637f0fbf8a940eec4372e7ba87e5a5cedb8"
+ ],
+ "app/ppsv3-env/Lib/site-packages/cv2/load_config_py2.py": [
+  157,
+  "7b4cdd4d8c2054c883d7a45a7c15abecf468bf9afc20391f1ece69e9d18b4897"
+ ],
+ "app/ppsv3-env/Lib/site-packages/cv2/load_config_py3.py": [
+  253,
+  "074dfaf20ac94f2ca3815393de3a394944470334c51a85b9521f452e0e17bb85"
+ ],
+ "app/ppsv3-env/Lib/site-packages/cv2/mat_wrapper/__init__.py": [
+  1164,
+  "c44707ea1c76f35518ae572b6c1989d76c2ada7e850432e41805dfe112d4e306"
+ ],
+ "app/ppsv3-env/Lib/site-packages/cv2/misc/__init__.py": [
+  38,
+  "495bd79594cce174673e372c85c4dd8f4ffdf2b3a73fd4623955b0d55de0d462"
+ ],
+ "app/ppsv3-env/Lib/site-packages/cv2/misc/version.py": [
+  95,
+  "c93a418793fcb15b9b4316c0741b8336740e490e94f3b7d1ebe8cd5f6f23815c"
+ ],
+ "app/ppsv3-env/Lib/site-packages/cv2/typing/__init__.py": [
+  4465,
+  "9b044993613c084c329dc743f1fbcbce7828584e883e3f6824ce522b058ae623"
+ ],
+ "app/ppsv3-env/Lib/site-packages/cv2/utils/__init__.py": [
+  344,
+  "2b16990b35b569af1ca7239dc10f7b24ec62f27a46626b1e2f1271d2e1aa3554"
+ ],
+ "app/ppsv3-env/Lib/site-packages/cv2/version.py": [
+  96,
+  "f1b4f3b76c8ff357a8a69a5f8401be5b981cd0f9e7720550ec102824ff5c6e68"
+ ],
+ "app/ppsv3-env/Lib/site-packages/distutils-precedence.pth": [
+  151,
+  "2638ce9e2500e572a5e0de7faed6661eb569d1b696fcba07b0dd223da5f5d224"
+ ],
+ "app/ppsv3-env/Lib/site-packages/google/_upb/_message.pyd": [
+  779618,
+  "40b094b16af039a3870180aae1bc2eb08129d4c9ae02c80dc2e6504260548e86"
+ ],
+ "app/ppsv3-env/Lib/site-packages/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll": [
+  575056,
+  "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde"
+ ],
+ "app/ppsv3-env/Lib/site-packages/numpy.libs/libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": [
+  20403712,
+  "9e3e5a4229c1ca39f10dc82bba9e2b2bf48037790932566f37aff1a7ccf3588f"
+ ],
+ "app/ppsv3-env/Lib/site-packages/numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll": [
+  575056,
+  "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde"
+ ],
+ "app/ppsv3-env/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd": [
+  4520960,
+  "7dd54674b6ca388c08743b0f12ef32d764fc493fca843e59ef20b48e09642dd4"
+ ],
+ "app/ppsv3-env/Lib/site-packages/numpy/_core/_simd.cp311-win_amd64.pyd": [
+  2411520,
+  "5118091b49c369a2e0454a8647631eef09931cfd1c4a94fef0217c158886a0f6"
+ ],
+ "app/ppsv3-env/Lib/site-packages/numpy/fft/_pocketfft_umath.cp311-win_amd64.pyd": [
+  276480,
+  "57bd107a39bb92d408a6c6249704f842eb12e5915c2bb593302020c549b127e1"
+ ],
+ "app/ppsv3-env/Lib/site-packages/numpy/linalg/_umath_linalg.cp311-win_amd64.pyd": [
+  112128,
+  "ff58158f764efe65299a5003a54b614456137d7ee9e1b3ad212f1bd8261628a7"
+ ],
+ "app/ppsv3-env/Lib/site-packages/numpy/linalg/lapack_lite.cp311-win_amd64.pyd": [
+  18432,
+  "978e9639472cb02c3efc8ff8fe0e2820bc25979896ffecad4740d1660b7ce542"
+ ],
+ "app/ppsv3-env/Lib/site-packages/numpy/random/_bounded_integers.cp311-win_amd64.pyd": [
+  220160,
+  "507aaf43a428b6a7f066a6a9ee6485361fec4769d7e3ab55782cefd0d8c25826"
+ ],
+ "app/ppsv3-env/Lib/site-packages/numpy/random/_common.cp311-win_amd64.pyd": [
+  163328,
+  "0c5e67f63e030cff8ed4cd489ff53c51ac690ced29dbdc10fe65851eeec6407a"
+ ],
+ "app/ppsv3-env/Lib/site-packages/numpy/random/_generator.cp311-win_amd64.pyd": [
+  607744,
+  "0779206e59a5c33b5e4d41e21df485397b4fff3eb83accd1611a16d89e45d7e9"
+ ],
+ "app/ppsv3-env/Lib/site-packages/numpy/random/_mt19937.cp311-win_amd64.pyd": [
+  84992,
+  "c3c482a593a94e4f5fd9db289055ff262cdf746ed93bf6c7f8067f6b95428e92"
+ ],
+ "app/ppsv3-env/Lib/site-packages/numpy/random/_pcg64.cp311-win_amd64.pyd": [
+  97280,
+  "96f882788238cb072e32b1b3e35d0f152aebf7a04003d52d513c40a15b60c4d4"
+ ],
+ "app/ppsv3-env/Lib/site-packages/numpy/random/_philox.cp311-win_amd64.pyd": [
+  79360,
+  "86fb41ffeafb39a6859ccaf7db3720c073c5dc7e772f1452d6f846c85c048626"
+ ],
+ "app/ppsv3-env/Lib/site-packages/numpy/random/_sfc64.cp311-win_amd64.pyd": [
+  59392,
+  "eda2c9fd8e151aa63ec05c57bdd47c6c90c2e9fb4278021b4e71d3fa7369140f"
+ ],
+ "app/ppsv3-env/Lib/site-packages/numpy/random/bit_generator.cp311-win_amd64.pyd": [
+  166912,
+  "b28a1a9cf48f52c0bdf5e299896e35a297c91712244a6a04a1cb2a21bcc34ebf"
+ ],
+ "app/ppsv3-env/Lib/site-packages/numpy/random/mtrand.cp311-win_amd64.pyd": [
+  507904,
+  "0310637564402c052885c7df5c328e5d2deeee3876d878364454e4fb68214346"
+ ],
+ "app/ppsv3-env/Lib/site-packages/nvidia/cublas/bin/cublas64_12.dll": [
+  102518784,
+  "06410281ad6042d2ebd31fa4b315c47acef24dbf9c946f88131e40520c689fbc"
+ ],
+ "app/ppsv3-env/Lib/site-packages/nvidia/cublas/bin/cublasLt64_12.dll": [
+  667338752,
+  "c78619c3e2be314f5cc84640e88aaf493cf404d921745aab6c5ec057a0a7e0d8"
+ ],
+ "app/ppsv3-env/Lib/site-packages/nvidia/cuda_runtime/bin/cudart64_12.dll": [
+  580608,
+  "cf68ac7d47c621988db3343b8a211188e6f94cccf30dec3b15dd52d69fdcf512"
+ ],
+ "app/ppsv3-env/Lib/site-packages/nvidia/cudnn/bin/cudnn64_9.dll": [
+  265760,
+  "89fcb0f37bb0983be7f5d98dba2a23de0539da9f7f0e1994deb0ef002abd764c"
+ ],
+ "app/ppsv3-env/Lib/site-packages/nvidia/cudnn/bin/cudnn_cnn64_9.dll": [
+  4596792,
+  "c70c58684d8e30930a298e6db26f5b934bbad543556c2e346aac9839247199d2"
+ ],
+ "app/ppsv3-env/Lib/site-packages/nvidia/cudnn/bin/cudnn_engines_precompiled64_9.dll": [
+  607115296,
+  "45c906324fbf9047338f43a0805a61a9400cb8809a3a203c42577303d75ef45c"
+ ],
+ "app/ppsv3-env/Lib/site-packages/nvidia/cudnn/bin/cudnn_engines_runtime_compiled64_9.dll": [
+  26480672,
+  "6617e83d110486da93699662197444a400b6ddc40dda42a183dfec90d9139069"
+ ],
+ "app/ppsv3-env/Lib/site-packages/nvidia/cudnn/bin/cudnn_graph64_9.dll": [
+  2339360,
+  "7cd32acd8f8b0ade2c8f2d78d1d8cc74581e88bd3284b59073e9774eba20af46"
+ ],
+ "app/ppsv3-env/Lib/site-packages/nvidia/cudnn/bin/cudnn_heuristic64_9.dll": [
+  58987552,
+  "93ddc96ea2e72bf7d6454b450939a108e5b9634743d24b1bdaddf3baa4a2e2e6"
+ ],
+ "app/ppsv3-env/Lib/site-packages/nvidia/cudnn/bin/cudnn_ops64_9.dll": [
+  126481952,
+  "c5bcda5be16f6895edc5693fe3784821118abec0156a39cae5f2577482272cfd"
+ ],
+ "app/ppsv3-env/Lib/site-packages/paddle/base/libpaddle.pyd": [
+  137261056,
+  "a860fb2c7e3437e4bd7625ff0ee16ce69eea6134b9775a335154aa8804abb3ea"
+ ],
+ "app/ppsv3-env/Lib/site-packages/paddle/libs/common.dll": [
+  782848,
+  "b729db5766655f07afea2cffa5692d320e25ee11aeedba8b7a381817ec5ecd71"
+ ],
+ "app/ppsv3-env/Lib/site-packages/paddle/libs/libblas.dll": [
+  456166,
+  "588167a2ac9b51ba504ff16ad1a0e85af6cfa92028f88a1866362dc7298b4a72"
+ ],
+ "app/ppsv3-env/Lib/site-packages/paddle/libs/libgcc_s_seh-1.dll": [
+  83968,
+  "1c12bbb54f5d2650f94baa6a0c8bd8dc912cfe2cf62d341211a8813dddf09570"
+ ],
+ "app/ppsv3-env/Lib/site-packages/paddle/libs/libgfortran-3.dll": [
+  1316352,
+  "be396c5cd0d43194f0d753ef65b4f893f456a4ef8d90f60bb26df33d7914f964"
+ ],
+ "app/ppsv3-env/Lib/site-packages/paddle/libs/libiomp5md.dll": [
+  1726848,
+  "bc9e17190505a3beda7feedd90ba3ab7b6dc3f7ca5d980b2140c53ae459fc5ae"
+ ],
+ "app/ppsv3-env/Lib/site-packages/paddle/libs/liblapack.dll": [
+  7895054,
+  "2043394cfed05f94e828258b773d3f6df8807f82167b47aa800cf7b53694340e"
+ ],
+ "app/ppsv3-env/Lib/site-packages/paddle/libs/libquadmath-0.dll": [
+  334336,
+  "b1c0b44d48038faa92a259e0d66f21fba2eaca294f7ae18cf86cb3b9feb423e9"
+ ],
+ "app/ppsv3-env/Lib/site-packages/paddle/libs/mkldnn.dll": [
+  47283200,
+  "e70ae3806d8995a840e6d1ece017a9c4d4259279e6b7f5c84d9743c525060142"
+ ],
+ "app/ppsv3-env/Lib/site-packages/paddle/libs/mklml.dll": [
+  92649344,
+  "e2a7fd93e1534568626cffe22676b15164a5a2b3a62f1919a55993478b45811e"
+ ],
+ "app/ppsv3-env/Lib/site-packages/paddle/libs/phi.dll": [
+  1443435008,
+  "4403f0ab44ccfe3a0b3d7d743f11b5ca7cb90a85cc52e36352b8e99c4da2cdf5"
+ ],
+ "app/ppsv3-env/Lib/site-packages/paddle/libs/warpctc.dll": [
+  2481664,
+  "73f7965ae560afc9963656a980a6bf3dc06510ef2cebe4f4bf917db2688e7d42"
+ ],
+ "app/ppsv3-env/Lib/site-packages/paddle/libs/warprnnt.dll": [
+  1507328,
+  "c6ea7a042de83e3592859a5d0ac62c814d1b017d226e8ab067bee2cdb27d81b9"
+ ],
+ "app/ppsv3-env/Lib/site-packages/paddle/version/__init__.py": [
+  9368,
+  "eaa8579712639ed8c2068a80ed57e1e2abb6c363f4eec75ca61ea48ca6c93c84"
+ ],
+ "app/ppsv3-env/Lib/site-packages/paddlex/configs/pipelines/PP-StructureV3.yaml": [
+  6338,
+  "79aa30099f2b910457fd6855e06b9190a1bb5d985f3144c9185f3c0e90616c61"
+ ],
+ "app/ppsv3-env/Lib/site-packages/paddlex/inference/models/runners/hpi/hpi_model_info_collection.json": [
+  252568,
+  "f11ee0faccb8e0f09eaf1179d019bc9131d81f7eb9373f100b2b23e02034dc2d"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll": [
+  575056,
+  "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/_cyutility.cp311-win_amd64.pyd": [
+  148992,
+  "9079d985a2d478ab4d7fa77cbf60b310c17e9ad256800ec9e9cc3a7e539bb231"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/_ujson.cp311-win_amd64.pyd": [
+  55296,
+  "c0b50e10aeb285df2abce1caa59b3651d396b3cfbd38e893359d4e3b9c0e6ee7"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/algos.cp311-win_amd64.pyd": [
+  1576960,
+  "cb914c686d0ce630c5f8161cfb8e55f078f03795c976b08eeca4f592ccf9c4d8"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/arrays.cp311-win_amd64.pyd": [
+  82432,
+  "798b57ed5fd9435ced87c510672b6d999efd435f7a1e60fdcf63feb26a53fcb1"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/byteswap.cp311-win_amd64.pyd": [
+  27136,
+  "f054674eb68aba070002689d8ec52051e47477878afb1bb13f95b776d430ce09"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/groupby.cp311-win_amd64.pyd": [
+  1619456,
+  "c0bc48e19e9f0a43a514622d84f5033aa326d97247a024eb7b10667b96369d1c"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/hashing.cp311-win_amd64.pyd": [
+  57856,
+  "39b0e402df49bad20ce47dcc00fe4c28e6c661f009044cdcb84ebc29b194b7e4"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/hashtable.cp311-win_amd64.pyd": [
+  1742336,
+  "da5f85b51d040cbe6802e5237ca3ba4fae4f3d3c9febf353df1a3fb6c09159c2"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/index.cp311-win_amd64.pyd": [
+  547840,
+  "c1e608a0ab2e19c26bd1d4b8135e414d6b6a2aaa4b57804758d10a98d37ad666"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/indexing.cp311-win_amd64.pyd": [
+  34816,
+  "8f3ab7fb433244310152ad940e0f2b8f760ad04618037e7250dfd1e006c57aef"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/internals.cp311-win_amd64.pyd": [
+  197120,
+  "2375b510e4278d56b10f3dc8cc3681b9e75714fec91ee9653e5a6e01db91f927"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/interval.cp311-win_amd64.pyd": [
+  761856,
+  "60e4a3a7a3b9a4eeac632d15a93cf6eefae56c031705b8ce3902956f2d682b81"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/join.cp311-win_amd64.pyd": [
+  677888,
+  "9489d12c68bfdf6fe6e4b067183d076e6f28960062af65079ed267fa74e21401"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/lib.cp311-win_amd64.pyd": [
+  468480,
+  "b5eb89b40a82a445db56aa064831b1129bb3308053c57f93ba710ad8585a56a5"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/missing.cp311-win_amd64.pyd": [
+  142336,
+  "9c89bbab0f96a6621646a7a16645f226d16609d9df8f6100fd61f8ebf5826c3e"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/ops.cp311-win_amd64.pyd": [
+  88064,
+  "d16efd6ec4ade9add57e4ecb51a7942c1bf6b8315ed76f1feff8b3cb0f96279c"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/ops_dispatch.cp311-win_amd64.pyd": [
+  33792,
+  "7e2cd0bcead96b553a3e07cea4d90eb3985ee210d6964fef2b76083f02ddca7e"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/pandas_datetime.cp311-win_amd64.pyd": [
+  34304,
+  "7bb87e565fb1e4f31f7806a3cc814c43d7187575b2496b069732974e22b6745e"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/pandas_parser.cp311-win_amd64.pyd": [
+  60416,
+  "60ce7bcbb1de95d1f4fdee3c0e3d84f4ba97f3b8e58e0ec6a81f62a2b2d361a5"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/parsers.cp311-win_amd64.pyd": [
+  443904,
+  "107ab0883be21d9264f51da2445711d0beb0cbbf48ffacf2c780cc41b3b8bbf8"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/properties.cp311-win_amd64.pyd": [
+  43520,
+  "6c6b028331663f77f4111be12a223223745469d33982235e9f465a1262997a6f"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/reshape.cp311-win_amd64.pyd": [
+  107008,
+  "beb8cb8c71fdb0436a394ac77dba4b2da809a8264a4b50df668cbc1d1668216a"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/sas.cp311-win_amd64.pyd": [
+  98304,
+  "5b1766d0e31e4423ae56c2c2474d30b08838f6b0007258189827cb42a0fd9883"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/sparse.cp311-win_amd64.pyd": [
+  578560,
+  "950d8eba00aa5bb0f4067885806a255525ea5d1624bc55095c48feadec8cdaf8"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/testing.cp311-win_amd64.pyd": [
+  86528,
+  "abefbe60ebf5f8c0ae91f0929e1da2e9a6af07264564da138377a76829678589"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/tslib.cp311-win_amd64.pyd": [
+  123904,
+  "745807a882ce7d8176dccdb6180bc79f5419f4d592fa9f34fd6ba3da25209b15"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/tslibs/base.cp311-win_amd64.pyd": [
+  31232,
+  "1c2706be77b6b2b87e818a1ca99075471a285092bbc602a32d5dbb430c608171"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/tslibs/ccalendar.cp311-win_amd64.pyd": [
+  48128,
+  "e57090e9361fac388f7068c80a3bf6cfbdb20abefe9f26e9cc4d854d45fd5acc"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/tslibs/conversion.cp311-win_amd64.pyd": [
+  142848,
+  "b5249d70604ca4676aeb7ff4a3d114eb24272a432eb26cc58b29ebcd73048ab6"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/tslibs/dtypes.cp311-win_amd64.pyd": [
+  110080,
+  "4819e900230f846fcb21087c494b3c94b6a68b9c78ce8cec3123b4ce362280c7"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/tslibs/fields.cp311-win_amd64.pyd": [
+  138240,
+  "730ab2c655d78aee3e461e7b513a7c3436f6d62b6de40210c7a0ea7095b70300"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/tslibs/nattype.cp311-win_amd64.pyd": [
+  156672,
+  "1a38b4286dfa254c168923e722852e3d460a13d6b573e395bc41873a0bfe7a3d"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/tslibs/np_datetime.cp311-win_amd64.pyd": [
+  99328,
+  "8417dfeea9bb2f4bd92406267c4c0e655c3897a5561775db559cfcba9bc79b83"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/tslibs/offsets.cp311-win_amd64.pyd": [
+  827904,
+  "a8f654cef5ac99e8f8ca4bc94e7731466c7fd7d8d9ec515487a89745833ed92a"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/tslibs/parsing.cp311-win_amd64.pyd": [
+  185344,
+  "89aa4b5d61ea12dc2de424e7d360ed327d01e7e068df518a107fbeecf5e22ae1"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/tslibs/period.cp311-win_amd64.pyd": [
+  300032,
+  "67fe7b110358d2202cbfd0cee5bb801824c3ce189901737d4f9cbb842da5a92a"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/tslibs/strptime.cp311-win_amd64.pyd": [
+  156160,
+  "3d3084d8e805fca6d5770556bb23848c46d9c1f7424ad625483ad8a0751e0dee"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/tslibs/timedeltas.cp311-win_amd64.pyd": [
+  410112,
+  "c38c21eabcfd26eaa0a84659b45b314459f87239888ca1d7b2715411a58ef3c2"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/tslibs/timestamps.cp311-win_amd64.pyd": [
+  393728,
+  "2b31028db271b1bc8a73f126ead8a85cf4f49a3590a419a22a303fd34de9d55b"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/tslibs/timezones.cp311-win_amd64.pyd": [
+  124416,
+  "dd4af670ca4027aa3b22b7f7fd13463ece5f8d0ec090c2f441fc6704511be277"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/tslibs/tzconversion.cp311-win_amd64.pyd": [
+  129536,
+  "975a6ceed519c6e78bbcbd0523b125cee78b23492e3d4a86adbfbbeafb8f12de"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/tslibs/vectorized.cp311-win_amd64.pyd": [
+  69120,
+  "db4df045cc3a098559d644bbe5be982b0a9fcc9af096131a4e2316116aef7b4b"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/window/aggregations.cp311-win_amd64.pyd": [
+  237568,
+  "3f01a076022291cab5f945e264ef0f6fe7dad2b8a1509993f72d77952e8e01c6"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/window/indexers.cp311-win_amd64.pyd": [
+  52736,
+  "563ea6eebf7ad833a1b1fd6deeb627fffefa65ab325cc1960f336ab41572343e"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pandas/_libs/writers.cp311-win_amd64.pyd": [
+  71680,
+  "00ce55029e694c5213c267b17bb0646bc0fcfa46b392b78029dba7a8756f7f7e"
+ ],
+ "app/ppsv3-env/Lib/site-packages/psutil/_psutil_windows.pyd": [
+  70656,
+  "0035450801bd7d938e9e146c5ec28e619cb5a5f4a18cdc53ac7e9734c7f94f78"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pyclipper/_pyclipper.cp311-win_amd64.pyd": [
+  219136,
+  "34669b3306ad18b3f3842544926c1670839e3ea7a6d07f4b31eb7f97b909645b"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pycparser/_c_ast.cfg": [
+  7900,
+  "47d94972e972397535e778a44f220a6c215ef137e4dbe7220adc9ff72a660798"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pydantic_core/_pydantic_core.cp311-win_amd64.pyd": [
+  5770752,
+  "4bce201f96a104cd3793af7991443b45d0d7c38a0f544f21b68bccd40f4dce6d"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pymupdf/_extra.pyd": [
+  190976,
+  "43292c50f18dafa1d92dec67e076d2340a361a24e510edb6ccfe8de7364b6b10"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pymupdf/_mupdf.pyd": [
+  13063168,
+  "8b0a0a990523eaecf695ec7f9bb5660047b11948649a7e89369141c03dc589d9"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pymupdf/mupdfcpp64.dll": [
+  26295808,
+  "998184dce298f24a4c2b080a9173594c96c6f78796732bdd8e95ca0e557557cb"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pypdfium2/version.json": [
+  171,
+  "4c344ace30ead1a95b3249900e1a48a3fbcc7047188af3c4faca28556e4d4f55"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pypdfium2_raw/pdfium.dll": [
+  8082944,
+  "8ce04d95762c702e1ca4ad22dc32cb3fbc196db80d77dfc9b5682059cb127eaa"
+ ],
+ "app/ppsv3-env/Lib/site-packages/pypdfium2_raw/version.json": [
+  199,
+  "683e0ee98b5e817e233159162a71570e540f982f72503904a268ba75611bab05"
+ ],
+ "app/ppsv3-env/Lib/site-packages/rapidfuzz.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll": [
+  575056,
+  "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde"
+ ],
+ "app/ppsv3-env/Lib/site-packages/rapidfuzz/_feature_detector_cpp.cp311-win_amd64.pyd": [
+  34304,
+  "b701a25dd4dc06332a8cdf16c0eb6f42d049748e000eec0a25bb15158d0c57ed"
+ ],
+ "app/ppsv3-env/Lib/site-packages/rapidfuzz/distance/_initialize_cpp.cp311-win_amd64.pyd": [
+  229376,
+  "29528dea308fae65a74ef3a87c3b796add7fe08901a742903b04c2c0fd6df39a"
+ ],
+ "app/ppsv3-env/Lib/site-packages/rapidfuzz/distance/metrics_cpp.cp311-win_amd64.pyd": [
+  2109952,
+  "c6573e55a5d9dd1b09bd8414f8d76788b36f3863c047d0c88d13ff0d7b404f21"
+ ],
+ "app/ppsv3-env/Lib/site-packages/rapidfuzz/distance/metrics_cpp_x86_64_v3.cp311-win_amd64.pyd": [
+  2114560,
+  "a958d187a0b44ca481c3db32ae9b99a221b0b2c29e891d71a42f88bdd31eddd9"
+ ],
+ "app/ppsv3-env/Lib/site-packages/rapidfuzz/fuzz_cpp.cp311-win_amd64.pyd": [
+  730624,
+  "b53c231fe8c314e10af1fb96812ddf2f1c4649b1aeeadc1fbc1114251f75153b"
+ ],
+ "app/ppsv3-env/Lib/site-packages/rapidfuzz/fuzz_cpp_x86_64_v3.cp311-win_amd64.pyd": [
+  733696,
+  "c01ac3436256c41512e0c353de12cef799ccff0e13adc61afd794cdcf3286b03"
+ ],
+ "app/ppsv3-env/Lib/site-packages/rapidfuzz/process_cpp_impl.cp311-win_amd64.pyd": [
+  669696,
+  "1451d631d3e264a6adf699bef046862646ffe26a01fa51f950432e1802a17b25"
+ ],
+ "app/ppsv3-env/Lib/site-packages/rapidfuzz/utils_cpp.cp311-win_amd64.pyd": [
+  183808,
+  "4dfff18236d246f9e2c631ad9a4040a18f4e9376a19b6d38ee3abe1695974cb9"
+ ],
+ "app/ppsv3-env/Lib/site-packages/runtime.zip": [
+  17137152,
+  "1352810612273b99c5456135f03dbb694047a40859b63b65ff80057f6967eb13"
+ ],
+ "app/ppsv3-env/Lib/site-packages/safetensors/_safetensors_rust.pyd": [
+  734720,
+  "80a2b3f7658854ade855c5fb6192ee38fe2c7fbfd38d1c7c1f4d2c44f67125e4"
+ ],
+ "app/ppsv3-env/Lib/site-packages/shapely.libs/geos-bf067cd6ff74ee0ad5f3ff52c7ef08c9.dll": [
+  2627584,
+  "0948bdb5c70b82e5055b55e9419b78d68372b1d0ec877277fa6e79276f6299b9"
+ ],
+ "app/ppsv3-env/Lib/site-packages/shapely.libs/geos_c-6dd9fd915eef8a7928285416bef1e666.dll": [
+  501760,
+  "6e65985b30831761887de3217853a720147626b18cb41668cd2bdc43d1bcded1"
+ ],
+ "app/ppsv3-env/Lib/site-packages/shapely.libs/msvcp140-0fa7eb792d3fbcf2233e4ea47e9144b9.dll": [
+  557416,
+  "0fa7eb792d3fbcf2233e4ea47e9144b9b1309ba8ed5d4731a72fffa8f4f556d6"
+ ],
+ "app/ppsv3-env/Lib/site-packages/shapely/_geometry_helpers.cp311-win_amd64.pyd": [
+  238592,
+  "39d2b4b38296d4546e27013b98525af5a1ed91947a0feef41825a0dc6c08d3bc"
+ ],
+ "app/ppsv3-env/Lib/site-packages/shapely/_geos.cp311-win_amd64.pyd": [
+  50176,
+  "218c857d0bd5499f5c82c5235baca0e6c632f7cc0e503efc24c4286e9b59993b"
+ ],
+ "app/ppsv3-env/Lib/site-packages/shapely/lib.cp311-win_amd64.pyd": [
+  166400,
+  "50be0f564d51f7ed88d4ebf6db0ea72fd7c1c1c89321614b3df71c6a72cb8f58"
+ ],
+ "app/ppsv3-env/Lib/site-packages/ujson.cp311-win_amd64.pyd": [
+  65536,
+  "9755dab95cf9d05035dac1ffa0c5ae482d25d66494d4cd62ee1fb2dae62b2cc8"
+ ],
+ "app/ppsv3-env/Lib/site-packages/wcwidth/_wcwidth_c.pyd": [
+  1295360,
+  "a80c704aead0bbcd7f743bfdbde48fb3878e3b8fd37bfd7d383bcd18422891f8"
+ ],
+ "app/ppsv3-env/Lib/site-packages/yaml/_yaml.cp311-win_amd64.pyd": [
+  272384,
+  "e815eb73b602f81649f75d73eb8503c095770f46b2dc68b21133f36e19748897"
+ ],
+ "app/ppsv3-env/Lib/site-packages/zxing_cpp.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll": [
+  575056,
+  "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde"
+ ],
+ "app/ppsv3-env/Lib/site-packages/zxingcpp/zxingcpp.cp311-win_amd64.pyd": [
+  1859072,
+  "ce0a007d83533e4515270dcd5ec063acf083ace983d7d3dec5bf87cdc636c9ae"
+ ],
+ "app/ppsv3-env/Library/bin/ffi-8.dll": [
+  31232,
+  "922fe231d83f412d351e2560714e248d097aae0b44c8410fb1826411e2528e69"
+ ],
+ "app/ppsv3-env/Library/bin/libbz2.dll": [
+  77824,
+  "7f3ddbb88b670d79ada028480067ccdf240601319128e40eec8dce1daf4a9238"
+ ],
+ "app/ppsv3-env/Library/bin/libcrypto-3-x64.dll": [
+  7203840,
+  "7ff26fb03c914b87e22f55c6abed6eda0bfbfc628f9c1f1fde67993ddf1f8d47"
+ ],
+ "app/ppsv3-env/Library/bin/libexpat.dll": [
+  292352,
+  "43ebbe8645501bb20b9bf01e5b6b9fad2c44e85499a81d86a4ab45abc937d019"
+ ],
+ "app/ppsv3-env/Library/bin/liblzma.dll": [
+  188928,
+  "1de96c3a5a1e28c5e8582a4436e63b5d5db87c89d1a8437a7046970b9ecf4878"
+ ],
+ "app/ppsv3-env/Library/bin/libssl-3-x64.dll": [
+  1294848,
+  "a1b3fd1f6eb95812e4fc3c68106f8ebec6b3f9dad9ff873ce4eebe20582b6f4f"
+ ],
+ "app/ppsv3-env/Library/bin/sqlite3.dll": [
+  3344384,
+  "4592aefe95e0651335a94a0b5e27eeebfcdc084dc721087db105789b7755928d"
+ ],
+ "app/ppsv3-env/Library/bin/zlib1.dll": [
+  134656,
+  "955b8aedcef4546f0e9218014f4743047ab9980e882b507177c4348fbc9e0f45"
+ ],
+ "app/ppsv3-env/Library/ssl/cert.pem": [
+  223646,
+  "bb92c6ac31c92f4f553bffd6bf093db02c858c23e111b0b4df9bafa3fdbe00d1"
+ ],
+ "app/ppsv3-env/api-ms-win-core-console-l1-1-0.dll": [
+  22984,
+  "8d989910e383aa44676ad12c2317d3f5c72e2b2bd2a59b5c5321d0de5275fd0e"
+ ],
+ "app/ppsv3-env/api-ms-win-core-console-l1-2-0.dll": [
+  23024,
+  "e3002047c1955dacf0cafc730fbb34bb3b4b9ae77c11f8f349c5e07e64d69bff"
+ ],
+ "app/ppsv3-env/api-ms-win-core-datetime-l1-1-0.dll": [
+  23024,
+  "25983f3b74a9bcd768b7873debd14c705be8ca04e986ca5ba3818e4a717de8fa"
+ ],
+ "app/ppsv3-env/api-ms-win-core-debug-l1-1-0.dll": [
+  22984,
+  "fa220d95984f39664e841edbda9b46244b9242c48c4e0ee5286cf63f17d5fef0"
+ ],
+ "app/ppsv3-env/api-ms-win-core-errorhandling-l1-1-0.dll": [
+  22984,
+  "579c085faebf4c4cf493cb38d08afe20011fac876ddf991d8462f3cb0d898170"
+ ],
+ "app/ppsv3-env/api-ms-win-core-fibers-l1-1-0.dll": [
+  22984,
+  "29ae955fa0430d96b47862ea4cf2bf6bd47b1c08711677d444e2044ab91d6808"
+ ],
+ "app/ppsv3-env/api-ms-win-core-fibers-l1-1-1.dll": [
+  23024,
+  "e32e9854c1747ed09962117438ac824cce838def70308e22e47a5ca33495423c"
+ ],
+ "app/ppsv3-env/api-ms-win-core-file-l1-1-0.dll": [
+  27080,
+  "6f69dea705049a2563168cb359cd5b7796abe0603cbd93a26757967f0439c838"
+ ],
+ "app/ppsv3-env/api-ms-win-core-file-l1-2-0.dll": [
+  23024,
+  "f7922920ef8ce15df17864e1b28db3128f54488b020ea1358dedcd0665260da7"
+ ],
+ "app/ppsv3-env/api-ms-win-core-file-l2-1-0.dll": [
+  22984,
+  "c1321f29af68b59e4a17a65c79cb9c3e87f57a744a1d4456d2aa21a4cf204a5f"
+ ],
+ "app/ppsv3-env/api-ms-win-core-handle-l1-1-0.dll": [
+  23024,
+  "e90c0ae2d651b4f817382752e0e3b46a8d4e8d09165c2e29e6d321de937872ea"
+ ],
+ "app/ppsv3-env/api-ms-win-core-heap-l1-1-0.dll": [
+  22984,
+  "e155c770d1557d6803a7653efdc7116297fe7c255f83584959619815e21b4f48"
+ ],
+ "app/ppsv3-env/api-ms-win-core-interlocked-l1-1-0.dll": [
+  22984,
+  "681d92477289167929ac6958fd57cb63c5783b5e015837bd598d80600ce220fb"
+ ],
+ "app/ppsv3-env/api-ms-win-core-kernel32-legacy-l1-1-1.dll": [
+  23024,
+  "acdfa6f358595e7ebc8c63267c2d0a00bd9fde14b50c3bac144707220d3614c8"
+ ],
+ "app/ppsv3-env/api-ms-win-core-libraryloader-l1-1-0.dll": [
+  23024,
+  "8d910abfdf9f27162746f937f74c0b15fe2cafa70d6c01f7968746acdf450804"
+ ],
+ "app/ppsv3-env/api-ms-win-core-localization-l1-2-0.dll": [
+  22984,
+  "f835c44eccdb2357903d5684513d63beaa205f25d10c5447a405cfd36df8c682"
+ ],
+ "app/ppsv3-env/api-ms-win-core-memory-l1-1-0.dll": [
+  22984,
+  "0e3a542343165cb328f48f28c1fe25c8a621fae0caf27249d8bb55b8b20d8085"
+ ],
+ "app/ppsv3-env/api-ms-win-core-namedpipe-l1-1-0.dll": [
+  22984,
+  "df6e9ca6ef8a07c87ff2dcf3ef528424ea97d75e253f89bf8926f55be665a290"
+ ],
+ "app/ppsv3-env/api-ms-win-core-processenvironment-l1-1-0.dll": [
+  23024,
+  "6fa902400d19f4b7266fbe0f5569624331cfbfea5ede3de7f20d198e7c747f02"
+ ],
+ "app/ppsv3-env/api-ms-win-core-processthreads-l1-1-0.dll": [
+  22984,
+  "3c529ab58034bf352d97482d8eae7f3f3cc595b31fadeec350074d1d2c0505da"
+ ],
+ "app/ppsv3-env/api-ms-win-core-processthreads-l1-1-1.dll": [
+  23024,
+  "c92b977b170c0a06b01f4045ca33d15ae57f8e3213db1f33156aeb643e7c8754"
+ ],
+ "app/ppsv3-env/api-ms-win-core-profile-l1-1-0.dll": [
+  22984,
+  "e0d3508e4495dfc54bbcbd7c0916339a0e05dda9e43b1c7893157e83eed265c8"
+ ],
+ "app/ppsv3-env/api-ms-win-core-rtlsupport-l1-1-0.dll": [
+  22984,
+  "1cbe14504f585673fed7e1dcad258c715974ab1867f9375ee62de1386b19b4b0"
+ ],
+ "app/ppsv3-env/api-ms-win-core-string-l1-1-0.dll": [
+  22984,
+  "b274bc1864732b4d140e03f121a25c822a61b5ff10c4aaf54d51e7aeffe5c2e2"
+ ],
+ "app/ppsv3-env/api-ms-win-core-synch-l1-1-0.dll": [
+  23024,
+  "5eabb010a676798eaa698bbe5ca9751a116913ba2cf256affeec7dd2f941e98a"
+ ],
+ "app/ppsv3-env/api-ms-win-core-synch-l1-2-0.dll": [
+  22984,
+  "32efdc93bf6784426af1361407a863235a34bde07ba8e04298407d2909c617f3"
+ ],
+ "app/ppsv3-env/api-ms-win-core-sysinfo-l1-1-0.dll": [
+  22984,
+  "ca97bf92a229bf8b5fdac8714097f534783e495f16a00caa0a95a1a0a8e18d96"
+ ],
+ "app/ppsv3-env/api-ms-win-core-sysinfo-l1-2-0.dll": [
+  22984,
+  "45748e40f96991126c65fd2c5e9196405f497d9d0b760b0e1d7aeecdbf571e93"
+ ],
+ "app/ppsv3-env/api-ms-win-core-timezone-l1-1-0.dll": [
+  22984,
+  "c175d1ba58924cb0791f61d038306a5b853db66baf572573f2900dde9a86ca7a"
+ ],
+ "app/ppsv3-env/api-ms-win-core-util-l1-1-0.dll": [
+  23024,
+  "d2f8608cdffc43adeda09cfb8dc6f02498ad2c1cf690c4cab36b11257ea16856"
+ ],
+ "app/ppsv3-env/api-ms-win-crt-conio-l1-1-0.dll": [
+  22984,
+  "ab006b58e4ab4864d3a651df03de33846c833daf50c0fad559e45a2c3e3e1044"
+ ],
+ "app/ppsv3-env/api-ms-win-crt-convert-l1-1-0.dll": [
+  27080,
+  "1f3b952226e62fbba0694fc1cf569a19402f865a05300cd1efb74a4bc7a769c1"
+ ],
+ "app/ppsv3-env/api-ms-win-crt-environment-l1-1-0.dll": [
+  22984,
+  "6b3030884c99d6e548274ebf8ad0064d739dd4576ac959c4d8207e9f54118fce"
+ ],
+ "app/ppsv3-env/api-ms-win-crt-filesystem-l1-1-0.dll": [
+  23024,
+  "05d7649efb07a5e8f286139916c483baf7dcd524afed5ff2f253a9ee70d8be80"
+ ],
+ "app/ppsv3-env/api-ms-win-crt-heap-l1-1-0.dll": [
+  22984,
+  "9dc389cbcc6e8f25bb2a70c508c21d0d1596e034b351a8d34498ef3e525d01c4"
+ ],
+ "app/ppsv3-env/api-ms-win-crt-locale-l1-1-0.dll": [
+  23024,
+  "8754f0e5582adc00dd84cb023b7619988ed4e5b7725fbbb8786e47e01435fe3e"
+ ],
+ "app/ppsv3-env/api-ms-win-crt-math-l1-1-0.dll": [
+  31176,
+  "9617b5cef40b775d8a8a5233258c706a70beaf99fc41f05879b62164736e5af1"
+ ],
+ "app/ppsv3-env/api-ms-win-crt-multibyte-l1-1-0.dll": [
+  31176,
+  "681c7e405bada7be00cc4375fd2dd49bce619d08d314246731c9ecfb2d313aab"
+ ],
+ "app/ppsv3-env/api-ms-win-crt-private-l1-1-0.dll": [
+  76272,
+  "5132ba1775b97c3b79780f612ce0dc354465140bdfb38c68f34c2cacb3a057fc"
+ ],
+ "app/ppsv3-env/api-ms-win-crt-process-l1-1-0.dll": [
+  22984,
+  "65bfc9f242e5d991b46e524fde68c0b0a3c60b2a08235caddcbc2ed8c89611f9"
+ ],
+ "app/ppsv3-env/api-ms-win-crt-runtime-l1-1-0.dll": [
+  27080,
+  "04ec0cdc875853129aed1337878e2bc0165ffd3033aee2ed5de6c9ca5b503227"
+ ],
+ "app/ppsv3-env/api-ms-win-crt-stdio-l1-1-0.dll": [
+  27120,
+  "005ea25b0b46c1d769765a2670825aeedfa33d94f84f4a19def2f8ef06a54e29"
+ ],
+ "app/ppsv3-env/api-ms-win-crt-string-l1-1-0.dll": [
+  27080,
+  "e138ef20086bed364499234b56870e8aba20b7e608924ed600653e80dec3187e"
+ ],
+ "app/ppsv3-env/api-ms-win-crt-time-l1-1-0.dll": [
+  22984,
+  "fb7159907f76246b29faf6c379e5afcdd88fba60f9edb6ba7ac7fb3e60b5894f"
+ ],
+ "app/ppsv3-env/api-ms-win-crt-utility-l1-1-0.dll": [
+  22984,
+  "d903f9b78276ebc9786c72296bd3b45d1eaddfdeecb4a486986308b6d8b87a25"
+ ],
+ "app/ppsv3-env/concrt140.dll": [
+  368064,
+  "8efda0374a4b4df975feeefbea3d86cafdd36802a0144c3d261295bd268071c7"
+ ],
+ "app/ppsv3-env/msvcp140.dll": [
+  652136,
+  "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685"
+ ],
+ "app/ppsv3-env/msvcp140_1.dll": [
+  35696,
+  "1c6522f4d005539109aa040f063659704bfda94a224142f50942573cfbcf7ec9"
+ ],
+ "app/ppsv3-env/msvcp140_2.dll": [
+  271800,
+  "56318c983acc3914f8523be61f6b1f1c91e6c1ae4b6c531169882aa59baaec6b"
+ ],
+ "app/ppsv3-env/msvcp140_atomic_wait.dll": [
+  58736,
+  "8b10c6bd4c3c427ce7c8be96ef0fef0f8187bc236962be62a03caef834b37dcd"
+ ],
+ "app/ppsv3-env/msvcp140_codecvt_ids.dll": [
+  31080,
+  "695dbb4921cc1536429d238488cbee73581357a2fa05bb5c87b0f6ae48efcaca"
+ ],
+ "app/ppsv3-env/python.exe": [
+  93184,
+  "ebaa567a05430aed7b109d77f47098584c5bdc746d9816125349b5a0ad65f2f3"
+ ],
+ "app/ppsv3-env/python3.dll": [
+  55296,
+  "e54313769fc7324e602ecb5b4517161197a3268b9811305763cdac60e292c299"
+ ],
+ "app/ppsv3-env/python311.dll": [
+  6193664,
+  "447c6c9af29df6758a90b531a60896e70a4b519b8432c7fc629c6d771d547acc"
+ ],
+ "app/ppsv3-env/python311.zip": [
+  7395409,
+  "bb4fb7c7a70d2a468f9918b0fbebd25944740c1913a3b6f81403691587b0e6a2"
+ ],
+ "app/ppsv3-env/ucrtbase.dll": [
+  1378760,
+  "4d1033ef29f639ae1b1033561f966574f3418b835ecbb7235127bf68bdb1bff3"
+ ],
+ "app/ppsv3-env/vcamp140.dll": [
+  426352,
+  "5f8760c808e0e56b80d8884072007703ae48494e91f37e4ec986bcfd6632cff6"
+ ],
+ "app/ppsv3-env/vccorlib140.dll": [
+  351600,
+  "d247b63cf9b93a5769b5ac205e10fe29029c8ddce1b800159dc6061a36a1c149"
+ ],
+ "app/ppsv3-env/vcomp140.dll": [
+  213864,
+  "294397f642d824a97de354aa625f993a97f34d729eca1bde56d5a897ae574888"
+ ],
+ "app/ppsv3-env/vcruntime140.dll": [
+  176488,
+  "eb1ee979bf02324712346e5bdbfc59c785388bc50d18cc2688aae4b0734915a0"
+ ],
+ "app/ppsv3-env/vcruntime140_1.dll": [
+  50544,
+  "a14b4a42a2c6df04d6d53a8340816023d953406f7f3d94996c7cab30c414ff63"
+ ],
+ "app/ppsv3-env/vcruntime140_threads.dll": [
+  38840,
+  "44a0a0b925242699f2b31bf40a43b54ab3513584dfe7869521d1983e40ea1f06"
+ ],
+ "app/ppsv3-env/zlib.dll": [
+  90624,
+  "60c49bbb5ef31b5c46e159b1fffa4ce806d1ca0bbc51c065d22cb3987c6ca108"
+ ],
+ "app/ppsv3-tables/models/PP-DocLayout-L/inference.json": [
+  1081389,
+  "d25813273051801894d97c11725a246b529be6d3f0556298ac27a37305d2f21b"
+ ],
+ "app/ppsv3-tables/models/PP-DocLayout-L/inference.pdiparams": [
+  129021913,
+  "4df69115349e1e6215629d058e3bc7f087cad7a0d2776ef40c463daf73c38982"
+ ],
+ "app/ppsv3-tables/models/PP-DocLayout-L/inference.yml": [
+  1871,
+  "fbdbb903efd3d82db5800f9ae3e2477d2d84525956ef410ffe8e64bbaad02fa5"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/flatbuffers-26.12.11.dist-info/METADATA": [
+  937,
+  "584cce2444f861d05d9222b6b3fb1ab1cb9ffb729b4150fcbcbd6217b823bbaf"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/flatbuffers-26.12.11.dist-info/WHEEL": [
+  91,
+  "98e75747d0b7c0c568bfb71263c3d8f970b3a374a6996087bc642be5cb09a1aa"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/flatbuffers-26.12.11.dist-info/licenses/LICENSE": [
+  11358,
+  "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/flatbuffers-26.12.11.dist-info/top_level.txt": [
+  12,
+  "5175562c0f32b3a1dea93cfaadf29eb28714aba967f992fc9a1642fdcab90447"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/flatbuffers/__init__.py": [
+  751,
+  "bc966ba9938e4ca74134c6bf89329403a5891bf73f373286a455ce7b5220b62c"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/flatbuffers/_version.py": [
+  696,
+  "c9a9903febcde60bc830d1d2ac6eec9eda773d0b64057273fcae81774d0f05d6"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/flatbuffers/builder.py": [
+  25059,
+  "14ce5dba96fe28f98fe3cf5cbb2d2f11e833dd0abe4a4c8206572efec1ad9c29"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/flatbuffers/compat.py": [
+  2373,
+  "8a1052a560c248bfaf80b4b266d72ef0b5f7648df0cfd2e1b6a22d6361906608"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/flatbuffers/encode.py": [
+  1550,
+  "d8eaf79a05910242625a0f868186ac0d4e33207a505375b4e9f9888706f3e6e3"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/flatbuffers/flexbuffers.py": [
+  44454,
+  "c85f16af82e8f1625bfa98fd34d6886312f0ce51c7c93ae833488ef1fc83c1b5"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/flatbuffers/number_types.py": [
+  3762,
+  "8a33b441c262bb19507a0a0139e774bfd9b40ddcd36475b1a5305952acec5870"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/flatbuffers/packer.py": [
+  1164,
+  "2cd5b29bc620151a878dc3de1a9618de29c21961fa5e76e440ab403ed14455ab"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/flatbuffers/table.py": [
+  4818,
+  "7226139aafc2cc0b98a5bdca0159e5ef933ce2278285f6f22a77be7451f3c305"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/flatbuffers/util.py": [
+  1608,
+  "991550d55a07a7430930db514d4195cc02f03784ff0be535e2d31b8fdf69cb60"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/onnxruntime-1.32.0.dist-info/METADATA": [
+  6099,
+  "206f37f65f1b4e61890ea454b9c66f352a4ccff3f43fcce6b857d7816e68a983"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/onnxruntime-1.32.0.dist-info/WHEEL": [
+  101,
+  "1a9f3a5de102f19bf0005d0de545de9e5cc56b984c2ab5fc88ff8293ef5cc2c2"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/onnxruntime-1.32.0.dist-info/top_level.txt": [
+  12,
+  "ce4fdf2447a4ad39bd0cbc57d8bc067a0a2456a3fa6e5a8f845a0c22e87436ff"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/onnxruntime/LICENSE": [
+  1094,
+  "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/onnxruntime/Privacy.md": [
+  6635,
+  "8c26e1fc8581d9553e475250fe014e3d1e5ea4ae9f1cb084a068ff8601703dc9"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/onnxruntime/ThirdPartyNotices.txt": [
+  341120,
+  "bf8073fd6a112ac2a656bb60799652127e881689e51d37ad20df446cd5188b2d"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/onnxruntime/__init__.py": [
+  22595,
+  "0594c7fdec78001001d198f5f4ed905c7b3d7eeaf80b69373e1215ed4798f2c3"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/onnxruntime/capi/__init__.py": [
+  251,
+  "b91a78a4cb5fa1ac81859804b2216a1420f5dd8e8b528f3615d66c417f17f0b2"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/onnxruntime/capi/_ld_preload.py": [
+  413,
+  "962e9c6d9eb88437d49dd6ade26a6b516ce8c0b6b7450770d2ad84e7ab171701"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/onnxruntime/capi/_pybind_state.py": [
+  1533,
+  "9db5299d49dcc01bf9a60240f32ba00d82510384d37c2d206983840f98c3f920"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/onnxruntime/capi/build_and_package_info.py": [
+  54,
+  "e9dbfb08592f7b4dcd38d978adbc7c45c015f2288cd25aeadd828b7627c6579c"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/onnxruntime/capi/onnxruntime_inference_collection.py": [
+  87019,
+  "d8238915120038b6367a9c4e90c0947316d679962dccc489a054755ba0b2456e"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/onnxruntime/capi/onnxruntime_providers_shared.dll": [
+  21816,
+  "f5d764608b85d8715bceb373517ca7fe48d214b47f3bab8937e3ce6661c86572"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/onnxruntime/capi/onnxruntime_pybind11_state.pyd": [
+  23481696,
+  "645ce3a13646dc58ce7fd12cb9c9fb11f811c2169fcffeeab98cf63f0db4070b"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/onnxruntime/capi/onnxruntime_validation.py": [
+  6949,
+  "a7d02f7973eeefc07e15de303ad0528acbd6de56ae32641ff42c498abb6d7e4f"
+ ],
+ "app/ppsv3-tables/static_cpu/runtime/onnxruntime/capi/version_info.py": [
+  34,
+  "f269b55535c5f31831e8df2f14d7b44e28a4f6a760f55be2f5fdf66cf13d92dc"
+ ],
+ "app/tables-experimental/models/PP-LCNet_x1_0_table_cls/inference.json": [
+  104441,
+  "43401e76ed7b0e34787533016ea4ec9193d5b5964c3f948991fc5b531651ef33"
+ ],
+ "app/tables-experimental/models/PP-LCNet_x1_0_table_cls/inference.pdiparams": [
+  6743918,
+  "d0224afd9cfddf22da17407c6c78491baaa1f25922fbb312c9b0d2037c802db0"
+ ],
+ "app/tables-experimental/models/PP-LCNet_x1_0_table_cls/inference.yml": [
+  762,
+  "891b1f4b0ccddaf6aca0fce8c8a38e5ab5da9f62fb9adaa7c75e161ee03bb787"
+ ],
+ "app/tables-experimental/models/RT-DETR-L_wired_table_cell_det/inference.json": [
+  1081363,
+  "abea237f1e53d3dc3bf7ea1321dfebe78552a6070e567dfc94028b622fd575e8"
+ ],
+ "app/tables-experimental/models/RT-DETR-L_wired_table_cell_det/inference.pdiparams": [
+  128841073,
+  "357321c2845f0a035e8d118622649685a3cdb89d28b09a64e45a5a3df7a9fedc"
+ ],
+ "app/tables-experimental/models/RT-DETR-L_wired_table_cell_det/inference.yml": [
+  1630,
+  "edf6d6180f2b9e3e666c744ee5ded38a72c6ef9056cd193250e3e55ba268acef"
+ ],
+ "app/tables-experimental/models/RT-DETR-L_wireless_table_cell_det/inference.json": [
+  1081363,
+  "abea237f1e53d3dc3bf7ea1321dfebe78552a6070e567dfc94028b622fd575e8"
+ ],
+ "app/tables-experimental/models/RT-DETR-L_wireless_table_cell_det/inference.pdiparams": [
+  128841073,
+  "c0f8c9ea07be8916ece73a8acf807bd21aed3ef11969b319c2dccb2406774c34"
+ ],
+ "app/tables-experimental/models/RT-DETR-L_wireless_table_cell_det/inference.yml": [
+  1633,
+  "f2d0f00ea42aacc162f72a35cf54330e392a7d669e9a1b43896d3bd77a512621"
+ ],
+ "app/tables-experimental/models/SLANeXt_wired/inference.json": [
+  959302,
+  "5b872f08e74f628ca1db8405db147e82e6e0c7cb358e101fd01cdafc946632d8"
+ ],
+ "app/tables-experimental/models/SLANeXt_wired/inference.pdiparams": [
+  364771513,
+  "ff0362a30f707fa7d27d8453c4396b992fca287377a42d01515bca6eeb3908f5"
+ ],
+ "app/tables-experimental/models/SLANeXt_wired/inference.yml": [
+  2066,
+  "abbbd1b4dc6b1a2e9cd34c035514da53a1a6b1ec267292b0b8802025650a33bf"
+ ],
+ "app/tables-experimental/models/SLANeXt_wireless/inference.json": [
+  959302,
+  "5b872f08e74f628ca1db8405db147e82e6e0c7cb358e101fd01cdafc946632d8"
+ ],
+ "app/tables-experimental/models/SLANeXt_wireless/inference.pdiparams": [
+  364771513,
+  "6bf0568e24638491c75920954a92583d8c0d46aa76a2a635fb2fa666ffb618ff"
+ ],
+ "app/tables-experimental/models/SLANeXt_wireless/inference.yml": [
+  2069,
+  "58d1d7fdffd3e58cfec98571b817ea012f2107d644bd4f8e4607fae84f1923a6"
+ ]
+}

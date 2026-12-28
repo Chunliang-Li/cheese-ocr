@@ -1,0 +1,11 @@
+{
+  "name": "cheese-ocr",
+  "version": "1.0.0",
+  "default": "cheese-ocr-V1",
+  "sha256": "af1f6f8ee84ddd08d20767b9d5e1a95d5498f2681bb516edd46d7078bfecf449",
+  "dictionary": "1aa1987a5b76e7813f0a05f6aa80d2d2187faa3f6673566f9ba90ead872afcbe",
+  "classes": 19650,
+  "views": 1,
+  "device": "auto",
+  "training": false
+}

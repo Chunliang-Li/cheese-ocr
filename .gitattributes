@@ -1,0 +1,7 @@
+* -text
+*.zip binary
+*.png binary
+*.ico binary
+*.pdparams binary
+*.onnx binary
+*.pdiparams binary

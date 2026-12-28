@@ -1,0 +1,12 @@
+{
+  "source": "af1f6f8ee84ddd08d20767b9d5e1a95d5498f2681bb516edd46d7078bfecf449",
+  "dictionary": "1aa1987a5b76e7813f0a05f6aa80d2d2187faa3f6673566f9ba90ead872afcbe",
+  "tensors": 342,
+  "tokens": 19650,
+  "files": {
+    "inference.json": "1e195d9500cef688445a88e87c64ed97504bb193350c185af97af33e797ad119",
+    "inference.pdiparams": "a9623d9f40609b4c845c16a3338c76574da4d16f788a08c77f753b27980fb4af"
+  },
+  "operators": 756,
+  "extra": 1
+}

@@ -1,0 +1,13 @@
+# Sealed assets are byte-pinned across Windows and Unix.
+*.onnx binary
+*.pdparams binary
+*.pdiparams binary
+*.zip binary
+*.png binary
+*.ico binary
+*.txt -text
+*.json -text
+*.yml -text
+app/engine/** -text
+app/ppsv3-tables/static_gpu/** -text
+app/ppsv3-tables/static_cpu/** -text
