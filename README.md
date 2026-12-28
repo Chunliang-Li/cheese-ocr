@@ -29,6 +29,31 @@ Cheese-ocr-V1是基于百度PPv6-small训练得来的专用于语言学内容进
 
 ---
 
+## 本次开放了哪些内容？
+
+首版提供 **两套 Windows 桌面程序、一套可编辑的应用源码、一份完整的识别器原始权重，以及一套可独立调用的文字行模型**。CPU 与 GPU 使用同一套识别权重。源码和模型可直接在仓库中查看，编译好的程序请到 [Releases 下载](https://github.com/Chunliang-Li/cheese-ocr/releases/tag/v1.0.0)。
+
+### 代码仓库里的文件
+
+| 组成 | 位置 | 包含什么 |
+|:--|:--|:--|
+| 桌面端源码 | [GPU源码与权重/desktop](./GPU源码与权重/desktop/) | Rust / Tauri 工程，含窗口、文件队列、截图、校对与导出界面、图标、构建配置和依赖版本锁定文件。 |
+| 识别引擎 | [app/engine](./GPU源码与权重/app/engine/) | 网络配置 `rec.yml`、模型构建与 CTC 解码、行图预处理、文字检测与方向模型，以及保留原始结构的上游 `ppocr.zip` 源码。 |
+| 应用与文档处理 | [app/ppsv3-tables](./GPU源码与权重/app/ppsv3-tables/) · [命令行](./GPU源码与权重/app/ocr.py) · [本机 API](./GPU源码与权重/app/本机API.md) | CPU / GPU 推理、设备切换、PDF 与电子书处理、排版和表格、结果导出及本机接口。目录名虽带 GPU，源码同时包含 CPU 后端。 |
+| 原始权重与网络结构 | [模型目录](./GPU源码与权重/app/ppsv3-tables/models/cheese-ocr-V1/) · [时序头](./GPU源码与权重/app/ppsv3-tables/runtime_temporal.py) · [加载器](./GPU源码与权重/load_weights.py) | `cheese-ocr-V1.pdparams` 含完整基座与时序头，并非增量补丁。随附原序词表 `dict.txt` 和模型配置 `model.json`，供研究和二次开发。 |
+| 独立识别模型 | [cheese-ocr-V1](./cheese-ocr-V1/) | `cheese-ocr-V1.onnx` 是包含参数的单文件模型；`paddle/` 内有默认编号图、全概率图和共用参数。还提供专用词表、输入输出配置、摘要和 `recognize.py` 双后端示例。 |
+| 开发环境装配 | [prepare_runtime.py](./GPU源码与权重/prepare_runtime.py) · [runtime-files.json](./GPU源码与权重/runtime-files.json) | 按清单从完整 GPU 包提取配套运行库及版面、表格模型，在新目录装配开发版，无需接触训练材料。 |
+| 文档与许可 | [CPU 操作指南](./docs/CPU.md) · [GPU 操作指南](./docs/GPU.md) · [贡献者](./CONTRIBUTORS.md) · [应用许可](./LICENSE) · [模型许可](./cheese-ocr-V1/LICENSE) · [第三方声明](./THIRD_PARTY.md) | 使用、开发、授权范围和上游来源。 |
+
+### 版本发布里的文件
+
+- **CPU 版（1 个 ZIP）**：`CPU/cheese-ocr.exe`、`app/`、使用说明和许可。内置 CPU 运行环境、识别模型、检测与方向组件、完整排版及有线表和无线表模型。
+- **GPU 版（2 个 ZIP 合成 1 套程序）**：第 1 包包含程序入口、模型、文档处理组件及部分运行库，第 2 包补齐 Paddle 和 cuBLAS 组件。合并后在同一个 `GPU/` 内运行，支持 NVIDIA GPU 加速与 CPU 回退。
+- **独立模型（1 个 ZIP）**：把上面的 `cheese-ocr-V1/` 单独打包。无需安装桌面程序，但需要自己的推理环境。
+- **`SHA256SUMS.txt`**：四个 ZIP 的 SHA-256 校验值。GitHub 自动生成的 `Source code` 另为本版本仓库快照，不是桌面程序。
+
+**未公开**：训练数据集、真书裁图、原书、转写标注及私人运行记录。开放的原始权重可用于继续研究，但本仓库不是包含全部历史数据和训练环境的一键重训包。
+
 ## 下载和使用
 
 [首版发布与详细操作步骤](https://github.com/Chunliang-Li/cheese-ocr/releases/tag/v1.0.0) · [文件校验值](https://github.com/Chunliang-Li/cheese-ocr/releases/download/v1.0.0/SHA256SUMS.txt)
