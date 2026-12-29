@@ -1,5 +1,7 @@
 # cheese-ocr · 识读工作台｜CPU 完整排版精简版
 
+> 本页记录 Windows v1.0.0 首版。已有完整包的用户升级 v1.1.0 只需[前端更新包](./Windows-v1.0-to-v1.1.0.md)，不必重下完整包。
+
 Windows x64 本机离线使用。**双击同目录的 cheese-ocr.exe**。请保留旁边的 app 文件夹，不要只复制一个程序图标。选择普通可写目录，避免在压缩包里运行。无需另装 Python、Paddle、Rust 或 CUDA。
 
 ## 日常操作

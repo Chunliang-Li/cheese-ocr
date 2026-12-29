@@ -1,4 +1,16 @@
-# Cheese-ocr-V1开源模型发布
+# cheese-ocr v1.1.0｜语言学 OCR
+
+[Windows 源码](./GPU源码与权重/desktop/) · [Mac 源码](./macOS/) · [Windows 老用户更新教程](./docs/Windows-v1.0-to-v1.1.0.md) · [正式下载](https://github.com/Chunliang-Li/cheese-ocr/releases)
+
+**这里是 v1.1.0 源码。** 可下载的程序以 [Releases 已公开的版本](https://github.com/Chunliang-Li/cheese-ocr/releases) 为准。请勿把 **Code → Download ZIP** 或 **Source code** 当成安装包。
+
+- **Windows v1.0.0 老用户**：原 CPU 或 GPU 版能正常用，等 v1.1.0 出现在发布页后，只下约 **1.6 MB** 的 `cheese-ocr-v1.1.0-Windows-x64-frontend.zip`。[查看放置位置、检查版本及回退方法](./docs/Windows-v1.0-to-v1.1.0.md)。
+- **Windows 首次安装**：v1.1.0 CPU 版只需一个 ZIP，GPU 版请下齐 `.7z.001`、`.7z.002`，放在同一目录，用 7-Zip 或 Bandizip **只解压 `.001`**。下方保留的双 ZIP 说明只适用于 v1.0.0。
+- **Apple 芯片 Mac**：目标系统为 macOS 13.4 及以上。请看 [Mac 构建与使用说明](./macOS/README.md)，不适用 Windows 前端包。特别感谢 **Sumyez** 提供 Mac 编译帮助。
+
+本版支持按原页位置校对，点击文字后逐行修改。「完整排版」可以保留插图，导出带正文、图片和表格的 Word 文档。新增鸣谢、关注作者和 Star 入口；检测更新通过 GitHub 查询，默认只手动检查，不自动安装。前端升级至 1.1.0，识别引擎、模型和版面组件的基线仍为 1.0.0。
+
+## Cheese-ocr-V1 开源识别模型
 
 Cheese-ocr-V1是基于百度PPv6-small训练得来的专用于语言学内容进行OCR识别的小模型。开发者本人并不懂模型训练，所以整个训练操作都由DeepSeek与GPT协助完成，开发者只为AI提供训练方向和问题解决方案。
 
@@ -33,23 +45,24 @@ Cheese-ocr-V1是基于百度PPv6-small训练得来的专用于语言学内容进
 
 ---
 
-## 本次开放了哪些内容？
+## 源码和下载内容
 
-首版提供 **两套 Windows 桌面程序、一套可编辑的应用源码、一份完整的识别器原始权重，以及一套可独立调用的文字行模型**。CPU 与 GPU 使用同一套识别权重。源码和模型可直接在仓库中查看，编译好的程序请到 [Releases 下载](https://github.com/Chunliang-Li/cheese-ocr/releases/tag/v1.0.0)。
+本仓库提供两端桌面应用源码、识别引擎、识别器原始权重和可独立调用的文字行模型。Windows CPU、GPU 和 Mac 共用同一套文字识别权重。
 
 ### 代码仓库里的文件
 
 | 组成 | 位置 | 包含什么 |
 |:--|:--|:--|
-| 桌面端源码 | [GPU源码与权重/desktop](./GPU源码与权重/desktop/) | Rust / Tauri 工程，含窗口、文件队列、截图、校对与导出界面、图标、构建配置和依赖版本锁定文件。 |
+| Windows 源码 | [GPU源码与权重/desktop](./GPU源码与权重/desktop/) | Rust / Tauri 工程，含窗口、文件队列、截图、校对与导出界面、图标、构建配置和依赖版本锁定文件。 |
+| Mac 源码 | [macOS](./macOS/) | Swift、SwiftUI、C++ 桥接、测试和构建脚本。原生 Apple 芯片版本，不依赖 Windows 运行环境。 |
 | 识别引擎 | [app/engine](./GPU源码与权重/app/engine/) | 网络配置 `rec.yml`、模型构建与 CTC 解码、行图预处理、文字检测与方向模型，以及保留原始结构的上游 `ppocr.zip` 源码。 |
 | 应用与文档处理 | [app/ppsv3-tables](./GPU源码与权重/app/ppsv3-tables/) · [命令行](./GPU源码与权重/app/ocr.py) · [本机 API](./GPU源码与权重/app/本机API.md) | CPU / GPU 推理、设备切换、PDF 与电子书处理、排版和表格、结果导出及本机接口。目录名虽带 GPU，源码同时包含 CPU 后端。 |
 | 原始权重与网络结构 | [模型目录](./GPU源码与权重/app/ppsv3-tables/models/cheese-ocr-V1/) · [时序头](./GPU源码与权重/app/ppsv3-tables/runtime_temporal.py) · [加载器](./GPU源码与权重/load_weights.py) | `cheese-ocr-V1.pdparams` 含完整基座与时序头，并非增量补丁。随附原序词表 `dict.txt` 和模型配置 `model.json`，供研究和二次开发。 |
 | 独立识别模型 | [cheese-ocr-V1](./cheese-ocr-V1/) | `cheese-ocr-V1.onnx` 是包含参数的单文件模型；`paddle/` 内有默认编号图、全概率图和共用参数。还提供专用词表、输入输出配置、摘要和 `recognize.py` 双后端示例。 |
 | 开发环境装配 | [prepare_runtime.py](./GPU源码与权重/prepare_runtime.py) · [runtime-files.json](./GPU源码与权重/runtime-files.json) | 按清单从完整 GPU 包提取配套运行库及版面、表格模型，在新目录装配开发版，无需接触训练材料。 |
-| 文档与许可 | [CPU 操作指南](./docs/CPU.md) · [GPU 操作指南](./docs/GPU.md) · [贡献者](./CONTRIBUTORS.md) · [应用许可](./LICENSE) · [模型许可](./cheese-ocr-V1/LICENSE) · [第三方声明](./THIRD_PARTY.md) | 使用、开发、授权范围和上游来源。 |
+| 文档与许可 | [首版 CPU 指南](./docs/CPU.md) · [首版 GPU 指南](./docs/GPU.md) · [贡献者](./CONTRIBUTORS.md) · [授权范围](./LICENSE) · [模型许可](./cheese-ocr-V1/LICENSE) · [第三方声明](./THIRD_PARTY.md) | 使用、开发、授权范围和上游来源。 |
 
-### 版本发布里的文件
+### v1.0.0 首版附件（历史下载）
 
 - **CPU 版（1 个 ZIP）**：`CPU/cheese-ocr.exe`、`app/`、使用说明和许可。内置 CPU 运行环境、识别模型、检测与方向组件、完整排版及有线表和无线表模型。
 - **GPU 版（2 个 ZIP 合成 1 套程序）**：第 1 包包含程序入口、模型、文档处理组件及部分运行库，第 2 包补齐 Paddle 和 cuBLAS 组件。合并后在同一个 `GPU/` 内运行，支持 NVIDIA GPU 加速与 CPU 回退。
@@ -71,7 +84,7 @@ Cheese-ocr-V1是基于百度PPv6-small训练得来的专用于语言学内容进
 
 [查看逐项上游来源、模型文件位置和原权重校验值](./UPSTREAM.md)。八套辅助模型的 Paddle 参数、推理图和配置已与官方发布文件逐一比对。
 
-## 下载和使用
+## 下载和使用（以下为 v1.0.0）
 
 [首版发布与详细操作步骤](https://github.com/Chunliang-Li/cheese-ocr/releases/tag/v1.0.0) · [文件校验值](https://github.com/Chunliang-Li/cheese-ocr/releases/download/v1.0.0/SHA256SUMS.txt)
 
@@ -82,7 +95,7 @@ Cheese-ocr-V1是基于百度PPv6-small训练得来的专用于语言学内容进
 | 只识别已裁好的文字行 | [完整模型包](https://github.com/Chunliang-Li/cheese-ocr/releases/download/v1.0.0/cheese-ocr-V1-model.zip) · [模型说明](./cheese-ocr-V1/README.md) · [Python 示例](./cheese-ocr-V1/recognize.py) |
 | 修改网络或接入自己的软件 | [原始权重](./GPU源码与权重/app/ppsv3-tables/models/cheese-ocr-V1/cheese-ocr-V1.pdparams) · [模型加载器](./GPU源码与权重/load_weights.py) · [源码和构建指南](./GPU源码与权重/README.md) |
 
-**CPU 版只下载一个 ZIP。GPU 版请下载两个 ZIP，分别解压到同一个空目录，让两份内容合到同一个 `GPU` 文件夹里。** 两份都是普通 ZIP，没有先后顺序。不要把 CPU 和 GPU 两套程序混在一起。
+**v1.0.0 CPU 版只下载一个 ZIP。GPU 版请下载两个 ZIP，分别解压到同一个空目录，让两份内容合到同一个 `GPU` 文件夹里。** 两份都是普通 ZIP，没有先后顺序。不要把 CPU 和 GPU 两套程序混在一起。
 
 1. Windows 10/11 x64：完整解压后，双击所选文件夹中的 `cheese-ocr.exe`。必须保留旁边的 `app` 文件夹，不要再拆开内部 ZIP。
 2. 把 PDF 或图片拖入窗口。扫描文档先选“快速文字”；有分栏、表格或需要阅读顺序时选“完整排版”。PDF 默认 200 DPI，页码可填 `1,3-5`。
@@ -141,6 +154,7 @@ Intel Core i5-12500H，16 GB 内存，静态 CPU 后端 6 线程。以下是引�
 ## 贡献者与致谢
 
 - 项目作者：[Chunliang-Li](https://github.com/Chunliang-Li)，负责训练方向、数据整理与校对、问题解决方案和版本发布。
+- Mac 编译协助：**Sumyez**。感谢社区移植作者和上游贡献者。
 - AI 协作贡献者：**DeepSeek** 与 **ChatGPT（OpenAI）**，协助训练、代码开发与问题排查。
 - 上游项目与致谢：**百度飞桨 PaddlePaddle、PaddleOCR、PaddleX 团队及社区贡献者**，提供基础模型、识别框架和文档解析组件。
 
@@ -148,6 +162,7 @@ Intel Core i5-12500H，16 GB 内存，静态 CPU 后端 6 线程。以下是引�
 
 ## 许可证
 
-- 桌面程序及应用代码：[GNU AGPL-3.0](./LICENSE)。
+- v1.1.0 自有部分：[Windows 桌面前端](./GPU源码与权重/desktop/LICENSE)和 [Mac 应用](./macOS/LICENSE)分别采用软件免费分发许可 1.0。可以商用、修改、免费分享和收费做识别或校对。依本许可取得的软件，未经另行授权，不得付费转卖、收费下载、设为付费会员专享或与收费商品、服务捆绑销售。
+- [许可范围](./LICENSE) · [Windows 变更说明](./许可与变更说明.md) · [Mac 授权范围](./macOS/Source/Resources/Licenses/授权范围与第三方说明.md)。既有授权不撤销；原有引擎和文档组件中适用 [GNU AGPL 第 3 版](./LICENSE-engine-AGPL-3.0.txt) 的部分保留原许可，不附加收费限制。
 - 独立识别模型、识别器权重和模型调用示例中作者有权授权的部分：[Apache-2.0](./cheese-ocr-V1/LICENSE)。
 - 上游模型、字表、文档扩展和运行库保留各自许可，详见[第三方说明与对应源码](./THIRD_PARTY.md)。

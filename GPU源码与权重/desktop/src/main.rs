@@ -356,9 +356,82 @@ impl Desk {
         let form = read_json(&out.join(format!("{stem}.forms.json"))).unwrap_or_else(|_| json!([]));
         let md = fs::read_to_string(out.join(format!("{stem}.md"))).unwrap_or_default();
         Ok(
-            json!({"text":ocr["rec_texts"],"boxes":ocr["rec_boxes"],"preview":preview,"forms":form,"md":md,"meta":data["lingocr"]}),
+            json!({"text":ocr["rec_texts"], "boxes":ocr["rec_boxes"], "preview":preview,
+                "forms":form, "md":md, "meta":data["lingocr"], "figures":figure_boxes(&data)}),
         )
     }
+}
+
+// A missing file means v1.0.0. Unreadable or invalid metadata must not silently
+// downgrade a component or make a newer local installation look outdated.
+fn component_table(base: &Path) -> Res<V> {
+    use std::{io::Read, os::windows::fs::MetadataExt};
+    let path = base.join("component-versions.json");
+    let meta = match path.symlink_metadata() {
+        Ok(value) => value,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(V::Null),
+        Err(e) => return Err(err(e)),
+    };
+    if !meta.is_file() || meta.file_attributes() & 0x400 != 0 || meta.len() > 4096 {
+        return Err("本机组件版本表无效".into());
+    }
+    let mut bytes = Vec::new();
+    fs::File::open(path)
+        .map_err(err)?
+        .take(4097)
+        .read_to_end(&mut bytes)
+        .map_err(err)?;
+    if bytes.len() as u64 != meta.len() {
+        return Err("组件版本表发生变化，请重试".into());
+    }
+    let table: V = serde_json::from_slice(&bytes).map_err(err)?;
+    if !table.is_object()
+        || !["engine", "model", "layout"]
+            .iter()
+            .all(|key| table[*key].is_string())
+    {
+        return Err("本机组件版本表格式错误".into());
+    }
+    Ok(table)
+}
+
+// Project only geometry, never markup or a path from the engine into the WebView.
+// Titles and table cells remain editable text. Fall back to the detector for older pages.
+fn figure_boxes(data: &V) -> Vec<V> {
+    for (items, label, coords) in [
+        (&data["parsing_res_list"], "block_label", "block_bbox"),
+        (&data["layout_det_res"]["boxes"], "label", "coordinate"),
+    ] {
+        let mut boxes = Vec::new();
+        for block in items.as_array().into_iter().flatten() {
+            if !matches!(
+                text(block, label),
+                "image"
+                    | "figure"
+                    | "chart"
+                    | "flowchart"
+                    | "seal"
+                    | "header_image"
+                    | "footer_image"
+            ) {
+                continue;
+            }
+            let Some(rect) = block[coords].as_array() else {
+                continue;
+            };
+            if rect.len() == 4
+                && rect.iter().all(V::is_number)
+                && rect[2].as_f64() > rect[0].as_f64()
+                && rect[3].as_f64() > rect[1].as_f64()
+            {
+                boxes.push(json!({"box": rect}));
+            }
+        }
+        if !boxes.is_empty() {
+            return boxes;
+        }
+    }
+    Vec::new()
 }
 
 // dispatch already runs on the blocking pool. Never borrow the busy OCR worker for a probe.
@@ -443,6 +516,7 @@ fn command(app: AppHandle, mut req: V) -> Res<V> {
                 "history":ctx.history.lock().map_err(err)?.clone(),"version":env!("CARGO_PKG_VERSION")}),
             )
         }
+        "components" => component_table(&ctx.base),
         "devices" => {
             let result = if ctx.gpu {
                 probe_devices(&ctx.base)
@@ -497,7 +571,7 @@ fn command(app: AppHandle, mut req: V) -> Res<V> {
         }
         "page" => ctx.page(&req),
         "index" => read_json(&ctx.folder(&req)?.join("index.json")),
-        "export" => exports::save_as(&ctx.folder(&req)?, &req),
+        "export" => exports::save_as(&ctx.base, &ctx.folder(&req)?, &req),
         "document" => {
             let name = if text(&req, "format") == "md" {
                 "document.md"
@@ -517,6 +591,23 @@ fn command(app: AppHandle, mut req: V) -> Res<V> {
             let dest = ctx.folder(&req)?.join(format!("校订-{}.{}", stamp(), ext));
             unique_file(&dest, text(&req, "text").as_bytes())?;
             Ok(json!(dest))
+        }
+        "project" | "update_releases" => {
+            use std::ptr::{null, null_mut};
+            use windows_sys::{core::w, Win32::UI::Shell::ShellExecuteW};
+
+            // The WebView and the remote manifest cannot choose the destination.
+            let target = if kind == "project" {
+                w!("https://github.com/Chunliang-Li/cheese-ocr")
+            } else {
+                w!("https://github.com/Chunliang-Li/cheese-ocr-updates/releases")
+            };
+            let status =
+                unsafe { ShellExecuteW(null_mut(), w!("open"), target, null(), null(), 1) };
+            if status as isize <= 32 {
+                return Err("无法打开默认浏览器，请检查浏览器设置".into());
+            }
+            Ok(V::Null)
         }
         "open" => {
             let out = if text(&req, "out").is_empty() {
@@ -710,6 +801,45 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn legacy_package_is_distinct_from_broken_metadata() {
+        let base = std::env::temp_dir().join(stamp());
+        fs::create_dir(&base).unwrap();
+        let file = base.join("component-versions.json");
+        assert_eq!(component_table(&base).unwrap(), V::Null);
+        let versions = json!({"engine":"2.2.0","model":"1.0.3","layout":"1.1.0"});
+        fs::write(&file, versions.to_string()).unwrap();
+        assert_eq!(component_table(&base).unwrap(), versions);
+        for bad in [
+            "null".to_owned(),
+            "{}".to_owned(),
+            " ".repeat(4097),
+            "[".to_owned(),
+        ] {
+            fs::write(&file, bad).unwrap();
+            assert!(component_table(&base).is_err());
+        }
+        fs::remove_file(file).unwrap();
+        fs::remove_dir(base).unwrap();
+    }
+
+    #[test]
+    fn preview_projects_only_valid_figure_geometry() {
+        let detector = json!({"boxes":[{"label":"figure","coordinate":[30,45,90,120]}]});
+        let page = json!({"parsing_res_list":[
+            {"block_label":"chart", "block_bbox":[0.5,50,156,98], "block_content":"untrusted"},
+            {"block_label":"figure_title", "block_bbox":[0,10,40,20]},
+            {"block_label":"table", "block_bbox":[0,60,100,150]},
+            {"block_label":"image", "block_bbox":[5,1,1,7]},
+            {"block_label":"seal", "block_bbox":[0,1,"5",4]}
+        ],"layout_det_res":detector});
+        assert_eq!(figure_boxes(&page), vec![json!({"box":[0.5,50,156,98]})]);
+        assert_eq!(
+            figure_boxes(&json!({"layout_det_res":detector})),
+            vec![json!({"box":[30,45,90,120]})]
+        );
+        assert!(figure_boxes(&json!({})).is_empty());
+    }
     #[test]
     fn unique() {
         assert_ne!(stamp(), stamp());

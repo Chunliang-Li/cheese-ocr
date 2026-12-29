@@ -31,6 +31,8 @@ const ICONS:&[(&str,&str)]=&[
     ("fit", "M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5M9 9h6v6H9z"),
     ("safe", "M12 3l8 3v5q0 7-8 10-8-3-8-10V6z M8 12l3 3 5-6"),
     ("edit", "M15 5l4 4m-1-6 3 3-13 13-5 2 2-5z M13 21h8"),
+    ("heart", "M12 20.5 4 13C-1 8 3 2 8 4c1.7.5 2.8 1.7 4 3 1.2-1.3 2.3-2.5 4-3 5-2 9 4 4 9Z"),
+    ("star", "m12 2.5 3 6.1 6.7 1-4.9 4.7 1.2 6.6-6-3.1-6 3.1 1.2-6.6-4.9-4.7 6.7-1z"),
 ];
 pub fn render() -> String {
     let mut symbols = String::from(r#"<svg class="sprite" aria-hidden="true"><defs>"#);

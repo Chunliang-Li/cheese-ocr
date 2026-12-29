@@ -7,6 +7,7 @@ const icon=name=>`<svg class="ic" aria-hidden="true"><use href="#i-${name}"/></s
 const base=p=>p.split(/[\\/]/).pop();
 const uid=()=>crypto.randomUUID();
 const jobs=[],pending=new Map();
+const exportFormats=["txt","md","docx"];
 const labels={work:"文档识别",clip:"截图识别",codes:"条码与二维码",history:"识别记录",settings:"工作台设置"};
 const ui={tab:"work",active:null,page:null,mode:"text",areas:[],running:false,paused:false,stop:false,load:0,ratio:1,preview:null};
 let boot,timer;
@@ -69,7 +70,8 @@ async function selectItem(item,index=0){
   }
   $("docname").textContent=base(item.path);$("docname").title=item.path;
   $("page").replaceChildren(...item.rows.map((row,i)=>new Option(`第 ${row.page} 页`,i)));
-  for(const id of ["pdf","pdftext","whole","md","txt"])$(id).disabled=item.state!=="ok"||!!ui.exporting;
+  for(const id of ["pdf","pdftext","whole"])$(id).disabled=item.state!=="ok";
+  for(const id of exportFormats)$(id).disabled=item.state!=="ok"||!!ui.exporting;
   await showPage(index);
 }
 function changeMode(mode){
@@ -136,27 +138,178 @@ async function start(only){
 }
 async function copy(value){if(!value)return note("这里还没有文字可复制");await invoke("copy",{text:value});note(`已复制 ${[...value].length} 个字符`)}
 function wholeText(item,format){return invoke("document",{out:item.out,format})}
+function clippedBox(box,w,h){
+  if(!Array.isArray(box)||box.length!==4||!box.every(Number.isFinite))return null;
+  const [l,t,r,b]=box,x=Math.max(0,l),y=Math.max(0,t),right=Math.min(w,r),bottom=Math.min(h,b);
+  return right>x&&bottom>y ? [x,y,right,bottom] : null;
+}
+function editRow(i){
+  if(!ui.preview)return;
+  if($("format").value!=="raw"){$("format").value="raw";applyFormat()}
+  const box=$("text"),lines=box.value.split("\n");
+  lineLayer.edit();
+  if(lines.length!==ui.preview.text.length||i>=lines.length)return;
+  const start=lines.slice(0,i).reduce((n,s)=>n+s.length+1,0);
+  box.setSelectionRange(start,start+lines[i].length);
+  // Scroll to the selected line even when earlier lines wrap in the editor.
+  const mirror=box.cloneNode(false);mirror.removeAttribute("id");mirror.setAttribute("aria-hidden","true");
+  const css=getComputedStyle(box);
+  mirror.style.cssText=`position:fixed;visibility:hidden;width:${box.clientWidth}px;height:0;min-height:0;overflow:hidden;border:0;padding:${css.padding};font:${css.font};white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4`;
+  mirror.value=box.value.slice(0,start)+" ";document.body.append(mirror);
+  box.scrollTop=Math.max(0,mirror.scrollHeight-parseFloat(css.paddingBottom)-parseFloat(css.lineHeight)-box.clientHeight*.38);
+  mirror.remove();mark(i);
+}
+
+// The textarea owns the draft. Projection never changes line breaks, Unicode or exports.
+function setupLineLayer(){
+  const paper=$("line-sheet"), view=$("line-view"), original=$("viewer"), toggle=$("line-mode"), editor=$("text");
+  let preferLayer=true, page=null;
+  function svg(tag,attrs){
+    const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for(const [key,value] of Object.entries(attrs))el.setAttribute(key,String(value));
+    return el;
+  }
+  function sync(from,to){
+    if(view.hidden)return;
+    // The panes can differ by one pixel. Clamp to avoid a scroll feedback loop.
+    for(const [offset,size,client] of [["scrollLeft","scrollWidth","clientWidth"],["scrollTop","scrollHeight","clientHeight"]]){
+      const next=Math.min(from[offset],to[size]-to[client]);
+      if(Math.abs(to[offset]-next)>.5)to[offset]=next;
+    }
+  }
+  function size(){
+    if(!page||view.hidden||!view.clientWidth)return;
+    const image=$("picture").getBoundingClientRect();
+    const fit=Math.min((view.offsetWidth-30)/page.w,(view.offsetHeight-30)/page.h);
+    paper.style.width=`${image.width||page.w*fit}px`;
+    paper.style.height=`${image.height||page.h*fit}px`;
+    if(image.width)sync(original,view);
+  }
+  function reset(){
+    page=null;paper.replaceChildren();view.hidden=true;toggle.hidden=true;editor.hidden=false;
+    $("characters").textContent="";
+  }
+  function prepare(w,h,boxes,figures){
+    if(!(w>0&&h>0&&Number.isFinite(w)&&Number.isFinite(h)))return 0;
+    const crops=Array.isArray(figures)?figures.map(f=>clippedBox(f?.box,w,h)).filter(Boolean):[];
+    // A picture-only page opens on the images without changing the text editing preference.
+    const onlyImages=crops.length>0&&!ui.preview.text.some(s=>s.trim());
+    page={w,h,boxes:boxes.map(b=>clippedBox(b,w,h)),crops,onlyImages,showImages:true};
+    return crops.length;
+  }
+  function renderFigures(rows){
+    // One local JPEG for all crops. The JPEG can be downsampled; use OCR page units.
+    const src=$("image").getAttribute("src");
+    if(!src?.startsWith("data:image/jpeg;base64,"))return;
+    const defs=svg("defs",{});
+    defs.append(svg("image",{id:"line-source",href:src,width:page.w,height:page.h,preserveAspectRatio:"none"}));
+    rows.append(defs);
+    page.crops.forEach(([x,y,r,b],i)=>{
+      const width=r-x,height=b-y;
+      const crop=svg("svg",{x,y,width,height,viewBox:`${x} ${y} ${width} ${height}`,
+        preserveAspectRatio:"none",overflow:"hidden","data-figure":i,role:"img","aria-label":`第 ${ui.page} 页插图 ${i+1}`});
+      crop.append(svg("use",{href:"#line-source","aria-hidden":true}));
+      rows.append(crop);
+    });
+    return true;
+  }
+  function render(lines){
+    paper.setAttribute("viewBox",`0 0 ${page.w} ${page.h}`);
+    const rows=document.createDocumentFragment();
+    const hasFigures=page.crops.length&&renderFigures(rows);
+    lines.forEach((text,i)=>{
+      if(!text.trim())return;
+      const [x,y,r,b]=page.boxes[i],width=r-x,height=b-y;
+      // OCR sometimes reads labels inside a figure. Keep the edit target, not a second print.
+      const inFigure=hasFigures&&page.crops.some(([l,t,right,bottom])=>{
+        const overlapX=Math.max(0,Math.min(r,right)-Math.max(x,l));
+        const overlapY=Math.max(0,Math.min(b,bottom)-Math.max(y,t));
+        return overlapX*overlapY>=width*height*.5;
+      });
+      const g=svg("g",{"data-line":i,role:"button",tabindex:0,"aria-label":`校订第 ${i+1} 行：${text}`});
+      const label=svg("title",{});label.textContent=`点击校订第 ${i+1} 行${inFigure?"："+text:""}`;
+      g.append(label,svg("rect",{x,y,width,height}));
+      if(inFigure)g.setAttribute("data-in-figure","");
+      else{
+        const row=svg("text",{x,y:y+height/2,"dominant-baseline":"central","font-size":height*.88,
+                              textLength:width,lengthAdjust:"spacingAndGlyphs"});
+        row.textContent=text;g.append(row);
+      }
+      g.onfocus=g.onpointerenter=()=>mark(i);g.onpointerleave=()=>mark(-1);
+      g.onclick=()=>{if(!window.getSelection()?.toString())editRow(i)};
+      g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();editRow(i)}};
+      rows.append(g);
+    });
+    paper.replaceChildren(rows);size();
+  }
+  function update(){
+    const raw=ui.preview&&$("format").value==="raw";
+    const lines=raw?editor.value.split("\n"):[];
+    const imagesWithoutText=page?.crops.length&&!editor.value.trim();
+    const reason=!raw?"":imagesWithoutText?($("image").hasAttribute("src")?"":"缺少预览图"):
+      !page||!page.boxes.length?"缺少行框":
+      lines.length!==page.boxes.length?"行数已变":
+      lines.some((s,i)=>s.trim()&&!page.boxes[i])?"行框不全":!editor.value.trim()?"暂无文字":"";
+    const visible=raw&&!reason&&(page.onlyImages?page.showImages:preferLayer);
+    toggle.hidden=!raw;toggle.disabled=!!reason;
+    toggle.textContent=reason||(visible?"编辑":"原位预览");
+    toggle.title=reason?`${reason}，暂用文本编辑`:(visible?"切换到文字校订":"按原图位置显示文字和插图");
+    if(raw&&page?.onlyImages)editor.placeholder=reason==="缺少预览图"?"此页仅含插图，预览图不可用":"此页仅含插图，可在这里添加文字";
+    editor.hidden=!!visible;view.hidden=!visible;
+    if(visible)render(lines);else paper.replaceChildren();
+  }
+  function setPreview(on){
+    if(page?.onlyImages)page.showImages=on;else preferLayer=on;
+    update();
+  }
+  function edit(){setPreview(false);editor.focus()}
+  toggle.onclick=()=>{
+    if(!view.hidden){edit();return}
+    setPreview(true);view.focus();
+  };
+  original.addEventListener("scroll",()=>sync(original,view));
+  view.addEventListener("scroll",()=>{if(!$("picture").hidden)sync(view,original)});
+  view.addEventListener("wheel",e=>{
+    if((!e.ctrlKey&&!e.metaKey)||$("picture").hidden)return;
+    e.preventDefault();const a=original.getBoundingClientRect(),b=view.getBoundingClientRect();
+    previewView.wheel(e,a.left+e.clientX-b.left,a.top+e.clientY-b.top);
+  },{passive:false});
+  new ResizeObserver(size).observe(view);
+  return {reset,prepare,update,edit,size};
+}
+
 async function showPage(index){
   const item=ui.active;if(!item||!item.rows[index])return;const row=item.rows[index],ticket=++ui.load;
   ui.preview=null;ui.page=null;$("text").readOnly=true;$("text").value="";$("save").disabled=true;previewView.reset();$("marks").replaceChildren();
   $("page").value=String(index);$("prev").disabled=index<=0;$("next").disabled=index>=item.rows.length-1;
   const p=await invoke("page",{out:item.out,page:row.page});if(ui.load!==ticket)return;
+  if(!Array.isArray(p.text))p.text=[];
+  if(!Array.isArray(p.boxes))p.boxes=[];
   ui.preview=p;ui.page=row.page;previewView.load(p.preview);$("save").disabled=false;
-  const marks=$("marks");marks.replaceChildren();const w=row.width||p.boxes?.reduce((m,b)=>Math.max(m,b[2]),0)||1,h=row.height||p.boxes?.reduce((m,b)=>Math.max(m,b[3]),0)||1;
-  p.boxes?.forEach(([l,t,r,b],i)=>{
-    const el=dom("button");el.title=p.text[i]||`第 ${i+1} 框`;el.setAttribute("aria-label",`查看第 ${i+1} 框`);
+  const marks=$("marks");marks.replaceChildren();
+  const w=row.width||p.boxes?.reduce((m,b)=>Math.max(m,Number(b?.[2])||0),0)||1;
+  const h=row.height||p.boxes?.reduce((m,b)=>Math.max(m,Number(b?.[3])||0),0)||1;
+  const figures=lineLayer.prepare(row.width,row.height,p.boxes,p.figures);
+  p.boxes?.forEach((box,i)=>{
+    const el=dom("button"), clipped=clippedBox(box,w,h);marks.append(el);
+    if(!clipped){el.hidden=true;return}
+    const [l,t,r,b]=clipped;
+    el.title=p.text[i]||`第 ${i+1} 框`;el.setAttribute("aria-label",`查看第 ${i+1} 框`);
     el.style.cssText=`left:${100*l/w}%;top:${100*t/h}%;width:${100*(r-l)/w}%;height:${100*(b-t)/h}%`;
-    el.onclick=()=>{
-      $("format").value="raw";applyFormat();const box=$("text"),lines=box.value.split("\n");
-      const a=lines.slice(0,i).reduce((n,s)=>n+s.length+1,0);box.focus();box.setSelectionRange(a,a+(lines[i]||"").length);
-      const high=parseFloat(getComputedStyle(box).lineHeight);box.scrollTop=Math.max(0,high*i-box.clientHeight*.38);mark(i);
-    };marks.append(el);
+    el.onpointerenter=()=>mark(i);el.onpointerleave=()=>mark(-1);
+    el.onclick=()=>editRow(i);
   });
   const device=p.meta?.device||item.device, warning=p.meta?.device_note||item.device_note;
-  $("pageinfo").textContent=[`${p.text.length} 行`,row.tables&&`${row.tables} 表`,device&&displayDevice(device),row.warnings?.length&&"请复核"].filter(Boolean).join("　");
+  $("pageinfo").textContent=[`${p.text.length} 行`,figures&&`${figures} 图`,row.tables&&`${row.tables} 表`,device&&displayDevice(device),row.warnings?.length&&"请复核"].filter(Boolean).join("　");
   $("pageinfo").title=[warning,...(row.warnings||[])].filter(Boolean).join("\n");applyFormat();
 }
-function mark(line){Array.from($("marks").children).forEach((el,i)=>el.classList.toggle("on",i===line))}
+function mark(line){
+  $("marks").querySelector(".on")?.classList.remove("on");
+  $("marks").children[line]?.classList.add("on");
+  const paper=$("line-sheet");
+  paper.querySelector(".on")?.classList.remove("on");
+  if(line>=0)paper.querySelector(`[data-line="${line}"]`)?.classList.add("on");
+}
 function draftKey(){return `${ui.page}.${$("format").value}`}
 function paragraphs(raw){
   const output=[];for(const line of raw){
@@ -171,9 +324,10 @@ function applyFormat(){
   if(format==="paragraph")contents=paragraphs(p.text);
   if(format==="codes")contents=p.forms.flatMap(row=>row.forms.map(f=>`框 ${row.box} · ${f.offset+1}　${f.text}　${f.form}　${f.codes.join(" ")}`)).join("\n");
   $("text").value=ui.active.drafts.get(draftKey())??contents;$("text").readOnly=format==="codes";$("text").placeholder=format==="codes"?"此页未检出组合附标":"此页未检出文字";countChars();mark(-1);
+  lineLayer.update();
 }
 function countChars(){$("characters").textContent=`${[...$("text").value].length} 字符${ui.active?.drafts.has(draftKey())?" · 校订中":""}`}
-// The preview is the only scroll and zoom target. Percentages are relative to the stored JPEG.
+// Both panes share the rendered size and one zoom anchor.
 function setupPreview(){
   const view=$("viewer"), picture=$("picture"), image=$("image");
   let fit=true, drag=null, ignoreClick=false, available=false;
@@ -205,22 +359,25 @@ function setupPreview(){
     $("zoom").disabled=ui.ratio>=8;$("dezoom").disabled=ui.ratio<=minimum;
     $("zoom-fit").disabled=$("scale").disabled=false;
     view.classList.toggle("can-pan",view.scrollWidth>view.clientWidth+1||view.scrollHeight>view.clientHeight+1);
+    lineLayer.size();
   }
   function load(preview){
     reset();
     if(!preview){$("no-image").hidden=false;return}
     image.onload=()=>{if(!image.naturalWidth)return;available=true;picture.hidden=false;draw(null)};
-    image.onerror=()=>{if(!image.hasAttribute("src"))return;reset();$("no-image").hidden=false};
+    image.onerror=()=>{if(!image.hasAttribute("src"))return;reset();lineLayer.update();$("no-image").hidden=false};
     image.src=`data:image/jpeg;base64,${preview}`;
   }
   const zoomBy=(factor,x,y)=>draw(ui.ratio*factor,x,y);
   click("zoom",()=>zoomBy(1.25));click("dezoom",()=>zoomBy(.8));
   click("zoom-fit",()=>draw(null));click("scale",()=>draw(1));
+  function wheel(e,x,y){
+    const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?view.clientHeight:1);
+    if(delta)zoomBy(Math.exp(-limit(delta,-240,240)*.002),x,y);
+  }
   view.addEventListener("wheel",e=>{
     if(!e.ctrlKey&&!e.metaKey)return;
-    e.preventDefault();e.stopPropagation();
-    const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?view.clientHeight:1);
-    if(delta)zoomBy(Math.exp(-limit(delta,-240,240)*.002),e.clientX,e.clientY);
+    e.preventDefault();e.stopPropagation();wheel(e,e.clientX,e.clientY);
   },{passive:false});
   view.addEventListener("dblclick",e=>{
     if(e.target.closest("#marks button"))return;
@@ -257,10 +414,10 @@ function setupPreview(){
     if(!available||!view.clientWidth)return;
     if(fit)draw(null);else view.classList.toggle("can-pan",view.scrollWidth>view.clientWidth+1||view.scrollHeight>view.clientHeight+1);
   }).observe(view);
-  reset();return {reset,load};
+  reset();return {reset(){reset();lineLayer.reset()},load,wheel};
 }
 
-let hardware=null,checking=0,previewView,lastTask=null;
+let hardware=null,checking=0,previewView,lineLayer,lastTask=null;
 const displayDevice=value=>({"gpu:0":"NVIDIA GPU",cpu:"CPU",native:"文档原文"})[value]||value||"本机";
 function paintDevice(){
   const mode=$("device").value, badge=$("deviceLabel");
@@ -301,30 +458,50 @@ async function detectDevices(){
 // Only the changed pages cross IPC. Keep the original line breaks, combining marks and page numbers.
 async function exportDocument(format){
   const item=ui.active;if(!item?.out||item.state!=="ok"||ui.exporting)return;
-  const isMD=format==="md", view=$("format").value;
-  const keys=isMD?["md"]:[...new Set([view,"raw","paragraph","flow"].filter(k=>["raw","paragraph","flow"].includes(k)))];
-  const drafts={}, used=new Set();
-  for(const row of item.rows){
-    for(const key of keys){
-      const id=`${row.page}.${key}`;if(!item.drafts.has(id))continue;
-      drafts[row.page]=item.drafts.get(id);used.add(id);break;
+  const isMD=format==="md",isWord=format==="docx",view=$("format").value;
+  const plain=["raw","paragraph","flow"],word=["md",...plain];
+  const keys=isMD?["md"]:isWord?word:[...new Set([view,...plain].filter(k=>plain.includes(k)))];
+  const drafts={},formats={};
+  for(const {page} of item.rows){
+    const choices=isWord&&page===ui.page&&word.includes(view)?[view,...word]:keys;
+    for(const key of choices){
+      const id=`${page}.${key}`;if(!item.drafts.has(id))continue;
+      drafts[page]=item.drafts.get(id);formats[page]=key;break;
     }
   }
   const request={out:item.out,format};
   if(item.drafts.size){
-    const dialog=$("draft-dialog"), label=isMD?"Markdown":"TXT";
+    const dialog=$("draft-dialog"), label=isWord?"Word 文档（.docx）":isMD?"Markdown":"TXT";
+    if(dialog.open)return;
     $("draft-title").textContent=`导出整份 ${label}`;
-    const count=used.size;$("include").hidden=!count;
-    const message=count?`可合并 ${count} 页${isMD?" Markdown":"纯文本"}校订内容，其余页面保留原稿。`:"当前校订内容属于另一种格式。可导出识别原稿，或取消后换用另一种格式。";
-    const extra=count&&item.drafts.size>count?(isMD?"不包含纯文本视图的修改。":"同页优先采用当前纯文本视图，其次逐行原文、合并段落、去除换行。Markdown 视图的修改不会合入。 "):"";
+    const count=Object.keys(drafts).length;$("include").hidden=!count;
+    const kind=isWord?"":isMD?" Markdown":"纯文本";
+    const message=count?`可合并 ${count} 页${kind}校订内容，其余页面保留原稿。`:"当前校订内容属于另一种格式。可导出识别原稿，或取消后换用另一种格式。";
+    let extra="";
+    if(isWord&&count){
+      const selected=formats[ui.page], name=selected&&$("format").querySelector(`option[value="${selected}"]`).textContent;
+      extra=[name&&`第 ${ui.page} 页将采用「${name}」校订稿。`,
+        "当前页优先使用当前视图的校订稿。若该视图未校订，则和其他页一样，依次选用 Markdown、逐行原文、合并段落、去除换行。",
+        "纯文本校订无法对齐时，表格将转为文字，插图附在该页末尾。"].filter(Boolean).join("\n");
+    }else if(count&&item.drafts.size>count){
+      extra=isMD?"不包含纯文本视图的修改。":"同页优先采用当前纯文本视图，其次逐行原文、合并段落、去除换行。Markdown 视图的修改不会合入。";
+    }
     $("draft-info").textContent=message+extra;dialog.returnValue="cancel";dialog.showModal();
     const pick=await new Promise(r=>dialog.addEventListener("close",()=>r(dialog.returnValue),{once:true}));
-    if(pick==="cancel"||!["original","edited"].includes(pick))return;
-    if(pick==="edited")request.drafts=drafts;
+    if(!["original","edited"].includes(pick)||ui.active!==item||item.out!==request.out)return;
+    if(pick==="edited"&&count){
+      request.drafts=drafts;
+      if(isWord)request.draft_formats=formats;
+    }
   }
-  ui.exporting=true;$("txt").disabled=$("md").disabled=true;
-  try{const dest=await invoke("export",request);if(dest)note("已导出至 "+dest)}
-  finally{ui.exporting=false;$("txt").disabled=$("md").disabled=ui.active?.state!=="ok"}
+  ui.exporting=true;for(const id of exportFormats)$(id).disabled=true;
+  if(isWord)note("正在导出 Word 文档…");
+  try{
+    const dest=await invoke("export",request);
+    if(dest)note("已导出至 "+dest);else if(isWord)note("已取消 Word 导出");
+  }finally{
+    ui.exporting=false;for(const id of exportFormats)$(id).disabled=ui.active?.state!=="ok";
+  }
 }
 
 async function pdf(mode){
@@ -393,13 +570,25 @@ function areaTools(){
 }
 async function init(){
   boot=await invoke("init");document.body.innerHTML=boot.view;delete boot.view;
+  const product=`cheese-ocr v${boot.version}`;
+  document.querySelector(".brand").title=product;
+  $("product-version").textContent=product+" · Windows x64";
   all("button.icon[title]").forEach(el=>el.setAttribute("aria-label",el.title));
   const full=document.querySelector('[data-mode="structure"]');full.disabled=!boot.full;
   if(!boot.full){full.title="未安装版面与表格识别组件";full.parentElement.title=full.title}
   $("device").querySelector('option[value="gpu:0"]').disabled=!boot.gpu;
-  $("directory").textContent=boot.out;previewView=setupPreview();
+  $("directory").textContent=boot.out;lineLayer=setupLineLayer();previewView=setupPreview();
+  click("credits-open",()=>{$("project-error").hidden=true;$("credits").showModal()});
+  for(const id of ["follow-open","poster-open"])click(id,()=>$("author-dialog").showModal());
+  all("[data-project]").forEach(button=>button.onclick=async()=>{
+    const message=$("project-error");message.hidden=true;
+    try{await invoke("project")}catch(error){
+      if(!$("credits").open)return fail(error);
+      message.textContent=error?.message||String(error);message.hidden=false;
+    }
+  });
   click("detect",detectDevices);click("deviceLabel",()=>tab("settings"));
-  click("md",()=>exportDocument("md"));click("txt",()=>exportDocument("txt"));
+  for(const format of exportFormats)click(format,()=>exportDocument(format));
   all("[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));all("[data-mode]").forEach(b=>b.onclick=()=>{changeMode(b.dataset.mode);localStorage.setItem("ling.mode",ui.mode)});
   all("[data-act]").forEach(b=>b.onclick=guard(()=>action(b.dataset.act)));$("strategy").onchange=()=>changeMode(ui.mode);
   click("output",()=>invoke("open"));click("open",()=>invoke("open",{out:ui.active.out}));
@@ -408,7 +597,7 @@ async function init(){
   click("side-btn",()=>{const wide=$("work").classList.toggle("wide");$("side-btn").setAttribute("aria-expanded",String(!wide))});
   $("page").onchange=guard(()=>showPage(+$("page").value));
   click("prev",()=>showPage(+$("page").value-1));click("next",()=>showPage(+$("page").value+1));
-  $("text").oninput=()=>{ui.active.drafts.set(draftKey(),$("text").value);countChars()};
+  $("text").oninput=()=>{ui.active.drafts.set(draftKey(),$("text").value);countChars();lineLayer.update()};
   $("text").onselect=$("text").onclick=$("text").onkeyup=()=>{if($("format").value==="raw")mark($("text").value.slice(0,$("text").selectionStart).split("\n").length-1)};
   $("format").onchange=applyFormat;click("copy",()=>copy($("text").value));$("whole").title="复制完整原始识别稿，不含手动校订";click("whole",async()=>copy(await wholeText(ui.active,$("format").value)));
   click("save",async()=>{const dest=await invoke("save",{out:ui.active.out,format:$("format").value,text:$("text").value});note("已另存 "+base(dest))});
@@ -426,6 +615,7 @@ async function init(){
     if(!edit&&ui.tab==="work"&&ui.preview&&["ArrowLeft","ArrowRight"].includes(e.key))$(e.key==="ArrowLeft"?"prev":"next").click();
   });
   preferences();changeMode(localStorage.getItem("ling.mode")||"text");tab("work");paintJobs();guard(detectDevices)();
+  componentUpdates.bind(boot,invoke,note);
   window.matchMedia?.("(prefers-color-scheme: dark)").addEventListener?.("change",e=>{
     if($("theme").value==="system")document.documentElement.toggleAttribute("data-dark",e.matches);
   });

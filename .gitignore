@@ -26,3 +26,4 @@
 __pycache__/
 .DS_Store
 Thumbs.db
+/GPU源码与权重/tests/*.png

@@ -1,6 +1,6 @@
-# cheese-ocr · GPU 源码与原始权重
+# cheese-ocr v1.1.0 · Windows 桌面前端、推理与原始权重
 
-这是 Windows 桌面端和本地 OCR 推理端的可编辑源码，不含编译好的 EXE、DLL、个人文档或训练图。**只用模型，不必编译桌面端。** 要直接打开软件，请下载 [首版 Windows 程序](https://github.com/Chunliang-Li/cheese-ocr/releases/tag/v1.0.0)。
+本目录包含 Windows x64 CPU 和 GPU 共用的前端、引擎源码及权重。程序请到 [Releases](https://github.com/Chunliang-Li/cheese-ocr/releases) 查看已公开版本。v1.0.0 老用户可按[轻量升级教程](../docs/Windows-v1.0-to-v1.1.0.md)更新。
 
 ## 从哪里开始
 
@@ -35,6 +35,8 @@ model, charset = load_model("gpu:0")  # 或在相容的 Paddle 环境使用 cpu
 
 这里没有重复打入多 GB 的第三方环境，直接点击源码中的 `app/OCR.cmd` 不会得到完整运行环境。请先从 [首版附件](https://github.com/Chunliang-Li/cheese-ocr/releases/tag/v1.0.0) 下载两个 GPU ZIP，全部解压到同一位置，将合并好的 `GPU` 文件夹放到本目录旁，或通过 `--runtime` 指定。装配脚本只从本地取件，用系统 Python 3.11+ 执行。无需训练数据。单独加载上一节的网络不需要这套桌面运行材料。
 
+如果使用 v1.1.0 GPU 完整包，下载两卷后只解压 `.001` 即可得到同样的 `GPU` 目录。不要将 v1.0.0 的普通 ZIP 和新分卷混用。
+
 ```powershell
 # 在源码根目录执行；默认读取同级 GPU，生成全新的 run 子目录。
 python -X utf8 prepare_runtime.py
@@ -56,13 +58,26 @@ python -X utf8 prepare_runtime.py
 ```powershell
 cargo build --manifest-path .\desktop\Cargo.toml --release --locked
 python -X utf8 prepare_runtime.py --out run-desktop --exe .\desktop\target\release\cheese-ocr.exe
+Copy-Item ./component-versions.json ./run-desktop/app/component-versions.json
 ```
 
 Cargo 依赖已缓存时可加 `--offline`。装配后程序是 `run-desktop/cheese-ocr.exe`，应与旁边的 `app` 一同保留。仅编译桌面壳不会自动生成推理环境。
+
+### 离线前端检查
+
+在本目录运行以下测试。Rust 依赖已缓存时可加 `--offline`；Python 测试需 Python 3.11+，浏览器测试另需 Pillow、Playwright、系统字体和默认安装位置的 Microsoft Edge。测试使用模拟接口和合成样页。
+
+```powershell
+cargo test --manifest-path ./desktop/Cargo.toml --release --locked
+python -B -X utf8 tests/word_win_export.py
+python -B -X utf8 tests/proof_win_ui.py
+python -B -X utf8 tests/check_desktop.py
+python -B -X utf8 tests/check_updates.py
+```
 
 ## 4. 版本与许可
 
 - 这份材料是**推理工程与模型**，不是完整的历史训练流水线。没有训练数据、优化器、第三方商业授权或云端凭据。
 - 上游声明：[PaddleOCR](./app/engine/LICENSE-PaddleOCR.txt)、[基础工程](./app/engine/LICENSE-upstream.txt)、[Unicode](./app/engine/LICENSE-UNICODE.txt)、[PyMuPDF 与 MuPDF](./app/NOTICE-PyMuPDF.md)。文档扩展适用 AGPL-3.0 或商业许可；再分发请核查所需的完整许可、署名、对应源码和第三方模型及 NVIDIA 组件条款。
-- 桌面应用采用 [AGPL-3.0](../LICENSE)。独立识别模型、模型权重和模型调用示例中作者有权授权的部分采用 [Apache-2.0](../cheese-ocr-V1/LICENSE)。第三方组件详见[声明](../THIRD_PARTY.md)。
-- 公开版采用与本目录一致的桌面源码编译，通过 Rust 路径重映射去除构建机用户路径。此版本按文件清单核验，没有重新运行 OCR 或性能评测。
+- v1.1.0 自有桌面前端采用[软件免费分发许可 1.0](./desktop/LICENSE)。原有引擎、文档扩展中受 [AGPL-3.0](../LICENSE-engine-AGPL-3.0.txt) 约束的部分保留原许可；独立模型中作者有权授权的部分采用 [Apache-2.0](../cheese-ocr-V1/LICENSE)。详见[许可与变更说明](../许可与变更说明.md)和[第三方声明](../THIRD_PARTY.md)。
+- 本版前端为 1.1.0；[组件版本表](./component-versions.json)中的引擎、模型和版面组件仍为 1.0.0。旧安装目录没有这份表时会使用同一基线。

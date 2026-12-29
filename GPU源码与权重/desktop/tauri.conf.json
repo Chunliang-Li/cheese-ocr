@@ -1,6 +1,6 @@
 {
   "productName": "cheese-ocr",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "identifier": "local.cheeseocr.desk",
   "build": {
     "frontendDist": "ui"
@@ -10,7 +10,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "cheese-ocr  ·  识读工作台",
+        "title": "cheese-ocr v1.1.0  ·  识读工作台",
         "width": 1220,
         "height": 806,
         "minWidth": 890,
@@ -22,7 +22,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost https://raw.githubusercontent.com/Chunliang-Li/cheese-ocr-updates/main/manifest.json https://api.github.com/repos/Chunliang-Li/cheese-ocr-updates/contents/manifest.json; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
     }
   },
   "bundle": {

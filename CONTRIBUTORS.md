@@ -4,6 +4,10 @@
 
 - [Chunliang-Li](https://github.com/Chunliang-Li)：提出语言学 OCR 的训练目标与问题解决方案，整理训练材料、校对转写并负责版本发布。
 
+## Mac 版编译协助
+
+- **Sumyez**：协助在 Apple 芯片 Mac 上编译和核对移植版构建。
+
 ## AI 协作贡献者
 
 - **DeepSeek（深度求索）**：协助实现训练流程、分析识别问题与编写代码。

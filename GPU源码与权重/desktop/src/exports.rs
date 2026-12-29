@@ -7,11 +7,12 @@ use std::{
     path::{Path, PathBuf},
 };
 
-pub(super) fn save_as(out: &Path, req: &V) -> Res<V> {
+pub(super) fn save_as(base: &Path, out: &Path, req: &V) -> Res<V> {
     let (ext, label) = match text(req, "format") {
         "md" => ("md", "Markdown 文档"),
         "txt" => ("txt", "纯文本"),
-        _ => return Err("请选择 Markdown 或纯文本格式".into()),
+        "docx" => ("docx", "Word 文档"),
+        _ => return Err("请选择 Word、Markdown 或纯文本格式".into()),
     };
     // The result folder is named <source stem>-YYYYMMDD-HHMMSS-mmm-pid-counter.
     let name = out
@@ -44,8 +45,73 @@ pub(super) fn save_as(out: &Path, req: &V) -> Res<V> {
     {
         return Err(format!("请使用 .{ext} 文件名"));
     }
-    export_to(out, &dest, ext, req)?;
+    if ext == "docx" {
+        word_to(base, out, &dest, req)?;
+    } else {
+        export_to(out, &dest, ext, req)?;
+    }
     Ok(json!(dest))
+}
+
+// Use the Python standard library already bundled in both full packages. This
+// process has no model or recognition state and never receives the source document.
+fn word_to(base: &Path, out: &Path, dest: &Path, req: &V) -> Res<()> {
+    use std::{
+        os::windows::process::CommandExt,
+        process::{Command, Stdio},
+    };
+    const WRITER: &str = include_str!("word_export.py");
+    ordinary(out, true)?;
+    let mut input = json!({"out":out});
+    for key in ["drafts", "draft_formats"] {
+        if let Some(value) = req.get(key) {
+            if !value.is_object() {
+                return Err("分页校订格式错误".into());
+            }
+            input[key] = value.clone();
+        }
+    }
+    let mut created = NewFiles::default();
+    let file = created.create(dest)?;
+    // Only the compiled-in script is executed. All page content passes via stdin.
+    let mut child = Command::new(base.join("ppsv3-env/python.exe"))
+        .current_dir(base)
+        .args(["-I", "-B", "-S", "-X", "utf8", "-c", WRITER])
+        .creation_flags(crate::NO_WINDOW)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::from(file.try_clone().map_err(crate::err)?))
+        .stderr(Stdio::piped())
+        .spawn()
+        .map_err(|e| format!("无法启动 Word 导出，请检查随包运行库：{e}"))?;
+    let sent = {
+        let mut pipe = BufWriter::new(child.stdin.take().expect("piped stdin"));
+        serde_json::to_writer(&mut pipe, &input)
+            .map_err(crate::err)
+            .and_then(|_| pipe.flush().map_err(crate::err))
+    };
+    let output = child
+        .wait_with_output()
+        .map_err(|e| format!("读取 Word 导出结果失败：{e}"))?;
+    if !output.status.success() {
+        let error = String::from_utf8_lossy(&output.stderr);
+        let hint: String = error
+            .lines()
+            .last()
+            .unwrap_or("请核对识别结果与本地配图")
+            .chars()
+            .take(240)
+            .collect();
+        let hint = hint.strip_prefix("Word 导出失败：").unwrap_or(&hint);
+        return Err(format!("Word 导出失败：{hint}"));
+    }
+    sent.map_err(|e| format!("无法传递校订稿：{e}"))?;
+    file.sync_all()
+        .map_err(|e| format!("无法保存 Word 文件：{e}"))?;
+    if file.metadata().map_err(crate::err)?.len() < 22 {
+        return Err("未生成有效的 Word 文件".into());
+    }
+    created.files.clear();
+    Ok(())
 }
 
 // Reject symlinks, directory junctions and other reparse points in the result tree.
@@ -254,6 +320,38 @@ mod tests {
         fs::create_dir(&target).unwrap();
         check(&out, &target);
         fs::remove_dir_all(root).unwrap();
+    }
+
+    // Optional on a clean build machine; run explicitly against each packaged interpreter.
+    #[test]
+    #[ignore = "requires CHEESE_TEST_APP pointing at an existing app directory"]
+    fn word_exports_offline_and_rolls_back() {
+        let base = PathBuf::from(std::env::var_os("CHEESE_TEST_APP").unwrap());
+        with_dirs(|out, target| {
+            fs::write(out.join("index.json"), br#"[{"page":7},{"page":4}]"#).unwrap();
+            fs::write(
+                out.join("page-00007.md"),
+                "# 合成标题\n\n| 字 | 调 |\n|---|---|\n| 麻 | 35 |",
+            )
+            .unwrap();
+            fs::write(out.join("page-00007.raw.txt"), "合成标题").unwrap();
+            fs::write(out.join("page-00004.raw.txt"), "修订前").unwrap();
+            fs::write(out.join("page-00004.md"), "修订前").unwrap();
+            let target = target.join("图文 ɯ.docx");
+            let req = json!({"drafts":{"4":"修订后 ɯ"},"draft_formats":{"4":"raw"}});
+            word_to(&base, out, &target, &req).unwrap();
+            let bytes = fs::read(&target).unwrap();
+            assert!(
+                bytes.starts_with(b"PK\x03\x04")
+                    && bytes.windows(17).any(|s| s == b"word/document.xml")
+            );
+            assert!(word_to(&base, out, &target, &req).is_err());
+            assert_eq!(fs::read(&target).unwrap(), bytes);
+            let failed = target.with_file_name("失败后无残留.docx");
+            fs::write(out.join("page-00004.md"), "![](images/page-00004-01.png)").unwrap();
+            assert!(word_to(&base, out, &failed, &json!({})).is_err());
+            assert!(!failed.exists());
+        });
     }
 
     #[test]
