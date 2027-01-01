@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-CheeseOCR-Free-Distribution-1.0
+// SPDX-License-Identifier: AGPL-3.0-only
 import Foundation
 
 // Pure version policy and local metadata. No network, UI or application singleton.

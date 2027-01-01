@@ -1,0 +1,64 @@
+/* 工具栏使用工作台色板。纸张不随深色主题反转，预览与打印共用同一组物理尺寸。 */
+#typeset66 {
+  width:min(1220px,96vw); max-width:96vw; height:94vh; max-height:94vh;
+  padding:0; overflow:hidden; background:var(--paper); color:var(--ink);
+}
+#typeset66[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr) }
+#typeset66 .ts66-bar, #typeset66 .ts66-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+#typeset66 .ts66-bar { padding:12px 18px; border-bottom:1px solid var(--line) }
+#typeset66-title { flex:1 1 190px; min-width:0; font-size:17px; margin:0; white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+#typeset66 .ts66-tools { padding:10px 18px; border-top:1px solid var(--line); font-variant-numeric:tabular-nums }
+#typeset66-status { min-width:0; flex:1 1 210px; font-size:13px; color:var(--sub); overflow-wrap:anywhere }
+#typeset66-status[data-warning] { color:var(--bad) }
+#typeset66-zoom { width:auto; padding-inline:8px }
+#typeset66-preview { min-width:0; min-height:0; overflow:auto; overscroll-behavior:contain; background:var(--under); padding:16px; scrollbar-gutter:stable both-edges }
+#typeset66-preview:focus-visible { outline-offset:-3px }
+#typeset66 .ts66-frame { position:relative; margin:auto; box-shadow:0 2px 9px #0002; overflow:hidden }
+#typeset66 .ts66-sheet { transform-origin:top left }
+/* 原稿只存一份；屏幕复制当前张，打印时不让 WebView 的模态层截断跨页内容。 */
+#typeset66-pages { position:fixed; left:100vw; top:0; visibility:hidden; pointer-events:none; height:0; overflow:hidden }
+.ts66-sheet {
+  position:relative; box-sizing:border-box; width:210mm; height:296.5mm; margin:0; padding:0;
+  background:#fff; color:#181818; color-scheme:light; user-select:text;
+  font:12pt/1.5 "Doulos SIL","FandolSong","Noto Sans JP","Charis SIL","Times New Roman",SimSun,"SimSun-ExtB","Microsoft YaHei",serif;
+  text-align:left; text-rendering:optimizeLegibility; line-break:strict; word-break:normal; overflow-wrap:anywhere;
+}
+.ts66-sheet *, .ts66-sheet { box-sizing:border-box }
+.ts66-sheet .ts66-copy { position:absolute; inset:6% 8% }
+.ts66-copy > * { position:absolute; margin:0; padding:0; transform-origin:top left }
+.ts66-copy .ts66-text, .ts66-sheet .ts66-cell { white-space:pre-wrap; tab-size:4; color:inherit; line-height:1.5; margin:0; overflow-wrap:anywhere }
+.ts66-copy .ts66-text[data-role=heading] { line-height:1.36 }
+.ts66-copy .ts66-text[data-role=note] { color:#444 }
+.ts66-copy .ts66-text[data-kind=line] { line-height:1.25 }
+.ts66-copy .ts66-join { white-space:nowrap }
+.ts66-copy .ts66-figure { display:block; height:auto }
+.ts66-copy .ts66-table { table-layout:fixed; border-collapse:collapse; border-spacing:0; color:inherit; font:inherit }
+.ts66-table :is(td,th) { position:relative; border:.65pt solid #383838; padding:.2em .32em; vertical-align:middle }
+.ts66-table th{background:#f3f4f4;border-bottom:1pt solid #383838}
+.ts66-table.open67 :is(td,th){border:0;background:transparent}
+.ts66-table .ts66-cell { line-height:1.35 }
+.ts66-table [data-vertical] .ts66-cell { writing-mode:vertical-rl; text-orientation:upright; margin:auto; max-height:205mm }
+.ts66-table [data-diagonal]::before { content:""; position:absolute; inset:0; background:linear-gradient(to top right,transparent calc(50% - .4px),#383838 50%,transparent calc(50% + .4px)) }
+.ts66-table [data-diagonal] .ts66-cell { position:relative; text-shadow:0 1px 1px white,0 -1px 1px white,1px 0 1px white,-1px 0 1px white }
+@media screen and (max-width:680px) {
+  #typeset66 .ts66-bar, #typeset66 .ts66-tools { padding:8px; gap:6px }
+  #typeset66-title, #typeset66-status { flex-basis:100% }
+  #typeset66 button { padding-inline:8px }
+  #typeset66-print { white-space:normal; flex:1 }
+  #typeset66-preview { padding:8px; scrollbar-gutter:auto }
+}
+@media (pointer:coarse) { #typeset66 :is(button,select) { min-height:44px } }
+@media print {
+  @page typeset66 { size:A4 portrait; margin:0 }
+  html:has(body > #typeset66[open]), body:has(> #typeset66[open]) {
+    display:block!important; height:auto!important; width:auto!important; margin:0!important; padding:0!important;
+    overflow:visible!important; background:white!important; color-scheme:light; page:typeset66;
+  }
+  body:has(> #typeset66[open]) > :not(#typeset66-pages), #typeset66::backdrop { display:none!important }
+  body:has(> #typeset66[open]) > #typeset66-pages {
+    display:block; position:static; visibility:visible; width:auto; height:auto; overflow:visible;
+    print-color-adjust:exact; -webkit-print-color-adjust:exact;
+  }
+  #typeset66-pages > .ts66-sheet { break-inside:avoid; page:typeset66 }
+  #typeset66-pages > .ts66-sheet + .ts66-sheet { break-before:page }
+}

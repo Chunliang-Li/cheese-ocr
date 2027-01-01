@@ -1,0 +1,54 @@
+{
+  "nvidia/cublas/bin/cublas64_12.dll": [
+    102518784,
+    "06410281ad6042d2ebd31fa4b315c47acef24dbf9c946f88131e40520c689fbc"
+  ],
+  "nvidia/cublas/bin/cublasLt64_12.dll": [
+    667338752,
+    "c78619c3e2be314f5cc84640e88aaf493cf404d921745aab6c5ec057a0a7e0d8"
+  ],
+  "nvidia/cuda_runtime/bin/cudart64_12.dll": [
+    580608,
+    "cf68ac7d47c621988db3343b8a211188e6f94cccf30dec3b15dd52d69fdcf512"
+  ],
+  "nvidia/cudnn/bin/cudnn64_9.dll": [
+    265760,
+    "89fcb0f37bb0983be7f5d98dba2a23de0539da9f7f0e1994deb0ef002abd764c"
+  ],
+  "nvidia/cudnn/bin/cudnn_adv64_9.dll": [
+    282425904,
+    "5a7c2caa43040e9146b5a0199554e41b6661fd8f986a215dbec2ab1f293db306"
+  ],
+  "nvidia/cudnn/bin/cudnn_cnn64_9.dll": [
+    4596792,
+    "c70c58684d8e30930a298e6db26f5b934bbad543556c2e346aac9839247199d2"
+  ],
+  "nvidia/cudnn/bin/cudnn_engines_precompiled64_9.dll": [
+    607115296,
+    "45c906324fbf9047338f43a0805a61a9400cb8809a3a203c42577303d75ef45c"
+  ],
+  "nvidia/cudnn/bin/cudnn_engines_runtime_compiled64_9.dll": [
+    26480672,
+    "6617e83d110486da93699662197444a400b6ddc40dda42a183dfec90d9139069"
+  ],
+  "nvidia/cudnn/bin/cudnn_graph64_9.dll": [
+    2339360,
+    "7cd32acd8f8b0ade2c8f2d78d1d8cc74581e88bd3284b59073e9774eba20af46"
+  ],
+  "nvidia/cudnn/bin/cudnn_heuristic64_9.dll": [
+    58987552,
+    "93ddc96ea2e72bf7d6454b450939a108e5b9634743d24b1bdaddf3baa4a2e2e6"
+  ],
+  "nvidia/cudnn/bin/cudnn_ops64_9.dll": [
+    126481952,
+    "c5bcda5be16f6895edc5693fe3784821118abec0156a39cae5f2577482272cfd"
+  ],
+  "nvidia/cufft/bin/cufft64_11.dll": [
+    287272448,
+    "9dd818d722c990e3e330b8aa2d8093b4aa0fa3cb74f767818250a9ced9ad6911"
+  ],
+  "nvidia/curand/bin/curand64_10.dll": [
+    79197696,
+    "4d6d16c9941c4f7a7e49d5c43df25d408a2a8503d8cc1eb9808e0e0c2cde36d4"
+  ]
+}

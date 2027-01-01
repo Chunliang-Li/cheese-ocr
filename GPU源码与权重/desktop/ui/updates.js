@@ -42,6 +42,17 @@ const componentUpdates=(()=>{
     return found;
   }
 
+  // Detection is read-only. Installation is a separate, user-confirmed native operation.
+  function fullOffer(data,variant,installed,releases){
+    const release=data.full_release, win=release?.windows, tag=release?.tag;
+    if(!object(win)||win.protocol!==1||typeof tag!=="string"||!tag.startsWith("v"))return null;
+    const version=tag.slice(1),bytes=win[variant+"_bytes"];
+    if(!valid(version)||version!==releases.get("frontend")?.version||compare(version,installed)<=0||
+       !Number.isSafeInteger(bytes)||bytes<=0||bytes>24*1024**3||typeof win.sha256!=="string"||
+       !/^[0-9a-f]{64}$/.test(win.sha256))return null;
+    return {version,bytes};
+  }
+
   async function fetchManifest(signal,viaAPI){
     const limit=64*1024;
     const response=await fetch(viaAPI?api:feed,{method:"GET",credentials:"omit",redirect:"error",
@@ -61,31 +72,32 @@ const componentUpdates=(()=>{
     catch{throw Error(invalid)}
   }
 
-  function bind({gpu,full,version},invoke,note){
+  function bind({gpu,version},invoke,note,prepareInstall){
     const el=id=>document.getElementById(id);
     const panel=el("updates"),choice=el("update-choice"),toggle=el("update-auto");
     const retry=el("update-retry"),open=el("updates-open"),label=open.querySelector("span");
     const variant=gpu?"gpu":"cpu",edition="Windows x64 · "+variant.toUpperCase();
     const summary=el("update-summary"),last=el("update-latest");
+    const install=el("update-install"),details=el("update-offer");
+    let offer=null;
     let current=null,local=null,usingBaseline=false,alternate=false,viaAPI=false;
 
     function source(){
       const extra=usingBaseline?"未附独立版本表，引擎和模型按 1.0.0 基线比较。":"";
       const endpoint=viaAPI?"GitHub API":"GitHub";
-      el("update-source").textContent=`${edition} · 前端 v${version} · ${endpoint} 稳定清单。${extra}仅提示版本，不会自动下载或安装。`;
+      el("update-source").textContent=`${edition} · 前端 v${version} · ${endpoint} 稳定清单。${extra}检测不会下载程序；确认安装后才会下载完整包。`;
     }
     function render(releases,pending){
       const body=el("update-rows");body.replaceChildren();
       let count=0,applicable=0;
       for(const [key,name] of Object.entries(names)){
-        const absent=key==="layout"&&!full;
-        const installed=absent?null:local?.[key],release=releases?.get(key);
+        const installed=local?.[key],release=releases?.get(key);
         const row=body.insertRow(),title=document.createElement("th");
         title.scope="row";title.textContent=name;row.append(title);
-        row.insertCell().textContent=absent?"未安装":installed||"—";
-        row.insertCell().textContent=absent?"—":release?.version||"—";
-        let result=absent?"不适用":pending;
-        if(!absent&&releases){
+        row.insertCell().textContent=installed||"—";
+        row.insertCell().textContent=release?.version||"—";
+        let result=pending;
+        if(releases){
           result="暂无单独发布";
           if(release){
             applicable++;
@@ -118,7 +130,8 @@ const componentUpdates=(()=>{
       badge(0);status("检测已取消。");render(null,"未检测");retry.disabled=false;
     }
     async function check(automatic,useAPI=false){
-      if(current||automatic&&!toggle.checked)return;
+      if(current||install.disabled||automatic&&!toggle.checked)return;
+      offer=null;details.hidden=true;
       const controller=new AbortController();
       current={automatic,controller};
       viaAPI=useAPI;alternate=false;retry.textContent="检测中…";
@@ -139,7 +152,14 @@ const componentUpdates=(()=>{
         const data=await Promise.race([fetchManifest(controller.signal,viaAPI),stopped]);
         if(current?.controller!==controller)return;
         if(controller.signal.aborted)throw Error(offline);
-        const {count,applicable}=render(latest(data,variant));
+        const releases=latest(data,variant);
+        const {count,applicable}=render(releases);
+        offer=fullOffer(data,variant,version,releases);
+        if(offer){
+          const size=(offer.bytes/1048576).toFixed(0);
+          el("update-package").textContent=`v${offer.version} · ${variant.toUpperCase()} 完整包 · ${size} MiB`;
+          details.hidden=false;
+        }
         const message=count?`发现 ${count} 项组件更新。`:applicable?"已发布的适用组件无需更新。":"暂无单独发布的适用组件。";
         const time=new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit",hour12:false});
         status(`检测完成（${time}）　${message}`);
@@ -163,6 +183,18 @@ const componentUpdates=(()=>{
     }
     open.onclick=()=>show(!open.classList.contains("has-updates"));
     el("update-now").onclick=()=>show(true);
+    install.onclick=async()=>{
+      if(!offer||current||install.disabled)return;
+      const target=offer;install.disabled=true;retry.disabled=true;
+      try{
+        await prepareInstall();
+        if(!panel.open||target!==offer)return;
+        await invoke("install_stable",{version:target.version,api:viaAPI});
+        status("已打开安装助手。在助手中确认下载，完成后可启动新版。");
+      }catch(error){
+        status(String(error?.message||error||"无法打开安装助手，请改用发布页。"),true);
+      }finally{install.disabled=false;retry.disabled=!!current}
+    };
     retry.onclick=()=>check(false,alternate);
     panel.onclose=()=>{if(!panel.open)cancel()};
     window.addEventListener("pagehide",cancel);

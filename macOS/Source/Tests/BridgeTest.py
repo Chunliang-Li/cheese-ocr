@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: LicenseRef-CheeseOCR-Free-Distribution-1.0
+# SPDX-License-Identifier: AGPL-3.0-only
 """C ABI integration tests. Usage: python3 Tests/BridgeTest.py /path/to/libLayout.dylib"""
 import ctypes as C
 import json

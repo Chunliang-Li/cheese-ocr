@@ -12,17 +12,21 @@ from local_recognizer import (DEFAULT, DEFAULT_VIEWS, ENGINE, PROFILES, VIEW_MOD
 
 
 def main():
-    parser = argparse.ArgumentParser(description="本机离线 PDF、图片与文件夹识别，默认使用 cheese-ocr-V1 单视图。")
+    parser = argparse.ArgumentParser(description="本机离线 PDF、图片与文件夹识别，默认使用 cheeseocrV1.1 单视图。")
     parser.add_argument("images", nargs="+", type=Path, help="PDF、图片或文件夹（不递归）")
     parser.add_argument("--pages", help="PDF 物理页码，例如 1,3-5；默认全部")
     parser.add_argument("--dpi", type=int, default=200, help="PDF 渲染分辨率，默认 200，范围 72–400")
-    parser.add_argument("--model", choices=PROFILES, default=DEFAULT, help="默认 cheese-ocr-V1；本发行版只提供该模型")
-    parser.add_argument("--views", type=int, choices=VIEW_MODES, default=DEFAULT_VIEWS, help="默认 1 单视图；发行版请使用 1")
-    parser.add_argument("--device", default="auto", choices=["auto", "gpu:0", "cpu"])
-    parser.add_argument("--pipeline", choices=["structure", "text", "rows"], help="完整排版 / 快速文字 / 旧式图片行识别")
+    parser.add_argument("--model", choices=[*PROFILES, "Ling49", "Ling51"], default=DEFAULT, help="默认 cheeseocrV1.1")
+    parser.add_argument("--views", type=int, choices=[1], default=DEFAULT_VIEWS, help="默认 1 单视图；发行版请使用 1")
+    parser.add_argument("--device", default="auto", choices=["auto", "cpu"])
+    parser.add_argument("--pipeline", choices=["text", "rows"], default="text", help="快速文字（默认） / 旧式图片行识别")
+    parser.add_argument("--no-restore-layout", action="store_true", help="关闭整页结构还原，保留原始文字行")
     parser.add_argument("--explain", action="store_true", help="另存音标原始码位，不改写文本")
     parser.add_argument("--out", type=Path, help="新的输出目录；默认自动创建")
     args = parser.parse_args()
+    if args.model in ("Ling49", "Ling51"):
+        print("旧参数已转到本机 cheeseocrV1.1。", file=sys.stderr)
+        args.model = DEFAULT
     files = []
     for path in args.images:
         if not path.exists():
@@ -35,14 +39,11 @@ def main():
     if not files or len(set(files)) != len(files):
         parser.error("未找到 PDF 或图片，或输入文件重复")
     pdfs = [f for f in files if f.suffix.lower() == ".pdf"]
-    full = (ROOT / "ppsv3-tables/models/PP-DocLayout-L/inference.pdiparams").is_file()
-    mode = args.pipeline or (("structure" if full else "text") if pdfs else "text" if args.model == DEFAULT else "rows")
+    mode = args.pipeline
     if mode == "rows" and (pdfs or args.pages or args.explain):
         parser.error("旧式行识别仅用于单帧图片，不支持页码或码位导出")
     if args.model == DEFAULT and args.views != 1:
-        parser.error("cheese-ocr-V1 使用单视图，本发行版仅支持 --views 1")
-    if mode == "structure" and not full:
-        parser.error("当前为便携文字版，请装入版面和表格组件后再使用完整排版。")
+        parser.error("cheeseocrV1.1 使用单视图，本发行版仅支持 --views 1")
     if not 72 <= args.dpi <= 400:
         parser.error("PDF 分辨率应在 72–400 DPI 之间")
     base = ROOT / ("output/pdf" if pdfs else "output/images" if mode != "rows" else "ppsv3-tables/out")
@@ -59,14 +60,14 @@ def main():
         from pdf_document import process_pdfs, pdfium
         try:
             process_pdfs(files, out, args.device, args.model, args.pages, args.dpi, views=args.views,
-                         mode=mode, explain=args.explain)
+                         mode=mode, explain=args.explain, restore_layout=not args.no_restore_layout)
         except (pdfium.PdfiumError, ValueError) as exc:
             parser.error(str(exc))
         return
     from PIL import Image
     import cv2
     import numpy as np
-    from page_front import PageFront
+    from page_front import PageFront, _rot90_clockwise
     from static_front import DET_MAX_SIDE
     for f in files:
         with Image.open(f) as im:
@@ -87,9 +88,19 @@ def main():
         page = front.process(im)
         crops = [r["image"] for r in page["lines"]]
         texts = decode(model, cs, crops, cfg["mode"]) if crops else []
+        if crops:
+            upright = _rot90_clockwise(im, page["rotation"])
+            if page["meta"]["deskew_deg"]:
+                upright, _ = front._rotate_small(upright, page["meta"]["deskew_deg"])
+            texts, order = model.refine(upright, [r["box"] for r in page["lines"]], texts)
+            texts = [texts[j] for j in order]
+            meta = page["meta"]["lines"]
+            page["meta"]["lines"] = [dict(meta[j], index=k, row=k) for k, j in enumerate(order)]
         row = engine.write_page(out, i, src, page["meta"], texts, cfg)
         summary.append(dict(row, model=cfg["profile"], weight=cfg["files"][WEIGHT], device=cfg["device"],
-                            dictionary=cs.sha256, classes=cs.num_classes, views=cfg["views"], mode=cfg["mode"]))
+                            dictionary=cs.sha256, classes=cs.num_classes, views=cfg["views"], mode=cfg["mode"],
+                            **{k: cfg[k] for k in ("threads", "backend", "memory_mode", "cpu_sessions",
+                              "dynamic_width", "noise_review", "bracket_guard", "review_fallbacks") if k in cfg}))
         print(i + 1, "/", len(files), "lines:", len(texts), flush=True)
     with (out / "index.json").open("x", encoding="utf8") as fp:
         json.dump(summary, fp, ensure_ascii=False, indent=2)

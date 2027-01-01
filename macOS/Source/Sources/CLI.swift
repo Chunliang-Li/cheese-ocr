@@ -1,13 +1,13 @@
-// SPDX-License-Identifier: LicenseRef-CheeseOCR-Free-Distribution-1.0
+// SPDX-License-Identifier: AGPL-3.0-only
 import Foundation
 import PDFKit
 
 enum CLI {
     private static let help = """
-    cheese-ocr v1.0.0 · macOS arm64
+    cheese-ocr v1.2.0 · cheeseocrV1.1 · macOS arm64
     用法  <可执行文件> --cli [选项] 图片或 PDF [更多输入文件…]
 
-      --mode auto      整页识别，自动检测文字和分栏（默认）
+      --mode auto      整页识别，检测文字并复核标音（默认）
              layout    完整排版，输出 .docx 或 .md 可保留图表
              two       双栏文献，先左后右
              book      按行切分，适合单栏书页
@@ -104,6 +104,7 @@ enum CLI {
             }
             var item: [String: Any] = ["file": file.lastPathComponent, "page": number,
                     "width": width, "height": height, "text": result.text, "lines": rows]
+            if !result.warnings.isEmpty { item["warnings"] = result.warnings }
             if let layout = result.layout, let data = try? JSONEncoder().encode(layout) {
                 item["layout"] = try? JSONSerialization.jsonObject(with: data)
             }
@@ -174,9 +175,12 @@ enum CLI {
                             item = try textLayer(file, n, options.dpi)
                         }
                         guard options.refine else { return item }
-                        let edited = Recognition(lines: item.result.lines.map(Linguistics.refine), boxes: item.result.boxes, layout: item.result.layout)
+                        let edited = Recognition(lines: item.result.lines.map(Linguistics.refine), boxes: item.result.boxes, layout: item.result.layout, warnings: item.result.warnings)
                         return Page(file: file, number: n, width: item.width, height: item.height,
                                     result: edited, original: item.result.lines)
+                    }
+                    for note in page.result.warnings {
+                        FileHandle.standardError.write(Data(("cheese-ocr：" + note + "\n").utf8))
                     }
                     pages.append(page)
                 } catch {

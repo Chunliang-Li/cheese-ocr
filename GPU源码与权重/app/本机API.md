@@ -57,8 +57,8 @@ print(call("qrcode", {"base64": png})["data"])
 | 方法及路径 | 请求字段 | 成功结果 |
 |---|---|---|
 | GET `ocr/get_options`、`doc/get_options`、`qrcode/get_options` | 无 | 支持的选项、格式和部分限制 |
-| POST `ocr` | `base64`，可选 `mode` | 同步返回逐行数组：`text`、四角 `box`（不可用时为空数组）、`score`（缺失时为 `null`）、`end`（换行） |
-| POST `doc/upload` | `base64`，可选 `mode`、`pages` | `data` 是 32 位十六进制任务 ID；提交成功不代表识别成功 |
+| POST `ocr` | `base64`，可选 `mode`、`restore_layout` | 同步返回逐行数组：`text`、四角 `box`（不可用时为空数组）、`score`（缺失时为 `null`）、`end`（换行） |
+| POST `doc/upload` | `base64`，可选 `mode`、`restore_layout`、`pages` | `data` 是 32 位十六进制任务 ID；提交成功不代表识别成功 |
 | POST `doc/result` | `id` | `id`、`state`、`is_done`、`page`、`processed_count`、`pages_count`，失败时有简短 `error` |
 | POST `doc/download` | `id`，可选 `type` | 只允许成功任务；每次直接返回一种附件 |
 | POST `doc/cancel` | `id` | 请求取消，但保留任务状态供查询；不会强杀当前页 |
@@ -66,7 +66,7 @@ print(call("qrcode", {"base64": png})["data"])
 | POST `qrcode` 或 `qrcode/decode` | `base64` | 多码数组，每项有 `text`、`format`、`points`、`orientation`、`ec_level` |
 | POST `qrcode/generate` | `text`，可选 `kind`、`level` | `data` 为 PNG 的 Base64 字符串 |
 
-图片及文档的 `mode` 为 `text`（默认）或 `structure`；策略固定为 `scan`、200 DPI、`device=auto`。图片用单帧 PNG、JPEG、WebP、BMP。文档只接受无密码 PDF；`pages` 从 1 起，示例 `"1,3-5"`，省略或 `null` 表示全部，工作器按页码升序去重。
+CPU 精简版图片及文档的 `mode` 只接受 `text`（默认）。`restore_layout` 仅接受布尔值，默认 `true`，传 `false` 关闭有线表格及正文段落还原。图片返回格式仍为逐行数组，不增加网格字段；PDF 的 Markdown 可包含还原表格。策略固定为 `scan`、200 DPI、`device=auto`。图片用单帧 PNG、JPEG、WebP、BMP。文档只接受无密码 PDF；`pages` 从 1 起，示例 `"1,3-5"`，省略或 `null` 表示全部，工作器按页码升序去重。
 
 文档查询建议间隔约 1 秒并设置总超时。`page` 是最近完成的物理页码，`processed_count` 与 `pages_count` 是本次选页的处理数与总数，未开始时可能为 0。状态有 `queued`、`running`、`cancelling`、`done`、`cancelled`、`failed`。只有 `is_done=true` 且 `state="done"` 才应下载。处理失败或取消不提供部分工件。下载后按需调用 `doc/clear`。
 

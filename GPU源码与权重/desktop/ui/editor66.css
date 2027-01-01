@@ -1,0 +1,80 @@
+/* CPU proofreader: one tool strip, two synchronized sheets and a phonetic rail. */
+:root{--face:"Doulos SIL", "FandolSong", "Noto Sans JP", "SimSun-ExtB", SimSun, serif}
+#review{grid-template-rows:48px auto minmax(0,1fr) auto minmax(50px,auto)}
+#review>.bar:first-child{gap:6px;padding-inline:12px}
+#review #docname{min-width:0;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#review #save{min-height:32px;padding:0 10px;gap:4px;font-size:13px;border-color:var(--line);flex:none}
+#saved66{font-size:12px;color:var(--sub);white-space:nowrap}
+#edit-tools{display:flex;align-items:center;min-width:0;gap:4px;padding:5px 10px;border-bottom:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
+#edit-tools :is(button,select){width:auto;min-width:30px;min-height:31px;height:31px;font-size:13px;padding:0 8px;gap:3px;flex:none}
+#edit-tools select{padding-inline:6px 2px}
+#edit-tools #font66{width:128px}#edit-tools #size66{width:86px}#edit-tools #align66{width:79px}
+#edit-tools .ic,#save .ic{width:16px;height:16px}#edit-tools #undo66 .ic{transform:scaleX(-1)}
+#edit-tools .icon{width:31px;padding:0}#edit-tools b{font:700 17px Georgia,serif}
+#edit-tools .sep66{height:20px;border-left:1px solid var(--line-strong);margin-inline:3px}
+#edit-tools button[aria-pressed=true]{background:var(--wash);color:var(--focus);border-color:var(--mark)}
+#edit-tools #reflow66{font-weight:600}#edit-tools #del66{color:var(--bad)}
+#proof-head{gap:5px;padding-inline:10px}#proof-head #format{font-size:13px;min-width:60px;width:98px;margin:0 auto 0 0;padding-left:4px}
+.view66{display:flex;flex:none;border-radius:5px;border:1px solid var(--line-strong);padding:2px;gap:2px;background:var(--surface)}
+.view66 :is(#layout-mode,#line-mode){font-size:13px;color:var(--sub);font-weight:600;border:0;border-radius:3px;min-height:27px;height:27px;min-width:42px;padding:0 9px;background:transparent}
+.view66 :is(#layout-mode,#line-mode)[aria-pressed=true]{color:var(--base);background:var(--accent)}
+.view66 :is(#layout-mode,#line-mode):hover:not([aria-pressed=true]){color:var(--ink);background:var(--hover)}
+#review .original,#review .result{grid-template-rows:43px minmax(0,1fr) 32px}
+#ipa66{min-width:0;position:relative}#review .bottom{gap:5px}#pageinfo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#line-sheet{position:relative;container-type:inline-size;isolation:isolate;text-rendering:geometricPrecision}
+#line-sheet .crop66{position:absolute;overflow:hidden;pointer-events:none;user-select:none;z-index:-1}
+#line-sheet .crop66 img{position:absolute;max-width:none;object-fit:fill}
+#line-sheet .table66{display:contents}
+#line-sheet .slot66{position:absolute;display:flex;align-items:center;min-width:0;min-height:0;line-height:1.14}
+#line-sheet .slot66[data-cell]{border-top:1px solid var(--ink);border-left:1px solid var(--ink);background:var(--paper);padding-inline:.15cqw}
+#line-sheet .slot66.end66{border-right:1px solid var(--ink)}#line-sheet .slot66.last66{border-bottom:1px solid var(--ink)}
+#line-sheet .slot66.diagonal66{background:linear-gradient(to top right,transparent calc(50% - .5px),var(--guide) 50%,transparent calc(50% + .5px)) var(--paper)}
+#line-sheet .slot66.check66:before{content:"";position:absolute;left:8%;right:8%;bottom:4%;border-bottom:1px dotted var(--mark);pointer-events:none}
+#line-sheet .ink66{width:100%;min-width:0;min-height:1em;font-size:var(--unit66);line-height:1.13;color:var(--ink);outline:0;cursor:text;caret-color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;unicode-bidi:plaintext}
+#line-sheet .ink66 span{font-size:var(--run66)}
+/* Leave room for IPA descenders without changing the table em or multiline leading. */
+#line-sheet .ink66.sharedEm67:not(:focus){line-height:1.32}
+#line-sheet:not(.list66) .slot66 .ink66:not(:focus){overflow:hidden;min-height:0;max-height:100%}
+#line-sheet:not(.list66) .slot66 .ink66:not(:focus):empty{min-height:100%}
+#line-sheet .slot66.over66:not(:focus-within)::after{content:"";position:absolute;bottom:0;right:0;border:4px solid transparent;border-right-color:var(--focus);border-bottom-color:var(--focus);pointer-events:none}
+#line-sheet .slot66[data-kind=box]{align-items:flex-start;outline:1px dashed var(--guide);background:var(--paper);z-index:1}
+#line-sheet .slot66.vertical66{justify-content:center;align-items:flex-start}#line-sheet .vertical66 .ink66{height:100%;width:auto;text-orientation:upright}
+#line-sheet .slot66:is(.on,:hover){background-color:var(--wash)}
+#line-sheet .slot66.chosen66{outline:1px solid var(--focus);background:var(--paper);z-index:4}
+#line-sheet .slot66:focus-within{z-index:6;box-shadow:0 0 0 2px var(--accent)}
+#line-sheet .slot66 .ink66:focus{background:var(--paper);font-size:max(var(--unit66),min(var(--read66),32px),15px);max-height:100%;overflow:auto;scrollbar-width:thin}
+#line-sheet:not(.list66) .slot66:not(.vertical66) .ink66:focus{flex:none;min-height:1.28em;max-height:max(100%,min(7em,28vh));padding:1px 2px;box-shadow:0 0 0 1px var(--accent);white-space:pre-wrap;scrollbar-width:thin;overscroll-behavior:contain}
+#line-sheet:not(.list66) .slot66 .ink66:focus span{font-size:max(var(--run66),min(var(--read66),32px),15px)}
+#line-sheet .slot66 .ink66:focus:empty::after{content:"输入文字";font:12px/1.3 sans-serif;color:var(--sub);pointer-events:none}
+#line-sheet .borderless66 .slot66[data-cell]{border:0;background-color:transparent}
+#line-sheet .borderless66 .slot66:not(:is(:hover,.chosen66,.on)).check66::before{display:none}
+#line-sheet .borderless66 .slot66:is(:hover,.chosen66,.on){outline:1px dashed var(--mark);outline-offset:-1px;background-color:var(--wash);box-shadow:none}
+#line-sheet:not(.list66) .borderless66 .slot66 .ink66:focus{box-shadow:none;outline:1px dashed var(--focus);outline-offset:-1px}
+#review .gripdock66{display:flex;align-items:center;gap:4px;flex:none}#review .gripdock66:empty{display:none}
+#review #characters{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#review .handle66{display:flex;min-height:24px;width:24px;height:24px;padding:1px;color:var(--ink);background:var(--wash);border-color:var(--mark);border-radius:3px;touch-action:none;user-select:none}
+#review .handle66 .ic{width:14px;height:14px;pointer-events:none}
+#review .handle66:is(:hover,:active,:focus-visible){color:var(--base);background:var(--accent);border-color:var(--focus)}
+#review .handle66.move{cursor:move}#review .handle66.resize{cursor:nwse-resize}
+#line-sheet .handle66{position:absolute;left:-27px;top:0}#line-sheet .resize{left:calc(100% + 3px);top:calc(100% - 24px)}
+#line-sheet.drawing66 .handle66{display:none}
+#line-sheet.drawing66,#line-sheet.drawing66 *{cursor:crosshair!important;user-select:none;touch-action:none}
+#line-sheet .rubber66{position:absolute;border:1px solid var(--mark);background:var(--wash);opacity:.7;z-index:8;pointer-events:none}
+#line-sheet .empty66{font:14px/1.5 "Microsoft YaHei",sans-serif;color:var(--sub);padding:20px}
+#line-view.list66 .line-canvas{display:block;width:100%;height:auto;padding:0}
+#line-sheet.list66{width:100%;box-shadow:none;padding-block:4px;min-height:100%}
+#line-sheet.list66 .slot66{position:relative;align-items:baseline;gap:12px;border:0;border-bottom:1px solid var(--line);padding:6px 14px;min-height:38px;outline-offset:-2px}
+#line-sheet.list66 .slot66 .ink66{flex:1;min-width:0;line-height:1.52;overflow:visible}
+#line-sheet.list66 .slot66:focus-within{box-shadow:inset 3px 0 var(--accent);outline:0}
+#line-sheet .lineno66{flex:none;min-width:30px;text-align:right;font:12px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:var(--sub);user-select:none}
+#grid-dialog66 h2{margin:0 0 16px;font-size:18px}#grid-dialog66 :is(#new-grid66,#change-grid66){display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+#grid-dialog66 #new-grid66 input{margin-top:5px}
+#change-grid66 .cell-options66,#change-grid66 .whole-grid66{grid-column:1/-1}
+#change-grid66 .cell-options66{display:grid;gap:8px}
+#change-grid66 .whole-grid66{margin-top:5px;padding-top:16px;border-top:1px solid var(--line)}
+#change-grid66 #cell-hint66{color:var(--sub);font-size:13px;line-height:1.55}
+#change-grid66 #move-tail66{cursor:pointer;font-size:14px;color:var(--ink)}
+@container(max-width:890px){#edit-tools{padding-inline:6px;gap:3px}#edit-tools .sep66{display:none}#edit-tools :is(button,select){padding-inline:5px}#edit-tools #font66{width:108px}#saved66{display:none}#review #docname{max-width:26%}}
+@container(max-width:740px){#edit-tools #font66{width:96px}#edit-tools #align66{width:64px}#edit-tools button .ic:not(.icon .ic){display:none}#proof-head{padding-inline:6px}#proof-head .icon{width:28px}#review .bottom .ic,#pageinfo{display:none}.view66 :is(#line-mode,#layout-mode){padding:0 5px}#review .bottom{padding-inline:8px}#review .export-actions{flex-wrap:wrap;justify-content:center}}
+@media(max-height:700px){#review{grid-template-rows:41px auto minmax(0,1fr) auto minmax(42px,auto)}#review .original,#review .result{grid-template-rows:38px minmax(0,1fr) 27px}#edit-tools{padding-block:3px}}
+@media(prefers-reduced-motion:reduce){#review *{transition:none!important;animation:none!important}}

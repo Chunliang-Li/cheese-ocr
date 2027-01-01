@@ -62,7 +62,7 @@ def _cap(value):
 
 
 def _probe():
-    if not (SITE / "nvidia").is_dir():
+    if (HERE / "release.json").is_file() or not (SITE / "nvidia").is_dir():
         return _result(False, reason=CPU_ONLY, detail="可使用 CPU 识别，无需显卡驱动。")
     try:
         version, archs = _build_info(SITE)

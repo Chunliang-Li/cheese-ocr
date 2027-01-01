@@ -1,0 +1,13 @@
+{
+  "labels": [
+    "other",
+    "≠"
+  ],
+  "threshold": 0.65,
+  "source": "d650929ee9e9a920805675846ec501ffbb916d4a6a305100eae0a20fbbf8f3c3",
+  "weights": "7593aeb36608ea6f9f540ba0863127c2500bd07cb4ffedefc381d37e918c55d7",
+  "extractor": "b1098b0bda0248f9582b6f5a8a829bd607c9bb388ba08e97146d33156bfdb036",
+  "selection": "822f815c55888ff019fe5a4ab5cb30ba439e68b642ed83b49265f2c4183bd6e3",
+  "maxdiff": 7.152557373046875e-07,
+  "matches": 53990
+}

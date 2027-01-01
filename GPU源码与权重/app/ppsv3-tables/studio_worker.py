@@ -29,22 +29,17 @@ def unload():
 
 def get_engine(device, mode, emit):
     global _engine, _key
-    if device not in ("cpu", "auto", "gpu:0") or mode not in ("structure", "text"):
+    if device not in ("cpu", "auto") or mode != "text":
         raise ValueError("无效的运行参数")
     if _engine is not None and getattr(_engine, "device_failed", False):
         unload()
     if _key == (device, mode):
         emit({"event": "phase", "text": _engine.cfg.get("device_note") or "复用上次的识别引擎"})
         return _engine
-    from local_recognizer import layout_runner, text_runner
+    from local_recognizer import text_runner
     emit({"event": "phase", "text": "正在加载本地识别引擎，首次运行需要一些时间"})
     unload()
-    if mode == "text":
-        _engine = text_runner(device, notify=emit)
-    else:
-        if (HERE / "static_cpu/text-only").exists():
-            raise ValueError("未安装完整排版引擎，请选择快速文字")
-        _engine = layout_runner(device, notify=emit)
+    _engine = text_runner(device, notify=emit)
     _key = device, mode
     return _engine
 
@@ -79,7 +74,12 @@ def process(req, emit, cancelled, paused):
     if not src.is_file() or out.exists():
         raise ValueError("请选择有效文件和新的输出位置")
     mode = req.get("mode", "text")
+    if mode != "text":
+        raise ValueError("CPU 精简版仅支持快速文字")
     strategy = req.get("strategy", "scan")
+    restore = req.get("restore_layout", True) if strategy == "scan" else False
+    if not isinstance(restore, bool):
+        raise ValueError("restore_layout 必须是布尔值")
     dpi = int(req.get("dpi", 200))
     pages = req.get("pages") or None
     password = req.get("password") or ""
@@ -113,6 +113,8 @@ def process(req, emit, cancelled, paused):
         emit(dict(event="start", total=n, source_pages=total))
     options = dict(progress=progress, started=started, cancelled=cancelled, paused=paused,
                    explain=True, preview=req.get("preview", False), areas=req.get("areas") or [])
+    if strategy == "scan" and restore:
+        options["restore_layout"] = True
     runner = None if strategy == "native" else get_engine(req.get("device", "auto"), mode, emit)
     reported_note = runner.cfg.get("device_note", "") if runner else ""
     if cancelled():

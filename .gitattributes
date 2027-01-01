@@ -1,7 +1,11 @@
 * -text
-*.zip binary
-*.png binary
-*.ico binary
 *.pdparams binary
 *.onnx binary
+*.npz binary
 *.pdiparams binary
+*.zip binary
+*.whl binary
+*.png binary
+*.ico binary
+*.otf binary
+*.ttf binary

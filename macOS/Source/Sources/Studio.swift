@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-CheeseOCR-Free-Distribution-1.0
+// SPDX-License-Identifier: AGPL-3.0-only
 import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
@@ -45,11 +45,18 @@ private actor Worker {
         if method == .extract { return try CLI.extract(url, page: page, dpi: dpi) }
         if engine == nil {
             do { engine = try Engine(folder: modelsURL) }
+            catch is CancellationError { throw CancellationError() }
             catch { throw EngineUnavailable(detail:error.localizedDescription) }
         }
-        return try autoreleasepool {
-            let image = try Documents.render(url, page: page, dpi: dpi)
-            return try engine!.recognize(image, method: method, orient: orient, keepMargins: keepMargins, useVision: useVision, progress: progress)
+        do {
+            return try autoreleasepool {
+                let image = try Documents.render(url, page: page, dpi: dpi)
+                return try engine!.recognize(image, method: method, orient: orient, keepMargins: keepMargins, useVision: useVision, progress: progress)
+            }
+        } catch {
+            // A cancelled or failed pipe cannot be reused for another page.
+            engine = nil
+            throw error
         }
     }
     func release() { engine = nil }
@@ -262,6 +269,7 @@ enum AuthorPanel: String, Identifiable {
         let total = plans.count
         runner = Task {
             var errors = [String]()
+            var warnings = [String]()
             var count = 0, blanks = 0
             var firstSuccess: (UUID,Int)?
             let start = Date()
@@ -272,7 +280,7 @@ enum AuthorPanel: String, Identifiable {
                 self.message = (cancelled ? "已停止，保留 \(count) 页" : "完成 \(count) 页 · \(duration) 秒")
                     + (blanks > 0 ? " · \(blanks) 页未检出文字" : "")
                     + (errors.isEmpty ? "" : " · \(errors.count) 页失败")
-                if !errors.isEmpty { self.issue = errors.prefix(5).joined(separator:"\n") }
+                if !errors.isEmpty || !warnings.isEmpty { self.issue = (errors + warnings).prefix(5).joined(separator:"\n") }
                 if !cancelled, let (id,number) = firstSuccess { self.select(id, page: number) }
             }
             for (offset, plan) in plans.enumerated() {
@@ -292,12 +300,15 @@ enum AuthorPanel: String, Identifiable {
                         Task { @MainActor [weak self] in
                             guard let self, self.busy, !self.paused, lines > 0 else { return }
                             self.fraction = (Double(offset) + Double(done)/Double(lines))/Double(total)
-                            self.message = mode == .layout
-                                ? "第 \(offset+1)/\(total) 页 · 正在分析版面 \(done)%"
+                            self.message = (mode == .layout || mode == .auto)
+                                ? "第 \(offset+1)/\(total) 页 · 正在识别 \(done)%"
                                 : "第 \(offset+1)/\(total) 页 · 已读 \(done)/\(lines) 行"
                         }
                     }
                     try Task.checkCancellation()
+                    for note in recognition.warnings where warnings.count < 5 {
+                        warnings.append("第 \(number) 页：\(note)")
+                    }
                     let text = format && mode != .extract ? recognition.lines.map(Linguistics.refine).joined(separator: "\n") : recognition.text
                     let previousDPI = self.jobs[i].results[number]?.dpi ?? self.dpi
                     self.jobs[i].results[number] = FinishedPage(original: recognition, dpi: resolution, text: text)

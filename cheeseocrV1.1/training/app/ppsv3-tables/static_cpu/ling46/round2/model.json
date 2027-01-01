@@ -1,0 +1,272 @@
+{
+ "version": "Ling46",
+ "origin": "fit02",
+ "base": "af1f6f8ee84ddd08d20767b9d5e1a95d5498f2681bb516edd46d7078bfecf449",
+ "sha": "ee9323654525ea732437076e65db66b710db873fb30c9b1263a29d2376492992",
+ "epoch": 8,
+ "steps": 7875,
+ "scale": 1.15,
+ "dev": [
+  {
+   "scale": 1.0,
+   "cost": 1340.8,
+   "groups": {
+    "nasal": {
+     "n": 950,
+     "base": 524,
+     "ed": 218,
+     "prior": 284,
+     "focus": 14,
+     "worse": 1,
+     "lost": 0,
+     "fixed": 179,
+     "protect6": 0
+    },
+    "bracket": {
+     "n": 950,
+     "base": 1023,
+     "ed": 400,
+     "prior": 715,
+     "focus": 126,
+     "worse": 11,
+     "lost": 8,
+     "fixed": 289,
+     "protect6": 0
+    },
+    "asp": {
+     "n": 950,
+     "base": 1123,
+     "ed": 506,
+     "prior": 630,
+     "focus": 56,
+     "worse": 0,
+     "lost": 0,
+     "fixed": 320,
+     "protect6": 0
+    },
+    "replay": {
+     "n": 3360,
+     "base": 7250,
+     "ed": 7145,
+     "prior": 411,
+     "focus": 298,
+     "worse": 8,
+     "lost": 0,
+     "fixed": 41,
+     "protect6": 0
+    }
+   }
+  },
+  {
+   "scale": 0.8,
+   "cost": 2483.2,
+   "groups": {
+    "nasal": {
+     "n": 950,
+     "base": 524,
+     "ed": 292,
+     "prior": 284,
+     "focus": 71,
+     "worse": 1,
+     "lost": 0,
+     "fixed": 132,
+     "protect6": 0
+    },
+    "bracket": {
+     "n": 950,
+     "base": 1023,
+     "ed": 558,
+     "prior": 715,
+     "focus": 275,
+     "worse": 11,
+     "lost": 7,
+     "fixed": 198,
+     "protect6": 0
+    },
+    "asp": {
+     "n": 950,
+     "base": 1123,
+     "ed": 871,
+     "prior": 630,
+     "focus": 398,
+     "worse": 0,
+     "lost": 0,
+     "fixed": 123,
+     "protect6": 0
+    },
+    "replay": {
+     "n": 3360,
+     "base": 7250,
+     "ed": 7245,
+     "prior": 411,
+     "focus": 389,
+     "worse": 7,
+     "lost": 0,
+     "fixed": 6,
+     "protect6": 0
+    }
+   }
+  },
+  {
+   "scale": 0.6,
+   "cost": 3299.6,
+   "groups": {
+    "nasal": {
+     "n": 950,
+     "base": 524,
+     "ed": 353,
+     "prior": 284,
+     "focus": 119,
+     "worse": 0,
+     "lost": 0,
+     "fixed": 100,
+     "protect6": 0
+    },
+    "bracket": {
+     "n": 950,
+     "base": 1023,
+     "ed": 706,
+     "prior": 715,
+     "focus": 409,
+     "worse": 8,
+     "lost": 6,
+     "fixed": 133,
+     "protect6": 0
+    },
+    "asp": {
+     "n": 950,
+     "base": 1123,
+     "ed": 1095,
+     "prior": 630,
+     "focus": 603,
+     "worse": 0,
+     "lost": 0,
+     "fixed": 3,
+     "protect6": 0
+    },
+    "replay": {
+     "n": 3360,
+     "base": 7250,
+     "ed": 7247,
+     "prior": 411,
+     "focus": 391,
+     "worse": 5,
+     "lost": 0,
+     "fixed": 4,
+     "protect6": 0
+    }
+   }
+  },
+  {
+   "scale": 1.15,
+   "cost": 1296.8,
+   "groups": {
+    "nasal": {
+     "n": 950,
+     "base": 524,
+     "ed": 212,
+     "prior": 284,
+     "focus": 11,
+     "worse": 2,
+     "lost": 0,
+     "fixed": 183,
+     "protect6": 0
+    },
+    "bracket": {
+     "n": 950,
+     "base": 1023,
+     "ed": 395,
+     "prior": 715,
+     "focus": 122,
+     "worse": 11,
+     "lost": 8,
+     "fixed": 294,
+     "protect6": 0
+    },
+    "asp": {
+     "n": 950,
+     "base": 1123,
+     "ed": 491,
+     "prior": 630,
+     "focus": 45,
+     "worse": 1,
+     "lost": 0,
+     "fixed": 331,
+     "protect6": 0
+    },
+    "replay": {
+     "n": 3360,
+     "base": 7250,
+     "ed": 7025,
+     "prior": 411,
+     "focus": 195,
+     "worse": 8,
+     "lost": 0,
+     "fixed": 78,
+     "protect6": 0
+    }
+   }
+  }
+ ],
+ "change": "ȵɲ‘[]〔〕()（）【】〈〉《》",
+ "hint": "ɳŋnɱmɽɿʅl1Iʰʽ’ʻʼˈˀʔ⁶6¹²³⁴⁵′!kptɕʂʧʦ「」",
+ "target": [
+  0,
+  496,
+  557,
+  655,
+  23,
+  25,
+  1710,
+  1711,
+  8,
+  9,
+  17614,
+  17615,
+  1707,
+  1708,
+  1699,
+  1700,
+  1701,
+  1702,
+  558,
+  262,
+  82,
+  556,
+  81,
+  568,
+  570,
+  576,
+  80,
+  34,
+  51,
+  18461,
+  18474,
+  656,
+  18472,
+  18473,
+  18485,
+  18477,
+  591,
+  672,
+  39,
+  116,
+  110,
+  111,
+  670,
+  671,
+  665,
+  1,
+  79,
+  84,
+  88,
+  528,
+  573,
+  610,
+  609,
+  1703,
+  1704
+ ],
+ "train": 35400,
+ "selection": "e4391710889510a2cb8fc6799165f5a8c92ff5b3e6153d903c2a155935139829"
+}

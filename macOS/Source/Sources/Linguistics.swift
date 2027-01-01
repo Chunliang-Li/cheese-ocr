@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-CheeseOCR-Free-Distribution-1.0
+// SPDX-License-Identifier: AGPL-3.0-only
 // Swift adaptation, 2026-12-28. Chunliang-Li/cheese-ocr, app/engine/typeset09.py
 // (printed example numbers and punctuation). Unlike that optional formatter, this
 // preserves spacing and folios outside examples. The contextual length/tone rules

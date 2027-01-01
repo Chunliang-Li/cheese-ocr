@@ -1,5 +1,3 @@
-> **历史上游资料**：下文的 Windows 及历史项目授权按原版记录保留。本次 Mac 应用与例外请先看[授权范围与第三方说明](授权范围与第三方说明.md)；原 AGPL 全文见[原上游声明](原上游-AGPL-3.0.txt)。
-
 # 百度飞桨上游来源与本项目改动
 
 Cheese-ocr-V1 基于百度飞桨开源生态开发。这里把**原版文件**、**转换或适配**和**重新训练的识别器**分开说明。标注用于注明来源，不代表百度官方团队参与此分支的维护或为其背书。
@@ -57,4 +55,4 @@ Cheese-ocr-V1 基于百度飞桨开源生态开发。这里把**原版文件**�
 
 [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)、[PaddleX](https://github.com/PaddlePaddle/PaddleX) 和 [PaddlePaddle](https://github.com/PaddlePaddle/Paddle) 的上游代码许可证（[PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR/blob/main/LICENSE)、[PaddleX](https://github.com/PaddlePaddle/PaddleX/blob/develop/LICENSE)、[PaddlePaddle](https://github.com/PaddlePaddle/Paddle/blob/develop/LICENSE)）均为 Apache-2.0。上文链接的一个基础识别器与八个辅助模型，其官方模型卡也分别标明 `license: apache-2.0`。这不代表所有飞桨产品、第三方运行库或书籍材料都采用同一许可。
 
-上游版权、许可及修改声明应保留。项目本身的[应用许可](./原上游-AGPL-3.0.txt)为 AGPL-3.0，[独立模型及其示例许可](./Cheese-model-LICENSE.txt)为 Apache-2.0；其他组件请参阅[第三方说明](./THIRD_PARTY.md)。
+上游版权、许可及修改声明应保留。项目本身的[应用许可](./LICENSE)为 AGPL-3.0，[独立模型及其示例许可](./cheese-ocr-V1/LICENSE)为 Apache-2.0；其他组件请参阅[第三方说明](./THIRD_PARTY.md)。

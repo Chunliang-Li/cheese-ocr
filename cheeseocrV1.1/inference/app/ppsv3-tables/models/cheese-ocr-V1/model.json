@@ -1,0 +1,52 @@
+{
+  "version": "cheese-ocr-V1",
+  "method": "temporal",
+  "epoch": 4,
+  "sha256": "af1f6f8ee84ddd08d20767b9d5e1a95d5498f2681bb516edd46d7078bfecf449",
+  "source": "4b6bc42dc7dc8353d5644a7d69e46f0c28127b0e38abc5e5b79519a4f58382f5",
+  "dictionary": "1aa1987a5b76e7813f0a05f6aa80d2d2187faa3f6673566f9ba90ead872afcbe",
+  "classes": 19650,
+  "views": 1,
+  "decoder": "greedy",
+  "teacher": false,
+  "selected_on": "development_only",
+  "training_archive": "29f78681b243a2ba62cbbaca37c25e630e53a7c5efbade831840bf0f5ef6ebc3",
+  "risks": [],
+  "automatic_replacement": false,
+  "default_model": "cheese-ocr-V1",
+  "training": {
+    "source": "4b6bc42dc7dc8353d5644a7d69e46f0c28127b0e38abc5e5b79519a4f58382f5",
+    "device": "NVIDIA GeForce RTX 2050",
+    "paddle": "3.4.0",
+    "seed": 2006782,
+    "dataset": "29f78681b243a2ba62cbbaca37c25e630e53a7c5efbade831840bf0f5ef6ebc3",
+    "dictionary": "1aa1987a5b76e7813f0a05f6aa80d2d2187faa3f6673566f9ba90ead872afcbe",
+    "epochs": 4,
+    "lr": 0.0016,
+    "train_size": 4096,
+    "columns": 71,
+    "microframes": 480,
+    "teacher": false,
+    "loss": "ctc+residual_norm",
+    "architecture": "temporal",
+    "parameters": 131527,
+    "batches": [
+      290,
+      290,
+      290,
+      290
+    ],
+    "sources": {
+      "contract.py": "d2e38a3c306ccb8d88ce932040a260a7aa4e967463bdb3e42519592f741981ef",
+      "prepare_v2.py": "55db58586709a2f7c92d0077cde571bbc77b1cbcc018ded8f371f430a676031d",
+      "bench.py": "2696af5cd292571a980f5a7f04172d09ac4eb3dd94581acbedd694d6b39c12a1",
+      "fit.py": "af543bfb70b562476009863160c3dbb6b6958f5ef3dd0d75898b3ea52ea7c15a",
+      "temporal.py": "c9d0e39a751148f6a8ee0f22efd00ac555d2a2e92d4e3142634c4dde861de136",
+      "train_temporal.py": "09de9c0dfd69bae31e2c2ddbff35fc6dee714e7c8188e8f73f25aaea1f85f9cf"
+    }
+  },
+  "input_files": {
+    "held.json": "fd976aefec3fdfc6149813e5cd291ac854689be3cd1ddca58817385f834a6a73",
+    "pages.json": "3ac3e9eb96551568947726d0e3c12950d0dda39a9b883a1218e4542d7b85b367"
+  }
+}

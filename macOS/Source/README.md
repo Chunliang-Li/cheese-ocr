@@ -1,59 +1,41 @@
-# cheese-ocr-v1.1.0-macOS-arm64 · 完整排版
+# Mac 1.2.0 开发与复验
 
-Apple Silicon 原生的非官方移植。基于 [Chunliang-Li/cheese-ocr](https://github.com/Chunliang-Li/cheese-ocr/tree/f0b567e7576d406dfcfec6472cfcb9839d011df3) 的文字识别流程。使用 Swift、SwiftUI、AppKit、Core Graphics 和 ONNX Runtime C++，无需 Rust、Python、CUDA 或网络。目标版本为 macOS 13.4 及以上。
+入口：[安装与构建](../README.md) · [用户说明](Resources/使用说明.txt) · [变更与许可](Resources/Licenses/Mac-说明.md)
 
-## 版面识别
+## 授权范围
 
-在左侧选「完整排版」，或从「帮助」菜单试读图表样页。逐行原文按版面框显示图片。选择「导出 → Word (.docx)」可将原页插图、可编辑正文与表格保存为单一文件。结构化 Markdown 则把插图保存在独立目录。默认的「整页识别」用于日常快速读字。详细操作见 [使用说明](Resources/使用说明.txt)。
+Mac 组合程序及其对应源码按 [AGPL-3.0-only](LICENSE) 提供；独立自研模型等可单独授权的新增部分见[软件免费分发许可 1.0](Resources/Licenses/CheeseOCR-Free-Distribution-1.0.txt)。该分发限制不适用于 AGPL 覆盖的整体和原有上游内容。构建 8 调整了许可入口与说明，四个排版头文件未改。
 
-本地版本以社区移植版 1.2.0 为基础，应用前端版本为 1.1.0，构建号 6。识别模型、词表和推理参数不变。顶部的「鸣谢」可查看作者、AI 协作与上游项目。底栏提供公众号图片和 GitHub 项目入口。版面与表格模型来源见 LAYOUT.md。
+## 识别与排版的数据流
 
-## 构建
+- GUI 使用 SwiftUI、AppKit、Core Graphics 与 PDFKit。CLI 由 `Contents/Helpers/cheese-cli` 提供，`Contents/MacOS/CheeseOCR --cli` 直接转交该入口。读取已有 PDF 文字层不需要创建模型会话。
+- `Sources/Engine.swift` 为每个原生识别工作器启动一个常驻 `Contents/Helpers/cheese-cpu`，使用标准输入输出，不监听端口，不把文档路径交给后端。请求由 4 字节大端 JSON 长度、UTF-8 请求头和 RGBA 像素组成；响应为 4 字节长度和 JSON。窗口和 CLI 复用同一引擎。
+- `Support/cpu_worker.py` 先验证全部模型资源，再调用 `cpu_models(frontend=True)`。初始握手必须是 `cheeseocrV1.1` 和 22 个 CPU 会话。21 份 ONNX 中 `rec.onnx` 只参与原始清单校验，不另建会话；推理使用 20 个不同的图、R2 复核、裁切与整页视觉复核、送气/星号/末尾调值/拼音复核。底座字典含 19,650 类，扩展字母表含 20,901 类。
+- 整页识别与完整排版均用静态检测、方向和行读器。完整排版再将段落、表线、无框表格与图片提示交给 `LayoutBridge.cpp` 复验；Swift 按格重读并保留待校原文。双栏和按行模式改由 Mac 几何切分，再送同一行读器。单行模式不做整页复核。
+- 对应配置在 `Resources/component-versions.json`。内部模块名与 `static_cpu/assets.json` 是为原始校验与导入保留的兼容标识，不是另行分发的开发版本。原清单内的 Windows 运行时指纹仅作历史记录，包内不含相应库。实际运行时为 PyPI macOS arm64 wheel 的 ONNX Runtime 1.32.0。未附旧版独立识别器或大型版面模型。
 
-从 Git 仓库构建时，请先按[上一级构建说明](../README.md)准备 ONNX Runtime 动态库和六个版面模型。使用 Apple 芯片 Mac 的原生终端及 Xcode 或 Command Line Tools，在 `Source` 目录执行：
+## 构建约束
 
-    bash build.sh
-    open ".build/cheese-ocr-v1.1.0-macOS-arm64.app"
+`check.sh` 必须在 Apple Silicon、macOS 15+、SDK 15+、原生 CPython 3.11 上运行。`build.sh` 在临时 venv 中按 `Support/requirements-macos-arm64.txt` 使用 `--no-index --no-deps --require-hashes` 安装 `Wheelhouse/`，随后执行 `pip check`。`setuptools` 使用 3.11 自带的 ensurepip 版本，避免把含 Windows 启动器的通用轮子放入源码包。依赖来源与校验值见 `Support/wheels.json`。
 
-建议先在 Apple 芯片 Mac 上执行 `bash test-frontend.sh`。此脚本在临时目录里编译并运行组件版本与 Word 导出合成测试，不联网、不启动应用、不加载模型。完整工程测试另见 `bash test.sh` 和 `bash test-layout.sh`。
+PyInstaller 仅冻结 Python 运行时与其依赖；后端模块和模型置于已签名应用的 `Resources/Models/`。冻结后的独立进程须通过合成图与跨进程测试，才会继续构建界面和 CLI。构建脚本会额外收集 Python、运行库和打包工具许可。Swift 的 macOS 26+ Vision 结构提示仅在 SDK 探测通过时启用。
 
-运行和编译应用均不需要 Python。附加的 test-layout.sh 接口测试用到 Python 3 标准库。只有从 Paddle 原始权重重新转换模型才需要安装额外的 Python 软件包。
+`python3.11 -IB Support/verify.py` 可单独校验源文件和离线依赖，不编译。若维护者修改源代码，须同步更新 `Support/SHA256SUMS`；调整推理文件还需要更新 `Resources/Models/SHA256SUMS` 和 `Support/cpu_worker.py` 内嵌的清单指纹。请勿自动接受用户导入的未知模型或跳过上游权重校验。
 
-构建脚本校验已附的模型与推理库，生成图标，编译 Swift 和 C++，再给动态库和可执行应用添加本地临时签名。无需联网。该签名没有 Apple Developer ID 和公证，不能作为已公证的公开发行包。
+## CLI 验证示例
 
-## 命令行
+```bash
+exe=".build/cheese-ocr-v1.2.0-macOS-arm64.app/Contents/MacOS/CheeseOCR"
+"$exe" --cli --help
+"$exe" --cli --mode layout -o "$PWD/版面检查.json" Resources/LayoutSample.png
+"$exe" --cli --mode layout -o "$PWD/图文校对.docx" Resources/LayoutSample.png
+```
 
-    exe=".build/cheese-ocr-v1.1.0-macOS-arm64.app/Contents/MacOS/CheeseOCR"
-    "$exe" --cli --help
-    "$exe" --cli --mode layout -o example.docx Tests/LayoutSample.png
-    "$exe" --cli --mode layout -o example.md Tests/LayoutSample.png
-    "$exe" --cli --mode layout --keep-margins -o example.json Tests/LayoutSample.png
-    "$exe" --cli --pages 1,2 -o sample.json "/path/to/your-document.pdf"
-    "$exe" --cli --mode line .build/checks/samples/line.png
+请为输出指定新的文件名。JSON 的页面行框以左上角为原点，坐标格式是 `[x, y, 宽, 高]`。`layout.sourceText` 保留版面分析前的行文字，`layout.modelsUsed` 标记识别器与轻量版面；有局部提示时，页面的 `warnings` 会列出提示。
 
-默认输出原始文字，-o 支持 .txt、.md、.docx、.pdf 和 .json。请为输出指定新文件名。界面和完整操作说明见 Resources/使用说明.txt。Tests/Fixtures.swift 生成原创的语言学测试样页。
+## 验证范围
 
-Word 重排阅读顺序，并非原页的逐像素副本。无需安装 Office，导出器在本机生成 XML、原页 PNG 裁片，再用 macOS 的 `/usr/bin/zip` 封装。普通文字模式没有版面坐标时，Word 只输出文字。
-
---vision 在支持的系统和构建中启用 Vision 结构增强。JSON 的 layout 字段保留全部原始行 sourceText、版面顺序、隐藏状态、格内文字和坐标。格子的 row、col 均从 0 起算，rs、cs 分别是跨行、跨列数。JSON 仍然包含界面中过滤的页眉和页脚。
-
-## 修改与许可
-
-本移植版以 2026-12-28 的源码为基础，图文预览版于 2026-12-29 更新，非上游官方发行。本次发行的 Mac 应用自有部分采用《cheese-ocr Mac 版软件免费分发许可 1.0》，范围与例外见 [说明](Resources/Licenses/授权范围与第三方说明.md)。上游的 THIRD_PARTY.md、CONTRIBUTORS.md 和 UPSTREAM.md 是保留的原始文档，所述 Windows 组件并未全部移入 Mac 版。
-
-- Sources/Engine.swift 和 Detector.swift 移植上游的识别、检测和方向推理，分别参考 cheese-ocr-V1/recognize.py 和 GPU源码与权重/app/ppsv3-tables/static_front.py。识别权重、检测与方向 ONNX 及词表未改动。保留 PaddlePaddle、PaddleOCR、Unicode 及模型许可。
-- 栅格化和灰度转换由 Core Graphics 和 Swift 完成。检测框使用连通域、最小面积矩形、解析扩框与原图裁剪。使用较小的推理批次限制内存。未提供与 Windows 版逐像素或逐字符相同的保证。
-- 自适应投影分行、原生文档导出、分栏和局部标音校正用于 Mac，校正规则默认关闭。阅读顺序与校正需要人工核对。
-- Support/AppIcon.png 来自上游桌面工程，构建时转换为图标集。没有使用 Windows 安装包或 NVIDIA 运行库。
-- Vendor/ORT 提供 [Microsoft ONNX Runtime v1.23.2](https://github.com/microsoft/onnxruntime/releases/tag/v1.23.2) 官方 osx-arm64 发行包的头文件和动态库。配套源码附件中的动态库取自本机已安装的 1.0.0 版，签名后字节与 1.0.0 构建产物一致，已按实际文件更新 Support/SHA256SUMS。原始 tgz 的发布摘要为 b4d513ab2b26f088c66891dbbc1408166708773d7cc4163de7bdca0e9bbb7856。库的 MIT 许可及第三方说明见 Resources/Licenses/ONNXRuntime-LICENSE.txt 与 ThirdPartyNotices.txt。
-- 应用及模型按原样提供。分发时请遵守各自许可，保留许可、署名和变更记录。
-
-## 运行时行为
-
-命令行入口由独立的 Helpers/cheese-cli 提供，不启动 SwiftUI。图形程序启动、打开文件和提取已有的 PDF 文字层均不加载 ONNX。只有开始模型推理时才从应用自身的 Frameworks 目录加载运行库。如果 macOS 拒绝，当前进程会记住失败状态并终止本批识别，不会为后续页面重复请求。未添加任何绕过系统安全检查的设置。
-
-组件检测默认仅手动，用户开启后每次启动检查一次。主入口连接失败时，可点「改用 GitHub API 重试」，通过 GitHub 的另一个地址读取同一份清单。程序不会自动切换地址。清单不包含草稿或单独存放的模型文件；稳定清单没有组件记录时，检测成功也不会提示升级。
-
-## 分发
-
-本应用的自拟许可不强制公开源代码，其他组件的独立义务不变。此版本默认采用本地临时签名，接收方可能会遇到 macOS 对来源未验证的提示。若要正式分发，应由发布者使用本人的 Developer ID Application 证书签名并完成 Apple 公证。
+- Windows：MSVC 编译运行 Grid、Reading、Figures、TableMarkdown 四套可移植 C++ 测试及 13 项 C ABI 测试。
+- Windows：用原 CPU 的 Python 3.11 和 ORT 1.32.0 执行同一 worker 源码的合成单行、整页、轻量版面自测；协议测试覆盖 22 会话握手、方向开关、8 行批次和 4×3 表格的 12 个单元格。另对比正式 CPU 入口与本移植后端的 8 张合成行和 3 张合成页，输出文字与行框的联合摘要一致。
+- 已按 PyPI 公布的 SHA-256 校验 13 个 wheel，并检查 75 个原生 Mach-O 文件均有 arm64 切片。此项不等于已在 Mac 加载运行。
+- Mac：`bash build.sh` 负责原生 Swift 编译、识别进程冻结、临时签名和命令行冒烟测试。`bash test.sh` 复验 CLI、文档与排版导出，`bash package-release.sh` 解压后再验签和自测。是否通过请核对随应用提供的构建记录。上述步骤不包含图形界面人工验收、Developer ID 签名或 Apple 公证；合成测试不能代替真实资料验证。

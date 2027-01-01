@@ -31,6 +31,7 @@ const ICONS:&[(&str,&str)]=&[
     ("fit", "M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5M9 9h6v6H9z"),
     ("safe", "M12 3l8 3v5q0 7-8 10-8-3-8-10V6z M8 12l3 3 5-6"),
     ("edit", "M15 5l4 4m-1-6 3 3-13 13-5 2 2-5z M13 21h8"),
+    ("guide", "M12 6C9 3 6 3 2 4v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2v15 M5 8h4m-4 4h3m7-3 1 1 3-3"),
     ("heart", "M12 20.5 4 13C-1 8 3 2 8 4c1.7.5 2.8 1.7 4 3 1.2-1.3 2.3-2.5 4-3 5-2 9 4 4 9Z"),
     ("star", "m12 2.5 3 6.1 6.7 1-4.9 4.7 1.2 6.6-6-3.1-6 3.1 1.2-6.6-4.9-4.7 6.7-1z"),
 ];
@@ -72,7 +73,14 @@ pub fn render() -> String {
     ] {
         let _ = write!(types, "<option>{t}</option>");
     }
+    // Reuse the standalone manual without enabling frames or loading untrusted markup.
+    let manual = include_str!("../ui/help.html")
+        .split_once("<body>")
+        .and_then(|(_, body)| body.split_once("</body>"))
+        .expect("manual body")
+        .0;
     let mut markup = include_str!("panel.html")
+        .replace("{{manual}}", manual)
         .replace("{{nav}}", &nav)
         .replace("{{types}}", &types);
     for &(k, _) in ICONS {

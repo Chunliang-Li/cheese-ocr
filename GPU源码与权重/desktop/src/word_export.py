@@ -6,6 +6,7 @@ import re
 import stat
 import struct
 import sys
+import unicodedata
 import zipfile
 import zlib
 from difflib import SequenceMatcher
@@ -44,9 +45,15 @@ def read(path, optional=False):
         raise ExportError(f"缺少识别结果：{path.name}")
 
 
+class Table(list):
+    """HTML rows, optionally annotated with verified layout measurements."""
+    id = None
+
+
 class Para:
-    def __init__(self, parts, style="Normal"):
+    def __init__(self, parts, style="Normal", rich_runs=None):
         self.parts, self.style = parts, style
+        self.rich_runs = rich_runs
 
 
 def paragraphs(blocks):
@@ -145,7 +152,8 @@ class Layout(HTMLParser):
             self.buf.append(self.image(a.get("src"), a.get("alt")))
         elif tag == "table":
             self.handle_endtag(tag)
-            self.rows = []
+            self.rows = Table()
+            self.rows.id = a.get("data-layout-id")
         elif tag == "tr" and self.rows is not None:
             self.flush()
             self.rows.append([])
@@ -189,10 +197,10 @@ LABELS = {"doc_title": "Heading1", "paragraph_title": "Heading2", "abstract_titl
           "table_title": "Caption", "chart_title": "Caption", "footnote": "FootnoteText"}
 
 
-def align(slots, draft):
+def align(slots, draft, strict=False):
     """Use original text only as anchors. Slice the revision, never copy old wording."""
     lines = draft.split("\n")
-    if len(slots) == len(lines) and all(x.strip() for x in lines):
+    if len(slots) == len(lines) and (not strict or len(slots) == 1) and all(x.strip() for x in lines):
         return lines
     if len(slots) < 2 or not draft.strip():
         return
@@ -214,15 +222,20 @@ def align(slots, draft):
         offset += len(slot)
         while matches[j][0] + matches[j][2] < offset:
             j += 1
-        a, b, _ = matches[j]
+        a, b, size = matches[j]
         k = b + offset - a
+        # An insertion exactly between two OCR frames has no unique owner. Do not
+        # move it into a neighbouring cell when the layout reorders the frames.
+        if (strict and offset == a + size and j + 1 < len(matches)
+                and matches[j + 1][0] == offset and matches[j + 1][1] > k):
+            return
         if offset < a or not 0 < k < len(new) or positions[k] <= cuts[-1]:
             return
         cuts.append(positions[k])
     return [draft[a:b].removesuffix("\n") for a, b in zip(cuts, cuts[1:])] + [draft[cuts[-1]:]]
 
 
-def corrected(blocks, draft):
+def corrected(blocks, draft, plain=False):
     slots, images = [], []
     for p in paragraphs(blocks):
         for i, part in enumerate(p.parts):
@@ -230,7 +243,7 @@ def corrected(blocks, draft):
                 images.append(Para([part], "Figure"))
             elif part.strip():
                 slots.append((p.parts, i, flat(part)))
-    pieces = align([item[2] for item in slots], draft)
+    pieces = None if plain else align([item[2] for item in slots], draft)
     if pieces:
         for (parts, i, _), replacement in zip(slots, pieces):
             parts[i] = replacement
@@ -238,7 +251,348 @@ def corrected(blocks, draft):
     return [Para([s]) for s in draft.split("\n")] + images
 
 
-def page(out, number, draft, fmt):
+def require(ok):
+    if not ok:
+        raise ValueError
+
+
+def measure(v, limit):
+    require(type(v) in (float, int) and 0 <= v <= limit)
+    return v
+
+
+def tracks(axis, limit):
+    require(isinstance(axis, list) and len(axis) >= 2)
+    for a, b in zip(axis, axis[1:]):
+        require(measure(a, limit) < measure(b, limit))
+    return axis
+
+
+ROLES = dict(body="BodyText", note="FootnoteText", example="Example", gloss="Gloss", heading="Heading2")
+
+
+def plan_block(b, width, height, collect):
+    if b["kind"] == "line":
+        return collect(b["runs"], "Normal")
+    if b["kind"] == "paragraph":
+        lines = b["lines"]
+        require(isinstance(lines, list) and lines)
+        p = collect([r for line in lines for r in line["runs"]], ROLES[b["role"]])
+        unit = 9360 / width
+        em = measure(b["em"], height)
+        pitch = measure(b["pitch"], height)
+        require(em and pitch)
+        p.size = min(60, max(14, round(em * unit / 10)))
+        lead = min(2400, max(10 * p.size, round(pitch * unit)))
+        p.prop = f'<w:spacing w:line="{lead}" w:lineRule="atLeast"/>'
+        if len(lines) > 1:
+            indent = round(unit * (measure(lines[0]["x"], width) - measure(lines[1]["x"], width)))
+            key = "firstLine" if indent >= 0 else "hanging"
+            p.prop += f'<w:ind w:{key}="{min(4680, abs(indent))}"/>'
+        return p
+
+    require(b["kind"] == "table")
+    return measured_table(b, width, height, lambda cell, style: collect(cell["runs"], style))
+
+
+def measured_table(b, width, height, paragraph, twips=9360):
+    xs = tracks(b["xs"], width)
+    ys = tracks(b["ys"], height)
+    require(len(xs) <= 64 and len(ys) <= 32768)
+    table = Table([] for _ in ys[1:])
+    table.id = b.get("id")
+    table.headers = b.get("header_rows", 0)
+    require(type(table.headers) is int and 0 <= table.headers <= len(table))
+    scale = twips / (xs[-1] - xs[0])
+    edges = [round((v - xs[0]) * scale) for v in xs]
+    table.widths = [b - a for a, b in zip(edges, edges[1:])]
+    require(min(table.widths) > 0)
+    # Leave space for the title and following paragraph. Heights are minima,
+    # so a wrapped word or a tone above a vowel can still grow the cell.
+    row_scale = min(scale, 11000 / (ys[-1] - ys[0]))
+    table.heights = [max(1, round((b - a) * row_scale)) for a, b in zip(ys, ys[1:])]
+    table.open = b.get("borderless_sides", [])
+    table.borderless = b.get("borderless") is True
+    require(isinstance(table.open, list))
+    for cell in b["cells"]:
+        r, c, rs, cs = (cell[k] for k in ("r", "c", "rs", "cs"))
+        require(all(type(x) is int for x in (r, c, rs, cs)))
+        require(0 <= r < r + rs < len(ys) and 0 <= c < c + cs < len(xs))
+        p = paragraph(cell, "TableHead" if r < table.headers else "Cell")
+        p.col = c
+        align = cell.get("align", "left")
+        require(align in ("center", "left", "right"))
+        p.prop = ('<w:spacing w:before="0" w:after="0" w:line="246" w:lineRule="auto"/>'
+                  f'<w:jc w:val="{align}"/>')
+        if min(table.widths) < 720:
+            p.size = 18  # dense, narrow columns: keep upright IPA and tone marks together
+        p.vertical = cell.get("vertical") is True
+        p.diagonal = cell.get("diagonal") is True
+        table[r].append((p, cs, rs))
+    layout = grid(table)
+    require(layout)
+    for n, row in layout:
+        require(n == len(xs) - 1)
+        col = 0
+        for p, span, start in row:
+            require(not start or getattr(p, "col", None) == col)
+            col += span
+    return table
+
+
+def locate_text(plan, index, keys, cursor):
+    """One paragraph can span MD lines; one physical MD line can join OCR boxes."""
+    p = plan[index]
+    for i in range(cursor, len(keys)):
+        if not keys[i]:
+            continue
+        if p.anchor.startswith(keys[i]):
+            j, match = i, ""
+            while j < len(keys) and keys[j] and len(match) < len(p.anchor):
+                match += keys[j]
+                j += 1
+            if match == p.anchor:
+                return i, j, index + 1
+        elif p.style == "Normal" and keys[i].startswith(p.anchor):
+            j, match = index + 1, p.anchor
+            while j < len(plan) and len(match) < len(keys[i]):
+                if not isinstance(plan[j], Para) or plan[j].style != "Normal":
+                    break
+                match += plan[j].anchor
+                j += 1
+            if match == keys[i]:
+                return i, i + 1, j
+
+
+def restore(blocks, data, draft, edited_md, fmt):
+    """Use measured geometry only at verified positions. A draft is never a source of offsets."""
+    spec = data.get("layout_v1")
+    if not isinstance(spec, dict) or spec.get("version") != 1:
+        return
+    w, h = spec.get("width"), spec.get("height")
+    ocr = data.get("overall_ocr_res")
+    texts = ocr.get("rec_texts") if isinstance(ocr, dict) else None
+    if (not all(type(n) is int and 0 < n <= 10**7 for n in (w, h))
+            or not isinstance(texts, list) or not all(isinstance(s, str) for s in texts)
+            or not isinstance(spec.get("blocks"), list) or not spec["blocks"]):
+        return
+    revised = draft is not None
+    values = texts
+    if revised:
+        lines = draft.split("\n")
+        if fmt == "raw" or (fmt is None and len(lines) == len(texts)):
+            values = lines if draft and len(lines) == len(texts) else None
+        else:
+            values = align([flat(s) for s in texts], draft, strict=True)
+    if revised and values is None:
+        return corrected(blocks, draft, plain=True)
+    ranges = [[] for _ in texts]
+
+    def collect(runs, style):
+        src, dst = [], []
+        prev = 0
+        require(isinstance(runs, list))
+        for run in runs:
+            i = run["i"]
+            require(type(i) is int and 0 <= i < len(texts))
+            s = texts[i]
+            a, z = run.get("a", 0), run.get("b", len(s))
+            require(type(a) is type(z) is int and 0 <= a <= z <= len(s))
+            require(not any(0 < k < len(s) and unicodedata.combining(s[k]) for k in (a, z)))
+            ranges[i].append((a, z))
+            line = run.get("line", 0)
+            require(type(line) is int and line >= 0)
+            if line != prev and style in ("Cell", "TableHead"):
+                dst.append("\n")
+            prev = line
+            src.append(s[a:z])
+            if values[i] != s:
+                require(a == 0 and z == len(s))
+                dst.append(values[i])
+            else:
+                dst.append(s[a:z])
+        p = Para(["".join(dst)], style)
+        p.anchor = flat("".join(src))
+        return p
+
+    plan = []
+    for block in spec["blocks"]:
+        try:
+            plan.append(plan_block(block, w, h, collect))
+        except (KeyError, IndexError, TypeError, ValueError, ArithmeticError):
+            plan.append(None)
+    if revised or not blocks:
+        # Unmapped, overlapping or re-cut OCR: prefer the complete draft over stale snippets.
+        for s, spans in zip(texts, ranges):
+            start = 0
+            for a, b in sorted(spans):
+                if a != start:
+                    start = -1
+                    break
+                start = b
+            if start != len(s):
+                plan.append(None)
+                break
+        if None in plan:
+            return corrected(blocks, draft, plain=True) if revised else None
+        if not blocks:
+            return [] if edited_md else plan
+
+    def key(p):
+        if isinstance(p, Para) and all(isinstance(t, str) for t in p.parts):
+            return flat("".join(p.parts))
+        return ""
+
+    def shape(t):
+        return [[(cs, rs) for _, cs, rs in row] for row in t]
+
+    keys = list(map(key, blocks))
+    tables = [i for i, t in enumerate(blocks) if isinstance(t, list)]
+    ordered = len(tables) == sum(isinstance(t, Table) for t in plan)
+    replacements = {}
+    cursor = ordinal = matched = end = 0
+    for k, item in enumerate(plan):
+        if k < end or item is None:
+            continue
+        if isinstance(item, Table):
+            pos = next((i for i in tables if item.id and getattr(blocks[i], "id", None) == item.id), None)
+            if pos is None and ordered and not getattr(blocks[tables[ordinal]], "id", None):
+                pos = tables[ordinal]
+            ordinal += 1
+            if pos is None or pos in replacements or shape(item) != shape(blocks[pos]):
+                continue
+            new, old = list(paragraphs([item])), list(paragraphs([blocks[pos]]))
+            if revised and any(isinstance(t, tuple) for p in old for t in p.parts):
+                continue
+            tagged = item.id and item.id == getattr(blocks[pos], "id", None)
+            if (revised or not (tagged or edited_md)) and any(a.anchor != key(b) for a, b in zip(new, old)):
+                continue
+            if not revised:
+                for a, b in zip(new, old):
+                    a.parts = b.parts
+            replacements[pos] = item
+            matched += 1
+            cursor = max(cursor, pos + 1)
+        elif item.anchor:
+            found = locate_text(plan, k, keys, cursor)
+            if found:
+                i, j, end = found
+                if item.style == "Normal" or blocks[i].style != "Normal":
+                    item.style = blocks[i].style
+                if revised:
+                    item.parts = [t for p in plan[k:end] for t in p.parts]
+                else:
+                    item.parts = ["".join(t for p in blocks[i:j] for t in p.parts)]
+                replacements[i] = item
+                replacements.update((n, None) for n in range(i + 1, j))
+                matched += end - k
+                cursor = j
+    if revised and (len(plan) != matched
+                    or any(i not in replacements and (isinstance(b, list) or
+                           any(isinstance(s, str) and s.strip() for s in b.parts))
+                           for i, b in enumerate(blocks))):
+        return corrected(blocks, draft, plain=True)
+    return [replacements.get(i, b) for i, b in enumerate(blocks) if replacements.get(i, b) is not None]
+
+
+INVALID_XML = re.compile(r"[\x00-\x08\x0b-\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
+
+
+def edited_paragraph(node, style, auto):
+    """校订文字只进 Word 文本节点；不套用原稿的 Markdown、HTML 或图片解析。"""
+    def segment(part):
+        text, font, size, bold = (part[k] for k in ("text", "font", "size", "bold"))
+        require(isinstance(text, str) and not INVALID_XML.search(text))
+        require(isinstance(font, str) and len(font) <= 64 and font == font.strip()
+                and not INVALID_XML.search(font) and not re.search(r'[\x00-\x1f<>:"/\\|?*]', font))
+        require(type(bold) is bool and (measure(size, 1638) == 0 or size >= 1))
+        east = "黑体" if style.startswith("Heading") else "宋体"
+        if font and font not in ("Arial", "Times New Roman", "Doulos SIL", "Cambria", "Charis SIL", "Consolas"):
+            east = font
+        text = text.replace("\r\n", "\n").replace("\r", "\n")
+        return text, int(size * 2 + .5) if size else auto, (font or "Times New Roman", east), bold
+
+    require(node["align"] in ("left", "center", "right"))
+    base = segment(node)
+    runs = [base]
+    if "runs" in node:
+        require(isinstance(node["runs"], list))
+        runs = [segment(part) for part in node["runs"]]
+        require("".join(r[0] for r in runs) == base[0])
+    return Para([], style, runs or [base])
+
+
+def edited_table(block, width, height, left, right, auto):
+    xs, ys, cells = block["xs"], block["ys"], block["cells"]
+    require(isinstance(cells, list) and 0 < len(cells) <= (len(xs) - 1) * (len(ys) - 1) <= 65536)
+    # 编辑器等分新表时，末端坐标可能有浮点舍入差。
+    require(all(abs(a - b) < 1e-6 for a, b in zip(block["box"], (xs[0], ys[0], xs[-1], ys[-1]))))
+    require(all(side in ("left", "right", "top", "bottom") for side in block.get("borderless_sides", [])))
+    require(all(type(cell.get(k, False)) is bool for cell in cells for k in ("vertical", "diagonal")))
+    ordered = sorted(cells, key=lambda cell: (cell["r"], cell["c"]))
+    table = measured_table({**block, "cells": ordered}, width + 1e-6, height + 1e-6,
+                           lambda cell, style: edited_paragraph(cell, style, auto), right - left)
+    table.indent = left
+    return table
+
+
+def edited_page(number, spec, original):
+    """按已校订的阅读顺序输出；图块只定位原稿配图，不接收文件名。"""
+    where = ""
+    try:
+        require(type(spec["version"]) is int and spec["version"] == 1)
+        width, height, blocks = spec["width"], spec["height"], spec["blocks"]
+        require(all(measure(v, 10**7) >= 1 for v in (width, height)))
+        require(isinstance(blocks, list) and len(blocks) <= 32768)
+        # 一幅图在预览中可能被表格切成多片，Word 只保留一份原图。
+        images = {}
+        for p in paragraphs(Layout(original, {}).blocks):
+            for ref in p.parts:
+                if isinstance(ref, tuple):
+                    images.setdefault(ref[0], ref)
+        remaining = iter(images.values())
+        result = []
+        unit = 9360 / width
+        for i, block in enumerate(blocks, 1):
+            where = f"第 {i} 块"
+            kind, box = block["kind"], block["box"]
+            require(isinstance(box, list) and len(box) == 4)
+            x, y, x2, y2 = box
+            require(measure(x, width) < measure(x2, width + 1e-6)
+                    and measure(y, height) < measure(y2, height + 1e-6))
+            # 裁图边缘可能只剩极窄的一片；舍入到 Word 单位时至少留一格。
+            left = min(9359, round(x * unit))
+            right = max(left + 1, round(x2 * unit))
+            em = measure(block.get("em", 0), 10**7)
+            auto = min(120, max(12, round(em * unit / 10))) if em else None
+            if kind == "table":
+                result.append(edited_table(block, width, height, left, right, auto))
+                continue
+            if kind == "figure":
+                ref = next(remaining, None)
+                if not ref:
+                    continue
+                p = Para([ref], "Figure")
+                p.image_width = right - left
+                align = "center"
+            else:
+                require(kind in ("line", "paragraph", "box"))
+                p = edited_paragraph(block, ROLES[block["role"]], auto)
+                align = block["align"]
+            # 按框宽和左右缩进保留横向位置；不固定高度，避免改字后被裁切。
+            p.prop = ('<w:spacing w:before="0" w:after="0" w:line="246" w:lineRule="auto"/>'
+                      f'<w:ind w:left="{left}" w:right="{9360 - right}"/><w:jc w:val="{align}"/>')
+            result.append(p)
+        for ref in remaining:
+            p = Para([ref], "Figure")
+            p.image_width = 9360
+            result.append(p)
+        return result
+    except (KeyError, IndexError, TypeError, ValueError, ArithmeticError, AttributeError):
+        raise ExportError(f"第 {number} 页{where}排版校订无效，请核对坐标、文字分段、字体及表格合并范围") from None
+
+
+def page(out, number, draft, fmt, edit=None):
     stem = out / f"page-{number:05d}"
     meta = read(stem.with_suffix(".json"), True)
     try:
@@ -257,9 +611,14 @@ def page(out, number, draft, fmt):
         if label in ("image", "chart") and content.startswith("images/"):
             content = f"![]({content})"
         backup.append(content)
-    if draft is not None and fmt == "md":
-        return Layout(draft, hints).blocks
-    md = read(stem.with_suffix(".md"), True)
+    if edit is not None:
+        original = read(stem.with_suffix(".md"), True)
+        return edited_page(number, edit, original if (original or "").strip() else "\n".join(backup))
+    edited_md = draft is not None and fmt == "md"
+    md = draft if edited_md else read(stem.with_suffix(".md"), True)
+    revision = None if edited_md else draft
+    if edited_md and not md.strip():
+        return []
     if not md or not md.strip():
         if draft is None:
             draft = read(stem.with_suffix(".raw.txt"), True)
@@ -272,7 +631,10 @@ def page(out, number, draft, fmt):
                 raise ExportError(f"第 {number} 页缺少可导出内容")
         md = "\n".join(backup)
     blocks = Layout(md, hints).blocks
-    return blocks if draft is None else corrected(blocks, draft)
+    enriched = restore(blocks, data, revision, edited_md, fmt)
+    if enriched is not None:
+        return enriched
+    return blocks if edited_md or draft is None else corrected(blocks, draft)
 
 
 def grid(rows):
@@ -321,8 +683,12 @@ CLOSE = ('<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>'
          '<w:pgMar w:top="1330" w:right="1273" w:bottom="1330" w:left="1273" '
          'w:header="680" w:footer="680" w:gutter="0"/></w:sectPr></w:body></w:document>')
 CENTER = '<w:jc w:val="center"/>'
-BORDERS = "".join(f'<w:{e} w:val="single" w:sz="5" w:color="A8B6BF"/>'
-                  for e in "top left bottom right insideH insideV".split())
+
+
+def borders_xml(open_sides):
+    return "".join(f'<w:{e} w:val="nil"/>' if e in open_sides else
+                   f'<w:{e} w:val="single" w:sz="5" w:color="A8B6BF"/>'
+                   for e in "top left bottom right insideH insideV".split())
 
 
 def styles():
@@ -333,6 +699,7 @@ def styles():
               '<w:color w:val="222B31"/><w:sz w:val="23"/><w:lang w:val="en-US" w:eastAsia="zh-CN"/>'
               '</w:rPr></w:style>']
     sizes = {"Caption": 20, "Figure": 20, "TableHead": 20, "Cell": 20, "FootnoteText": 19}
+    sizes.update(BodyText=23, Example=22, Gloss=19)
     for level, size in enumerate((36, 31, 28, 26, 24, 23), 1):
         sizes[f"Heading{level}"] = size
     for style, size in sizes.items():
@@ -349,6 +716,8 @@ def styles():
         elif style == "Caption":
             prop = '<w:keepLines/><w:spacing w:after="130"/>' + CENTER
             run = '<w:color w:val="395C70"/>'
+        elif style == "BodyText":
+            prop = '<w:spacing w:after="110"/>'
         elif style == "TableHead":
             prop += CENTER
             run = "<w:b/>"
@@ -359,13 +728,24 @@ def styles():
 
 
 def escape(s):
-    return html.escape(re.sub(r"[\x00-\x08\x0b-\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]", "�", s))
+    return html.escape(INVALID_XML.sub("�", s))
 
 
-def run(s):
+def run(s, size=None, fonts=None, bold=False):
     start = '<w:t xml:space="preserve">'
     text = escape(s).replace("\t", "</w:t><w:tab/>" + start).replace("\n", "</w:t><w:br/>" + start)
-    return "<w:r>" + start + text + "</w:t></w:r>"
+    prop = f'<w:sz w:val="{size}"/>' if size else ""
+    if fonts:
+        latin, east = map(escape, fonts)
+        prop = (f'<w:rFonts w:ascii="{latin}" w:hAnsi="{latin}" w:eastAsia="{east}" w:cs="{latin}"/>'
+                f'<w:b w:val="{int(bold)}"/><w:bCs w:val="{int(bold)}"/>' + prop)
+        if size:
+            prop += f'<w:szCs w:val="{size}"/>'
+        if east in ("游明朝", "游ゴシック", "Noto Sans JP"):
+            prop += '<w:lang w:eastAsia="ja-JP"/>'
+    if prop:
+        prop = "<w:rPr>" + prop + "</w:rPr>"
+    return "<w:r>" + prop + start + text + "</w:t></w:r>"
 
 
 def rels(entries):
@@ -420,14 +800,16 @@ class Document:
         self.media = {}
         self.count = 0
 
-    def image_file(self, name):
+    def image_file(self, name, optional=False):
         try:
             check(self.folder, True)
             return local(self.folder / name)
-        except OSError:
+        except OSError as error:
+            if optional and isinstance(error, FileNotFoundError):
+                return None
             raise ExportError(f"图片缺失或无法读取：{name}")
 
-    def drawing(self, ref, width):
+    def drawing(self, ref, width, optional=False):
         src, alt = ref
         m = re.fullmatch(r"images/page-([0-9]{5,19})-([0-9]{2,19})\.png", src)
         if not m or int(m[1]) != self.number or int(m[2]) < 1:
@@ -436,7 +818,10 @@ class Document:
         if src != "images/" + name:
             raise ExportError(f"第 {self.number} 页图片文件名不规范")
         if name not in self.media:
-            with self.image_file(name) as f:
+            image = self.image_file(name, optional)
+            if image is None:
+                return ""
+            with image as f:
                 header = f.read(24)
             if len(header) != 24 or header[:16] != PNG + b"\0\0\0\rIHDR":
                 raise ExportError(f"PNG 图片无效：{name}")
@@ -459,46 +844,80 @@ class Document:
                 '</a:graphicData></a:graphic></wp:inline></w:drawing></w:r>')
 
     def paragraph(self, p, width=9360, keep=False):
-        text = "".join(run(x) if isinstance(x, str) else self.drawing(x, width) for x in p.parts)
-        follow = "<w:keepNext/>" if keep else ""
-        return f'<w:p><w:pPr><w:pStyle w:val="{p.style}"/>{follow}</w:pPr>{text}</w:p>'
+        if p.rich_runs is not None:
+            text = "".join(run(*part) for part in p.rich_runs)
+        elif hasattr(p, "image_width"):
+            text = self.drawing(p.parts[0], p.image_width, optional=True)
+            if not text:
+                return "<w:p/>"  # 缺图也隔开相邻的两个 Word 表格。
+        else:
+            size = getattr(p, "size", None)
+            text = "".join(run(x, size) if isinstance(x, str) else self.drawing(x, width) for x in p.parts)
+        prop = ("<w:keepNext/>" if keep else "") + getattr(p, "prop", "")
+        return f'<w:p><w:pPr><w:pStyle w:val="{p.style}"/>{prop}</w:pPr>{text}</w:p>'
 
     def table(self, rows):
         layout = grid(rows)
         if not layout:
             return "".join(self.paragraph(p) for p in paragraphs([rows]))
         ncols = max(n for n, _ in layout)
-        unit = 9360 // ncols
-        cells = ['<w:tbl><w:tblPr><w:tblW w:w="9360" w:type="dxa"/>'
-                 f'<w:tblBorders>{BORDERS}</w:tblBorders></w:tblPr><w:tblGrid>',
-                 f'<w:gridCol w:w="{unit}"/>' * ncols, "</w:tblGrid>"]
+        measured = hasattr(rows, "widths")
+        widths = rows.widths if measured else [9360 // ncols] * ncols
+        fixed = '<w:tblLayout w:type="fixed"/>' if measured else ""
+        if measured:
+            fixed += ('<w:tblCellMar><w:left w:w="35" w:type="dxa"/>'
+                      '<w:right w:w="35" w:type="dxa"/></w:tblCellMar>')
+        borderless = getattr(rows, "borderless", False)
+        borders = borders_xml(("top", "left", "bottom", "right", "insideH", "insideV") if borderless else
+                              (rows.open if measured else ()))
+        width = sum(widths) if measured else 9360
+        indent = f'<w:tblInd w:w="{rows.indent}" w:type="dxa"/>' if hasattr(rows, "indent") else ""
+        cells = [f'<w:tbl><w:tblPr><w:tblW w:w="{width}" w:type="dxa"/>{indent}'
+                 f'<w:tblBorders>{borders}</w:tblBorders>{fixed}</w:tblPr><w:tblGrid>',
+                 "".join(f'<w:gridCol w:w="{w}"/>' for w in widths), "</w:tblGrid>"]
         for i, (n, row) in enumerate(layout):
             cells.append("<w:tr>")
-            if not i and row and all(p.style == "TableHead" for p, _, _ in row):
-                cells.append("<w:trPr><w:tblHeader/></w:trPr>")
+            props = ""
+            if measured:
+                props = f'<w:trHeight w:val="{rows.heights[i]}" w:hRule="atLeast"/>'
+                header = i < rows.headers
+            else:
+                header = not i and row and all(p.style == "TableHead" for p, _, _ in row)
+            if header:
+                props += "<w:tblHeader/>"
+            if props:
+                cells.append(f"<w:trPr>{props}</w:trPr>")
+            col = 0
             for p, span, height in row + [(Para([], "Cell"), 1, 1)] * (ncols - n):
-                width = unit * span
+                width = sum(widths[col:col + span])
+                col += span
                 cells.append(f'<w:tc><w:tcPr><w:tcW w:w="{width}" w:type="dxa"/>')
                 if span > 1:
                     cells.append(f'<w:gridSpan w:val="{span}"/>')
                 if height != 1:
                     cells.append('<w:vMerge w:val="restart"/>' if height else '<w:vMerge w:val="continue"/>')
-                if p.style == "TableHead":
+                if getattr(p, "diagonal", False):
+                    cells.append('<w:tcBorders><w:tl2br w:val="single" w:sz="5" w:color="A8B6BF"/></w:tcBorders>')
+                if p.style == "TableHead" and not borderless:
                     cells.append('<w:shd w:val="clear" w:fill="E0EBF2"/>')
+                if getattr(p, "vertical", False):
+                    cells.append('<w:textDirection w:val="tbRlV"/>')
                 cells.extend(['<w:vAlign w:val="center"/></w:tcPr>',
                               self.paragraph(p, max(32, width - 210)), "</w:tc>"])
             cells.append("</w:tr>")
         return "".join(cells) + "</w:tbl>"
 
-    def write(self, z, pages, drafts, formats):
+    def write(self, z, pages, drafts, formats, edits=None):
+        edits = edits or {}
         with z.open("word/document.xml", "w") as body:
             body.write(OPEN.encode())
             for index, n in enumerate(pages):
                 self.number = n
-                draft = drafts.get(str(n))
+                edit = edits.get(str(n))
+                draft = drafts.get(str(n)) if edit is None else None
                 if draft is not None:
                     draft = draft.replace("\r\n", "\n").replace("\r", "\n")
-                blocks = page(self.folder.parent, n, draft, formats.get(str(n))) or [Para([])]
+                blocks = page(self.folder.parent, n, draft, formats.get(str(n)), edit) or [Para([])]
                 if index:
                     body.write(b'<w:p><w:pPr><w:spacing w:after="0" w:line="20" w:lineRule="exact"/>'
                                b'</w:pPr><w:r><w:br w:type="page"/></w:r></w:p>')
@@ -551,14 +970,17 @@ def export(request, stream):
         raise ExportError("页码索引无效或重复")
     drafts = request.get("drafts", {})
     formats = request.get("draft_formats", {})
+    edits = request.get("layout_edits", {})
+    if not isinstance(edits, dict) or not all(isinstance(v, dict) for v in edits.values()):
+        raise ExportError("分页排版校订格式无效")
     if (not isinstance(drafts, dict) or not all(isinstance(v, str) for v in drafts.values())
             or not isinstance(formats, dict) or not all(v in ("md", "raw", "flow", "paragraph")
                                                         for v in formats.values())):
         raise ExportError("校订内容或格式无效")
-    if (drafts.keys() | formats.keys()) - set(map(str, pages)):
+    if (drafts.keys() | formats.keys() | edits.keys()) - set(map(str, pages)):
         raise ExportError("有校订页不在识别结果中，请核对页码")
     with zipfile.ZipFile(Output(stream), "w", zipfile.ZIP_DEFLATED) as z:
-        Document(out).write(z, pages, drafts, formats)
+        Document(out).write(z, pages, drafts, formats, edits)
 
 
 if __name__ == "__main__":

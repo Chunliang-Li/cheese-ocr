@@ -1,3 +1,11 @@
+# cheeseocrV1.1 · 底座与部署说明
+
+当前发行使用 V1 原识别底座配合扩展字母表、细分类、局部校正、动态宽度与额外视觉复核。新增 20,901 类组合推理流程不是单个 V1 模型重命名。V1 的内部字典与元数据沿用原校验值。旧版的其余辅助模型、历史 Paddle 版面管线与附件不是本版的完整运行清单。
+
+本版自研软件及新增模型的独立授权部分见[统一免费分发许可](LICENSE)；不替代任何上游、第三方或适用的 AGPL 条款。下文旧版前端许可仅作历史对照。
+
+以下是历史来源说明，原版本的相对代码链接指向历史版本。
+
 # 百度飞桨上游来源与本项目改动
 
 Cheese-ocr-V1 基于百度飞桨开源生态开发。这里把**原版文件**、**转换或适配**和**重新训练的识别器**分开说明。标注用于注明来源，不代表百度官方团队参与此分支的维护或为其背书。
@@ -7,7 +15,7 @@ Cheese-ocr-V1 基于百度飞桨开源生态开发。这里把**原版文件**�
 - **训练起点**：百度飞桨 [PP-OCRv6_small_rec](https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec)（[官方模型卡原文](https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec/raw/main/README.md)，Apache-2.0）。作者前言中的“PPv6-small”指这个识别器系列。
 - **本项目微调**：沿用 PPLCNetV4、LightSVTR 和 CTC 识别路线，扩展字典和训练样本，增加了依据相邻帧修正部分字符分数的时序头。主干包含卷积网络，LightSVTR 编码器也使用注意力机制，并非纯卷积架构。
 - **实际运行**：程序使用 Cheese-ocr-V1 单视图模型读出正文及表格文字，不把官方通用识别权重当成微调模型，也不调用 PaddleOCR-VL。上游识别器的官方权重不是这里的成品权重。
-- **本项目权重**：[cheese-ocr-V1.pdparams](./GPU源码与权重/app/ppsv3-tables/models/cheese-ocr-V1/cheese-ocr-V1.pdparams)，SHA-256 为 `af1f6f8ee84ddd08d20767b9d5e1a95d5498f2681bb516edd46d7078bfecf449`。这是第 4 轮完整权重。参见[识别结构配置](./GPU源码与权重/app/engine/rec.yml)、[时序头](./GPU源码与权重/app/ppsv3-tables/runtime_temporal.py)、[原权重加载器](./GPU源码与权重/load_weights.py) 与[独立模型接口](./cheese-ocr-V1/README.md)。
+- **本项目权重**：[cheese-ocr-V1.pdparams](https://github.com/Chunliang-Li/cheese-ocr/tree/v1.1.0/GPU源码与权重/app/ppsv3-tables/models/cheese-ocr-V1/cheese-ocr-V1.pdparams)，SHA-256 为 `af1f6f8ee84ddd08d20767b9d5e1a95d5498f2681bb516edd46d7078bfecf449`。这是第 4 轮完整权重。参见[识别结构配置](https://github.com/Chunliang-Li/cheese-ocr/tree/v1.1.0/GPU源码与权重/app/engine/rec.yml)、[时序头](https://github.com/Chunliang-Li/cheese-ocr/tree/v1.1.0/GPU源码与权重/app/ppsv3-tables/runtime_temporal.py)、[原权重加载器](https://github.com/Chunliang-Li/cheese-ocr/tree/v1.1.0/GPU源码与权重/load_weights.py) 与[独立模型接口](https://github.com/Chunliang-Li/cheese-ocr/tree/v1.1.0/cheese-ocr-V1/README.md)。
 
 ## 二、直接使用的八套飞桨原版辅助模型
 
@@ -45,14 +53,14 @@ Cheese-ocr-V1 基于百度飞桨开源生态开发。这里把**原版文件**�
 
 | 层次 | 来源与变化 |
 |:--|:--|
-| 原始 PaddleOCR 源码 | [ppocr.zip](./GPU源码与权重/app/engine/ppocr.zip) 里的 253 个 Python 文件与 [PaddleOCR 对应版本的 ppocr 目录](https://github.com/PaddlePaddle/PaddleOCR/tree/5cf92330404ea5860077b488557bdce2268e980e/ppocr) 的文件路径和 Git blob 标识逐一相同。未将压缩包之外的项目脚本计作上游原文件。 |
-| 官方框架 | 使用 PaddlePaddle 3.4.0 和 PaddleX 3.8.0。完整版的阅读顺序、布局和表格管线基于 PP-StructureV3，参见 [pdf_pipeline.py](./GPU源码与权重/app/ppsv3-tables/pdf_pipeline.py) 与 [offline.py](./GPU源码与权重/app/ppsv3-tables/offline.py)。本项目替换文字识别器，接入共享模型、按需加载与本地运行逻辑。 |
-| 转换和适配 | CPU 快速文字使用的 [det.onnx 和 cls.onnx](./GPU源码与权重/app/ppsv3-tables/static_cpu/) 从官方行检测和方向模型转换而来，不是官方 Paddle 文件的字节副本。[static_front.py](./GPU源码与权重/app/ppsv3-tables/static_front.py) 在 PaddleX 前后处理代码基础上适配。 |
-| 本项目导出 | `rec.onnx`、独立 `cheese-ocr-V1.onnx` 和 [Paddle 识别静态图](./cheese-ocr-V1/paddle/) 均来自本项目的微调权重。前两者是同一个模型文件的两个名称。 |
-| 本地应用 | [Rust / Tauri 桌面端](./GPU源码与权重/desktop/)、本机接口、快捷键、校对、导出、设备选择与打包整合由本项目完成，也使用了各自的开源依赖。 |
+| 原始 PaddleOCR 源码 | [ppocr.zip](https://github.com/Chunliang-Li/cheese-ocr/tree/v1.1.0/GPU源码与权重/app/engine/ppocr.zip) 里的 253 个 Python 文件与 [PaddleOCR 对应版本的 ppocr 目录](https://github.com/PaddlePaddle/PaddleOCR/tree/5cf92330404ea5860077b488557bdce2268e980e/ppocr) 的文件路径和 Git blob 标识逐一相同。未将压缩包之外的项目脚本计作上游原文件。 |
+| 官方框架 | 使用 PaddlePaddle 3.4.0 和 PaddleX 3.8.0。完整版的阅读顺序、布局和表格管线基于 PP-StructureV3，参见 [pdf_pipeline.py](https://github.com/Chunliang-Li/cheese-ocr/tree/v1.1.0/GPU源码与权重/app/ppsv3-tables/pdf_pipeline.py) 与 [offline.py](https://github.com/Chunliang-Li/cheese-ocr/tree/v1.1.0/GPU源码与权重/app/ppsv3-tables/offline.py)。本项目替换文字识别器，接入共享模型、按需加载与本地运行逻辑。 |
+| 转换和适配 | CPU 快速文字使用的 [det.onnx 和 cls.onnx](https://github.com/Chunliang-Li/cheese-ocr/tree/v1.1.0/GPU源码与权重/app/ppsv3-tables/static_cpu/) 从官方行检测和方向模型转换而来，不是官方 Paddle 文件的字节副本。[static_front.py](https://github.com/Chunliang-Li/cheese-ocr/tree/v1.1.0/GPU源码与权重/app/ppsv3-tables/static_front.py) 在 PaddleX 前后处理代码基础上适配。 |
+| 本项目导出 | `rec.onnx`、独立 `cheese-ocr-V1.onnx` 和 [Paddle 识别静态图](https://github.com/Chunliang-Li/cheese-ocr/tree/v1.1.0/cheese-ocr-V1/paddle/) 均来自本项目的微调权重。前两者是同一个模型文件的两个名称。 |
+| 本地应用 | [Rust / Tauri 桌面端](https://github.com/Chunliang-Li/cheese-ocr/tree/v1.1.0/GPU源码与权重/desktop/)、本机接口、快捷键、校对、导出、设备选择与打包整合由本项目完成，也使用了各自的开源依赖。 |
 
 ## 四、许可
 
 [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)、[PaddleX](https://github.com/PaddlePaddle/PaddleX) 和 [PaddlePaddle](https://github.com/PaddlePaddle/Paddle) 的上游代码许可证（[PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR/blob/main/LICENSE)、[PaddleX](https://github.com/PaddlePaddle/PaddleX/blob/develop/LICENSE)、[PaddlePaddle](https://github.com/PaddlePaddle/Paddle/blob/develop/LICENSE)）均为 Apache-2.0。上文链接的一个基础识别器与八个辅助模型，其官方模型卡也分别标明 `license: apache-2.0`。这不代表所有飞桨产品、第三方运行库或书籍材料都采用同一许可。
 
-请保留上游版权、许可及修改声明。v1.1.0 [Windows 自有前端](./GPU源码与权重/desktop/LICENSE)和 [Mac 自有应用部分](./macOS/LICENSE)分别适用软件免费分发许可 1.0；原有引擎、文档扩展中的 [AGPL 部分](./LICENSE-engine-AGPL-3.0.txt)及 [Apache-2.0 独立模型](./cheese-ocr-V1/LICENSE)等保留各自的授权。详见[第三方说明](./THIRD_PARTY.md)。
+请保留上游版权、许可及修改声明。本版自有桌面前端使用[软件免费分发许可 1.0](./LICENSE-v1.1.0-Windows.txt)，原有引擎和文档组件中的 [AGPL-3.0](./LICENSE-engine-AGPL-3.0.txt) 部分不受该许可限制，[独立模型及其示例](./LICENSE-model-Apache-2.0.txt)中作者有权授权的部分沿用 Apache-2.0。详见[第三方说明](./THIRD_PARTY.md)。

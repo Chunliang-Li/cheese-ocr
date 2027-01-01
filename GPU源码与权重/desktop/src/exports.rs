@@ -60,10 +60,10 @@ fn word_to(base: &Path, out: &Path, dest: &Path, req: &V) -> Res<()> {
         os::windows::process::CommandExt,
         process::{Command, Stdio},
     };
-    const WRITER: &str = include_str!("word_export.py");
+    const WRITER: &str = include_str!(concat!(env!("OUT_DIR"), "/word_cmd.txt"));
     ordinary(out, true)?;
     let mut input = json!({"out":out});
-    for key in ["drafts", "draft_formats"] {
+    for key in ["drafts", "draft_formats", "layout_edits"] {
         if let Some(value) = req.get(key) {
             if !value.is_object() {
                 return Err("分页校订格式错误".into());

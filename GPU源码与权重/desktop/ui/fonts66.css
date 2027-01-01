@@ -1,0 +1,37 @@
+/* 只注册文稿字体，不替换界面字体。字体均随包提供，不探测同名字库。 */
+@font-face {
+  font-family: 'FandolSong';
+  src: url('./fonts/FandolSong-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'FandolHei';
+  src: url('./fonts/FandolHei-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'FandolKai';
+  src: url('./fonts/FandolKai-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'FandolFang';
+  src: url('./fonts/FandolFang-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Doulos SIL';
+  src: url('./fonts/DoulosSIL-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans JP';
+  src: url('./fonts/NotoSansJP-wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}

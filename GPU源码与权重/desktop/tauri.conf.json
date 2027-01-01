@@ -1,6 +1,6 @@
 {
   "productName": "cheese-ocr",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "identifier": "local.cheeseocr.desk",
   "build": {
     "frontendDist": "ui"
@@ -10,7 +10,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "cheese-ocr v1.1.0  ·  识读工作台",
+        "title": "cheese-ocr  ·  cheeseocrV1.1",
         "width": 1220,
         "height": 806,
         "minWidth": 890,

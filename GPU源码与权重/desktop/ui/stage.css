@@ -72,9 +72,7 @@ footer #info{border-left:1px solid var(--line-strong);padding-left:14px}#status{
 .qitem b,.qitem small,.recent b,.recent small{display:block}.qitem small,.recent small{margin-top:3px}.qitem b{font-weight:500}.qitem.on b{font-weight:600}.danger{color:var(--bad)}.good{color:var(--good)}
 .config{flex:none;display:grid;gap:13px;border-top:1px solid var(--line);padding:17px var(--gutter) 21px;font-size:14px}
 .config label,.code-grid label{font-size:13px;font-weight:500}.config>.between{margin-bottom:-7px}.config #area{margin-right:-5px}.config #area .ic{width:16px;height:16px}
-.segment{display:flex;padding:3px;gap:3px;background:var(--under);border-radius:5px}
-.segment button{flex:1;min-height:33px;padding:0 4px;justify-content:center;border-color:transparent;background:transparent;color:var(--sub);border-radius:3px;font-size:13px}
-.segment button.on{background:var(--paper);color:var(--ink);font-weight:650;box-shadow:0 1px 3px #0001}
+#layout-option{cursor:pointer;min-height:36px;grid-column:1/-1;margin-block:-5px}
 .formrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.formrow label{min-width:0}
 label:not(.inline) :is(input:not([type=checkbox]),select,textarea){margin-top:6px;font-size:14px;font-weight:400}
 .actions button{min-height:43px}.actions button.icon{width:42px}.actions .primary{font-size:15px}.actions .primary .ic{width:16px;fill:currentColor}
@@ -106,7 +104,11 @@ button.scale{min-width:52px;font-size:13px;font-variant-numeric:tabular-nums}.su
 #line-sheet [data-figure]{overflow:hidden;pointer-events:none;user-select:none}
 #line-sheet text{fill:var(--ink);white-space:pre;cursor:text}
 #line-sheet rect{fill:transparent;cursor:text}
-#line-sheet g:is(:hover,:focus-visible,.on) rect{fill:var(--wash);stroke:var(--mark);stroke-width:1px;vector-effect:non-scaling-stroke}
+#line-sheet [data-line]:is(:hover,:focus-visible,.on)>rect{fill:var(--wash);stroke:var(--mark);stroke-width:1px;vector-effect:non-scaling-stroke}
+#line-sheet :is([data-table],[data-paragraph]) text{text-rendering:geometricPrecision}
+#line-sheet [data-diagonal] text{paint-order:stroke;stroke:var(--paper);stroke-width:.09em;stroke-linejoin:round}
+#line-sheet .grid-rule{stroke:var(--ink);fill:none;stroke-linecap:square;pointer-events:none}
+#line-sheet .grid-review{stroke:var(--mark);stroke-width:1.5px;stroke-dasharray:3 2;vector-effect:non-scaling-stroke;pointer-events:none}
 #line-sheet g[data-in-figure] rect{fill:transparent}
 #line-sheet g:focus-visible{outline:none}
 #line-mode{font-size:13px;white-space:nowrap;min-width:0;padding:0 5px;color:var(--ink)}
@@ -141,6 +143,14 @@ button#poster-open{padding:0;border:none;display:flex;flex-direction:column;back
 #author-dialog{width:min(500px,92vw,calc(69vh - 26px));max-height:94vh;padding:14px 18px 18px}
 #author-dialog .between{margin-bottom:12px}#author-dialog h2{font-size:17px}
 /* Opt-in update checks */
+#credits .upstreams81{margin:14px 0 16px;line-height:1.6;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#credits .upstreams81 summary{padding:10px 0;color:var(--ink);font-weight:600;font-size:14px}
+#credits .upstreams81 dl{gap:9px 14px;padding:3px 0 12px;color:var(--ink);font-size:13px;overflow-wrap:anywhere}
+#credits .upstreams81 small{display:block;font-size:12px;padding-bottom:12px}
+#update-offer{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 20px;margin:12px 0 16px;padding:14px 16px;background:var(--wash);border-left:3px solid var(--accent)}
+#update-offer span{font-size:13px;color:var(--sub);line-height:1.55;grid-column:1}
+#update-offer button{grid-area:1/2/3/3}
+@media(max-width:550px){#update-offer{display:flex;flex-direction:column;align-items:stretch}}
 #update-settings p,#update-settings small{font-size:13px;margin:4px 0 0;line-height:1.6;color:var(--sub)}
 #update-auto{width:39px;height:23px;border-radius:20px;display:flex;align-items:center;padding:3px;background:var(--sub);border-color:transparent}
 input#update-auto:before{content:"";width:15px;height:15px;border:none;border-radius:50%;background:var(--paper);margin:0;transform:none}
@@ -202,3 +212,14 @@ dialog::backdrop{background:#12151765}dialog h2{font-size:19px}dialog p{line-hei
 @media(max-width:740px){.code-grid{grid-template-columns:1fr}#work.on:not(.wide){grid-template-columns:210px minmax(0,1fr)}.top .brand span,.top nav .ic,footer #status,.pad #count{display:none}nav button{font-size:13px}.pad .icon{width:27px}.dropart{padding:12px}.specimen{width:158px}.centerrow button{padding-inline:10px}.quick{gap:3px}.quick kbd{display:none}.formrow{grid-template-columns:1fr}.side{--gutter:10px}}
 @media(max-width:555px){.top{gap:4px}.top nav{gap:2px;flex:1;justify-content:space-evenly}.stamp{width:28px}.top .top-actions{gap:0}#output{display:none}#work.on:not(.wide){display:flex;flex-flow:column;overflow:auto}.side{flex:none;border:0}.side #queue{max-height:135px}.studio{flex:1;min-height:420px}.config{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.config .formrow,.config>.between{grid-column:span 2;display:flex}.formrow label{flex:1}.config details{grid-column:span 2}.actions{grid-column:span 2}.prefs>label:not(.inline) select{max-width:50%}.prefs>*{padding:12px}.content{padding:18px}.dialog-actions button{white-space:normal}.bottom button{padding:0 5px;font-size:12px}#review{grid-template-rows:46px minmax(0,1fr) auto}.bottom{padding:6px}.pair{overflow:auto;grid-template-columns:1fr;grid-template-rows:290px minmax(310px,1fr)}.original{border-right:none}.footnote{padding-inline:8px}#characters{font-size:12px}.subbar strong{display:block}.result .subbar,.original .subbar{justify-content:space-between;padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Read the manual on top of the current task; its stylesheet lives in a shadow root. */
+#guide68{width:min(1170px,96vw);height:min(880px,94vh);max-width:96vw;max-height:94vh;padding:0;overflow:hidden;border:0;border-radius:10px;box-shadow:0 12px 64px #0f172a44}
+#guide68::backdrop{background:#121c2c75}#guide-host68{height:100%;user-select:text}
+.top #guide-open68{color:var(--ink);font-weight:600;gap:6px;padding:0 9px;border:1px solid var(--line);border-radius:5px}
+.top #guide-open68:hover{background:var(--wash);border-color:var(--accent)}
+.top #guide-open68 .ic{stroke-width:1.9}
+@media(max-width:1130px){.top{gap:20px;padding-inline:16px}.top .top-actions{gap:5px}.top nav{gap:12px}.top #output span{display:none}}
+@media(max-width:960px){.top{gap:13px;padding-inline:12px}.top nav{gap:9px}.top .brand{gap:5px;font-size:22px}.top .stamp{width:37px}.top .top-actions{gap:3px}.top #credits-open{padding-inline:5px}}
+@media(max-width:850px){.top .top-actions .ic:not(#output .ic,[data-tab] .ic){display:none}.top nav button{gap:4px;padding-inline:3px}}
+@media(max-width:760px){#guide68{width:100vw;height:100vh;max-width:100vw;max-height:100vh;border-radius:0}}

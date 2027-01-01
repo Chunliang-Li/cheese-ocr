@@ -27,3 +27,17 @@ __pycache__/
 .DS_Store
 Thumbs.db
 /GPU源码与权重/tests/*.png
+*.sqlite
+*.sqlite3
+*.pyd
+*.key
+*.p12
+*.jks
+*.pem
+*.bak
+*.tmp
+/macOS/Source/.build/
+/macOS/Source/.venv/
+/macOS/Source/build/
+/Releases/
+/private/

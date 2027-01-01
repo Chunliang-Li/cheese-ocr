@@ -11,9 +11,8 @@ os.environ.setdefault("OMP_NUM_THREADS", "2")
 os.environ.setdefault("FLAGS_allocator_strategy", "auto_growth")
 
 import predict10 as engine
-from offline import resolve_device
 
-DEFAULT = "cheese-ocr-V1"
+DEFAULT = "cheeseocrV1.1"
 DEFAULT_VIEWS = 1
 VIEW_MODES = {1: "single", 7: "fusion"}
 HAN19 = HERE / "models/ling19/v1/ling19/han"
@@ -22,7 +21,6 @@ WEIGHT = "recognizer.pdparams"
 DICTIONARY = "c89ff974cfb17780ce176815e8218f825ee2cee0eacb6e8f3c4f348a96e40726"
 V2 = HERE / "models/cheese-ocr-V1"
 STANDALONE = (HERE / "release.json").is_file()
-CPU_ONLY = STANDALONE and not (HERE.parent / "ppsv3-env/Lib/site-packages/nvidia").is_dir()
 PROFILES = {
     DEFAULT: (V2 / "cheese-ocr-V1.pdparams",
               "af1f6f8ee84ddd08d20767b9d5e1a95d5498f2681bb516edd46d7078bfecf449"),
@@ -41,11 +39,11 @@ if STANDALONE:
 
 def release_config(path, expected, views):
     if views != 1:
-        raise ValueError("cheese-ocr-V1 使用原生单视图，本发行版仅支持 --views 1")
+        raise ValueError("cheeseocrV1.1 使用原生单视图，本发行版仅支持 --views 1")
     import json
     folder = path.parent
     info = json.loads((folder / "model.json").read_bytes())
-    checks = dict(version=DEFAULT, method="temporal", epoch=4, sha256=expected,
+    checks = dict(version="cheese-ocr-V1", method="temporal", epoch=4, sha256=expected,
                   dictionary=DICT19, classes=19650, views=1, decoder="greedy")
     if any(info.get(k) != v for k, v in checks.items()):
         raise ValueError("cheese-ocr-V1 模型说明与已验证版本不符")
@@ -120,9 +118,9 @@ def _backend():
 
 
 def static_requested(device, profile=DEFAULT, views=1):
-    """The default line reader is static in both fast text and full layout."""
-    return (profile == DEFAULT and views == 1 and _backend() != "paddle"
-            and not (device == "gpu:0" and CPU_ONLY))
+    """The CPU build uses the same static line reader for all scans."""
+    return (profile == DEFAULT and views == 1
+            and not (device == "gpu:0" and STANDALONE))
 
 
 def _phase(notify, message):
@@ -132,146 +130,21 @@ def _phase(notify, message):
         print(message, file=sys.stderr, flush=True)
 
 
-def _paddle(device, layout, *, reader=None):
-    """PaddleX owns the layout models; only the compatibility path builds a dynamic reader."""
-    if not PROFILES[DEFAULT][0].is_file() and STANDALONE:
-        raise ValueError("未安装此推理组件，请使用 CPU 快速文字")
-    from pdf_pipeline import LingStructure, TextRunner
-    if layout:
-        if reader is not None:
-            import paddle as pd
-            pd.set_device(device)
-            if pd.get_device() != device:
-                raise RuntimeError("排版运行库未能使用指定设备")
-        runner = LingStructure(device, DEFAULT, views=1, reader=reader)
-    else:
-        runner = TextRunner(device, DEFAULT, views=1)
-    if runner.cfg["device"] != device:
-        runner.close()
-        raise RuntimeError("推理运行库未能使用指定设备")
-    return runner
-
-
-def _cpu_runner(layout, backend, note="", notify=None):
-    if note:
-        _phase(notify, note)
-    if backend == "paddle":
-        runner = _paddle("cpu", layout)
-    else:
-        if layout:
-            # Keep the original weight, detector and orientation checks from load_recognizer.
-            selected_config(DEFAULT, 1)
-        try:
-            from static_backend import StaticTextRunner, cpu_models
-            if layout:
-                reader, _, _ = cpu_models()
-            else:
-                runner = StaticTextRunner()
-        except Exception as exc:
-            if backend == "onnx" or not PROFILES[DEFAULT][0].is_file():
-                raise RuntimeError(f"静态推理组件无法加载：{exc}") from exc
-            warning = f"静态 CPU 组件不可用，改用原 CPU 引擎：{exc}"
-            _phase(notify, warning)
-            note = " ".join(filter(None, (note, warning)))
-            runner = _paddle("cpu", layout)
-            runner.table_recognition_pipeline.warnings.append(warning)
-        else:
-            # Layout/load errors are not recognition errors; do not silently discard tables.
-            if layout:
-                runner = _paddle("cpu", True, reader=reader)
-    if note:
-        runner.cfg["device_note"] = note
-    return runner
-
-
-def _fallback_note(reason):
-    return f"{reason}。自动模式已改用 CPU。"
-
-
-class _GPUOwner:
-    """Only retry the failing inference input, before any page is handed to the writer."""
-    def __init__(self, runner, automatic, layout, backend):
-        self.active = runner
-        self.automatic = automatic
-        self.layout = layout
-        self.backend = backend
-        self.device_failed = False
-
-    def __getattr__(self, key):
-        return getattr(self.active, key)
-
-    def close(self):
-        if self.active is not None:
-            self.active.close()
-
-    def page(self, image):
-        if self.active.cfg["device"] == "cpu":
-            return self.active.page(image)
-        from device_info import GPUError, gpu_reason
-        try:
-            return self.active.page(image)
-        except Exception as exc:
-            # Do not mask malformed inputs or unrelated layout / application failures.
-            if not isinstance(exc, GPUError) and not any(word in str(exc).lower() for word in (
-                    "cuda", "cublas", "cudnn", "gpu", "invalid device function", "no kernel image")):
-                raise
-            self.device_failed = True
-            reason = gpu_reason(exc)
-            if not self.automatic:
-                raise RuntimeError(f"{reason}。请选择 CPU 或自动模式后重试。") from exc
-        # Release predictor handles before starting CPU inference, outside the except block.
-        self.close()
-        self.active = None
-        self.active = _cpu_runner(self.layout, self.backend, _fallback_note(reason))
-        self.device_failed = False
-        return self.active.page(image)
-
-
-def _runner(device, layout, notify):
-    if device not in ("auto", "cpu", "gpu:0"):
-        raise ValueError("未知的识别设备")
-    backend = _backend()
-    if device == "cpu" or (device == "auto" and (CPU_ONLY or backend == "onnx")):
-        return _cpu_runner(layout, backend, notify=notify)
-    if CPU_ONLY:
-        raise ValueError("此安装未包含显卡运行库，请选择 CPU")
-    if backend == "onnx":
-        raise ValueError("当前 ONNX 运行库仅支持 CPU，请选择 CPU 或取消强制 ONNX 设置")
-    from device_info import GPUError, gpu_reason, probe
-    status = probe()
-    reason = status["reason"]
-    if status["available"]:
-        try:
-            if backend == "paddle":
-                runner = _paddle("gpu:0", layout)
-            elif layout:
-                from gpu_backend import gpu_models
-                reader, _, _ = gpu_models()
-                runner = _paddle("gpu:0", True, reader=reader)
-            else:
-                from gpu_backend import GPUTextRunner
-                runner = GPUTextRunner()
-        except Exception as exc:
-            reason = gpu_reason(exc)
-        else:
-            return _GPUOwner(runner, device == "auto", layout, backend)
-    if device == "gpu:0":
-        raise GPUError(f"{reason}。请选择 CPU 或自动模式后重试。")
-    return _cpu_runner(layout, backend, _fallback_note(reason), notify)
-
-
 def text_runner(device, profile=DEFAULT, views=1, notify=None):
-    if profile != DEFAULT or views != 1:
-        from pdf_pipeline import TextRunner
-        return TextRunner(device, profile, views=views)
-    return _runner(device, False, notify)
-
-
-def layout_runner(device, profile=DEFAULT, views=1, notify=None):
-    if profile != DEFAULT or views != 1:
-        from pdf_pipeline import LingStructure
-        return LingStructure(device, profile, views=views)
-    return _runner(device, True, notify)
+    if device not in ("cpu", "auto") or profile != DEFAULT or views != 1:
+        raise ValueError("此版本仅支持 cheeseocrV1.1 单视图 CPU 识别")
+    _backend()  # Preserve validation of the existing environment override.
+    if notify:
+        _phase(notify, "正在加载 cheeseocrV1.1 · CPU 快速文字")
+    try:
+        from static_backend import StaticTextRunner
+        runner = StaticTextRunner()
+    except Exception as exc:
+        raise RuntimeError(f"cheeseocrV1.1 CPU 识别组件无法加载：{exc}") from exc
+    if notify:
+        pool = "共享内存池" if runner.cfg["memory_mode"] == "shared" else "低占用模式"
+        _phase(notify, f"cheeseocrV1.1 · CPU · 抗污 R2 · {pool} · {runner.cfg['threads']} 线程")
+    return runner
 
 
 def gray_line(image):
@@ -281,7 +154,9 @@ def gray_line(image):
 
 
 def decode(model, cs, images, mode):
-    """Use neutral channels for cheese-ocr-V1 only; preserve legacy profile inputs."""
+    """Use the same cheeseocrV1.1 reader for legacy line requests."""
+    if mode in (DEFAULT, "ling49", "ling51"):
+        return model.recognize(images)
     if mode == "single":
         from recognize09 import infer
         if getattr(model, "_ling_gray_lines", False):
@@ -293,30 +168,11 @@ def decode(model, cs, images, mode):
 
 
 def load_recognizer(device="auto", profile=DEFAULT, views=DEFAULT_VIEWS):
-    cfg = selected_config(profile, views)
-    import paddle as pd
-    import ocr_common as c
-    pd.set_device(resolve_device(device))
-    cs = c.CharSet.from_file(cfg["dictionary_path"], True)
-    if cs.sha256 != cfg["dictionary"] or cs.num_classes != cfg["num_classes"] or cs.characters[-1] != " ":
-        raise ValueError("Unexpected alphabet")
-    if profile == "ling19":
-        old = c.CharSet.from_file(ENGINE / "dict.txt", True)
-        if (old.sha256 != DICTIONARY or cs.entries[:len(old.entries)] != old.entries
-                or len(cs.entries) - len(old.entries) != 990):
-            raise ValueError("Ling19 dictionary is not the expected extension of Ling17")
-    model = c.build_ctc_model(c.arch_from_config(ENGINE / "rec.yml"), cs.num_classes,
-                              pool_mode="proportional")
-    if profile == DEFAULT:
-        from runtime_temporal import attach
-        attach(model, cs)
-    loaded = c.load_ctc_weights(model, cfg["weight_path"], allow_nrtr_extras=False)
-    if not loaded["loaded"] or loaded["dtype_mismatch_count"] or loaded["weights_sha256"] != cfg["files"][WEIGHT]:
-        raise ValueError("模型未完整加载，已停止以防误用旧版")
-    model.eval()
-    if profile == DEFAULT:
-        model._ling_gray_lines = True
-        cfg["line_input"] = "gray3"
-        cfg["backend"] = "paddle"
-    cfg["device"] = pd.get_device()
-    return model, cs, cfg
+    if profile != DEFAULT or device not in ("cpu", "auto"):
+        raise ValueError("此版本仅支持 cheeseocrV1.1 CPU 识别")
+    selected_config(profile, views)
+    from static_backend import cpu_models
+    from types import SimpleNamespace
+    model, _, _ = cpu_models()
+    cs = SimpleNamespace(sha256=model.cfg["dictionary"], num_classes=model.cfg["num_classes"])
+    return model, cs, model.cfg

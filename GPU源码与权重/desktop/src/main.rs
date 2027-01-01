@@ -1,6 +1,7 @@
 #![cfg_attr(not(test), windows_subsystem = "windows")]
 mod exports;
 mod native;
+mod review;
 mod view;
 use base64::{engine::general_purpose::STANDARD, Engine as _};
 use chrono::Local;
@@ -13,7 +14,7 @@ use std::{
     path::{Path, PathBuf},
     process::{Child, ChildStdin, Command, Stdio},
     sync::{
-        atomic::{AtomicU64, Ordering},
+        atomic::{AtomicBool, AtomicU64, Ordering},
         Mutex,
     },
     thread,
@@ -111,7 +112,7 @@ struct Desk {
     base: PathBuf,
     out: PathBuf,
     cache: PathBuf,
-    full: bool,
+    overlay: PathBuf,
     gpu: bool,
     engine: Mutex<Option<Worker>>,
     pending: Mutex<HashMap<String, V>>,
@@ -119,20 +120,14 @@ struct Desk {
     files: Mutex<HashSet<PathBuf>>,
     history: Mutex<Vec<V>>,
     tray: Mutex<bool>,
+    review_ready: AtomicBool,
 }
 impl Desk {
     fn new(base: PathBuf, out: PathBuf, cache: PathBuf) -> Res<Self> {
         fs::create_dir_all(&out).map_err(err)?;
         fs::create_dir_all(&cache).map_err(err)?;
-        let full = base
-            .join("ppsv3-tables/models/PP-DocLayout-L/inference.pdiparams")
-            .is_file()
-            && base
-                .join("tables-experimental/models/SLANeXt_wired/inference.pdiparams")
-                .is_file();
-        let gpu = base
-            .join("ppsv3-env/Lib/site-packages/nvidia/cublas/bin")
-            .is_dir();
+        let overlay = base.parent().ok_or("找不到程序目录")?.join("overlay");
+        let gpu = overlay.join("device69.py").is_file() && overlay.join("cuda69.py").is_file();
         let mut history: Vec<V> = read_json(&cache.join("history.json"))
             .ok()
             .and_then(|v| v.as_array().cloned())
@@ -149,7 +144,7 @@ impl Desk {
             base,
             out,
             cache,
-            full,
+            overlay,
             gpu,
             engine: Mutex::new(None),
             pending: Mutex::new(HashMap::new()),
@@ -157,6 +152,7 @@ impl Desk {
             files: Mutex::new(files),
             history: Mutex::new(history),
             tray: Mutex::new(false),
+            review_ready: AtomicBool::new(false),
         })
     }
     fn register(&self, paths: Vec<PathBuf>) -> Res<V> {
@@ -194,7 +190,11 @@ impl Desk {
     }
     fn start(&self, app: AppHandle) -> Res<Worker> {
         let exe = self.base.join("ppsv3-env/python.exe");
-        let script = self.base.join("ppsv3-tables/studio_worker.py");
+        let script = self.overlay.join(if self.gpu {
+            "worker69.py"
+        } else {
+            "worker67.py"
+        });
         if !exe.is_file() || !script.is_file() {
             return Err("未找到内置运行库。请先完整解压整个目录，再双击运行。".into());
         }
@@ -291,11 +291,14 @@ impl Desk {
             }
             match op.as_str() {
                 "ocr" => {
-                    if text(&req, "mode") == "structure" && !self.full {
-                        return Err("未安装完整排版组件，请选择快速文字".into());
+                    if text(&req, "mode") != "text" {
+                        return Err("此版本仅支持本地快速文字".into());
                     }
-                    if text(&req, "device") == "gpu:0" && !self.gpu {
-                        return Err("当前程序使用 CPU 运行库".into());
+                    if !matches!(text(&req, "device"), "cpu" | "auto" | "gpu:0") {
+                        return Err("无效的识别设备".into());
+                    }
+                    if !self.gpu && text(&req, "device") == "gpu:0" {
+                        return Err("当前程序是 CPU 版，请使用自动选择或仅 CPU".into());
                     }
                     let stem = Path::new(text(&req, "path"))
                         .file_stem()
@@ -307,6 +310,13 @@ impl Desk {
                     let out = self.out.join(format!("{}-{}", stem, stamp()));
                     req["out"] = json!(out);
                     req["preview"] = json!(true);
+                    if req["strategy"] == "scan" {
+                        let restore = req["restore_layout"].as_bool().unwrap_or(true);
+                        req["restore_layout"] = json!(restore);
+                        record["restore_layout"] = json!(restore);
+                    } else if let Some(fields) = req.as_object_mut() {
+                        fields.remove("restore_layout");
+                    }
                     for k in ["out", "mode", "strategy", "dpi"] {
                         record[k] = req[k].clone()
                     }
@@ -355,10 +365,26 @@ impl Desk {
             .map(|b| STANDARD.encode(b));
         let form = read_json(&out.join(format!("{stem}.forms.json"))).unwrap_or_else(|_| json!([]));
         let md = fs::read_to_string(out.join(format!("{stem}.md"))).unwrap_or_default();
-        Ok(
-            json!({"text":ocr["rec_texts"], "boxes":ocr["rec_boxes"], "preview":preview,
-                "forms":form, "md":md, "meta":data["lingocr"], "figures":figure_boxes(&data)}),
-        )
+        let mut result = json!({"text":ocr["rec_texts"], "boxes":ocr["rec_boxes"], "preview":preview,
+            "forms":form, "md":md, "meta":data["lingocr"], "figures":figure_boxes(&data)});
+        // Expose only text changes from the current scan, never the full recognition payload.
+        if let Some(changes) = data["symbol_review_v1"]["changes"].as_array() {
+            result["symbols67"] = V::Array(changes.iter().filter_map(|c| {
+                let i = c["i"].as_u64()?;
+                let method = c["method"].as_str()?;
+                if !matches!(method, "asp67" | "star67" | "tail67" | "pinyin67") ||
+                    i >= ocr["rec_texts"].as_array()?.len() as u64 { return None; }
+                Some(json!({"i": i, "method": method, "old": c["old"].as_str()?, "new": c["new"].as_str()?}))
+            }).collect());
+        }
+        if !data["layout_v1"].is_null() {
+            if let Some(layout) = preview_layout::project(&data) {
+                result["layout_v1"] = layout;
+            } else {
+                result["layout_warning"] = json!("页面结构无效，文字按原框显示");
+            }
+        }
+        Ok(result)
     }
 }
 
@@ -386,13 +412,203 @@ fn component_table(base: &Path) -> Res<V> {
     }
     let table: V = serde_json::from_slice(&bytes).map_err(err)?;
     if !table.is_object()
-        || !["engine", "model", "layout"]
+        || !["engine", "model"]
             .iter()
             .all(|key| table[*key].is_string())
     {
         return Err("本机组件版本表格式错误".into());
     }
     Ok(table)
+}
+
+// No model HTML, paths or replacement text may enter the SVG projection.
+// Decode blocks separately: a corrupt block must not invalidate its neighbours.
+mod preview_layout {
+    use super::{json, V};
+    use serde::{Deserialize, Serialize};
+
+    #[derive(Deserialize, Serialize)]
+    struct Run {
+        i: usize,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        a: Option<usize>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        b: Option<usize>,
+        #[serde(default)]
+        line: usize,
+    }
+
+    #[derive(Deserialize, Serialize)]
+    struct Line {
+        x: f64,
+        right: f64,
+        baseline: f64,
+        runs: Vec<Run>,
+    }
+
+    #[derive(Deserialize, Serialize)]
+    struct Cell {
+        r: usize,
+        c: usize,
+        rs: usize,
+        cs: usize,
+        runs: Vec<Run>,
+        align: String,
+        #[serde(default)]
+        vertical: bool,
+        #[serde(default)]
+        diagonal: bool,
+        #[serde(default)]
+        review: bool,
+    }
+
+    #[derive(Deserialize, Serialize)]
+    struct Block {
+        #[serde(rename = "box")]
+        rect: [f64; 4],
+        #[serde(flatten)]
+        content: Content,
+    }
+
+    #[derive(Deserialize, Serialize)]
+    #[serde(tag = "kind", rename_all = "snake_case")]
+    enum Content {
+        Line {
+            runs: Vec<Run>,
+        },
+        Paragraph {
+            role: String,
+            em: f64,
+            pitch: f64,
+            lines: Vec<Line>,
+        },
+        Table {
+            id: String,
+            source: String,
+            em: f64,
+            xs: Vec<f64>,
+            ys: Vec<f64>,
+            header_rows: usize,
+            #[serde(default)]
+            borderless_sides: Vec<String>,
+            #[serde(default)]
+            borderless: bool,
+            cells: Vec<Cell>,
+        },
+    }
+
+    impl Block {
+        fn valid(&self, w: f64, h: f64, lengths: &[usize]) -> bool {
+            let [l, t, r, b] = self.rect;
+            if !(0. <= l && l < r && r <= w && 0. <= t && t < b && b <= h) {
+                return false;
+            }
+            let reference = |run: &Run| {
+                lengths.get(run.i).is_some_and(|&n| match (run.a, run.b) {
+                    (None, None) => true,
+                    (Some(a), Some(b)) => a < b && b <= n,
+                    _ => false,
+                })
+            };
+            let axis = |v: &[f64], lo: f64, hi: f64| {
+                v.len() >= 2
+                    && v[0] == lo
+                    && v.last() == Some(&hi)
+                    && v.windows(2).all(|p| p[0] < p[1])
+            };
+            match &self.content {
+                Content::Line { runs } => runs.len() == 1 && reference(&runs[0]),
+                Content::Paragraph {
+                    role,
+                    em,
+                    pitch,
+                    lines,
+                } => {
+                    matches!(
+                        role.as_str(),
+                        "body" | "note" | "gloss" | "example" | "heading"
+                    ) && *em > 0.
+                        && *pitch > 0.
+                        && !lines.is_empty()
+                        && lines.iter().all(|line| {
+                            0. <= line.x
+                                && line.x < line.right
+                                && line.right <= w
+                                && (0.0..=h).contains(&line.baseline)
+                                && !line.runs.is_empty()
+                                && line.runs.iter().all(reference)
+                        })
+                }
+                Content::Table {
+                    id,
+                    source,
+                    em,
+                    xs,
+                    ys,
+                    header_rows,
+                    borderless_sides,
+                    borderless: _,
+                    cells,
+                } => {
+                    matches!(source.as_str(), "geometry" | "model")
+                        && !id.is_empty()
+                        && id.len() <= 64
+                        && id
+                            .bytes()
+                            .all(|c| c.is_ascii_alphanumeric() || matches!(c, b'_' | b'-'))
+                        && *em > 0.
+                        && axis(xs, l, r)
+                        && axis(ys, t, b)
+                        && *header_rows < ys.len()
+                        && !cells.is_empty()
+                        && borderless_sides
+                            .iter()
+                            .all(|s| matches!(s.as_str(), "left" | "right"))
+                        && cells.iter().all(|c| {
+                            c.rs > 0
+                                && c.cs > 0
+                                && c.r.saturating_add(c.rs) < ys.len()
+                                && c.c.saturating_add(c.cs) < xs.len()
+                                && matches!(c.align.as_str(), "left" | "center" | "right")
+                                && c.runs.iter().all(reference)
+                        })
+                }
+            }
+        }
+    }
+
+    pub(super) fn project(data: &V) -> Option<V> {
+        let raw = &data["layout_v1"];
+        let (w, h) = (raw["width"].as_u64()?, raw["height"].as_u64()?);
+        let blocks = raw["blocks"].as_array()?;
+        if raw["version"] != 1 || w == 0 || h == 0 || blocks.len() > 32768 {
+            return None;
+        }
+        let lengths: Vec<_> = data["overall_ocr_res"]["rec_texts"]
+            .as_array()?
+            .iter()
+            .map(|s| s.as_str().unwrap_or_default().chars().count())
+            .collect();
+        let valid: Vec<_> = blocks
+            .iter()
+            .filter_map(|b| Block::deserialize(b).ok())
+            .filter(|b| b.valid(w as f64, h as f64, &lengths))
+            .collect();
+        let mut warnings: Vec<_> = raw["warnings"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(V::as_str)
+            .collect();
+        if valid.len() != blocks.len() {
+            warnings.push("部分结构无效，未接管的文字按原框显示");
+        }
+        Some(
+            json!({"version":1, "width":w, "height":h, "blocks":valid, "warnings":warnings,
+            "rereads":raw["rereads"].as_u64().unwrap_or_default(),
+            "elapsed_ms":raw["elapsed_ms"].as_f64().unwrap_or_default()}),
+        )
+    }
 }
 
 // Project only geometry, never markup or a path from the engine into the WebView.
@@ -435,13 +651,14 @@ fn figure_boxes(data: &V) -> Vec<V> {
 }
 
 // dispatch already runs on the blocking pool. Never borrow the busy OCR worker for a probe.
-fn probe_devices(base: &Path) -> Res<V> {
+fn probe_devices(base: &Path, overlay: &Path) -> Res<V> {
     use std::io::Read;
     use std::time::{Duration, Instant};
 
     let mut child = Command::new(base.join("ppsv3-env/python.exe"))
         .current_dir(base)
-        .args(["-I", "-B", "-X", "utf8", "ppsv3-tables/device_info.py"])
+        .args(["-I", "-B", "-X", "utf8"])
+        .arg(overlay.join("device69.py"))
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
@@ -488,6 +705,58 @@ fn probe_devices(base: &Path) -> Res<V> {
     Ok(data)
 }
 
+// Never pass a URL, a filesystem path or a command from the manifest to the OS.
+const SETUP: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/cheese-ocr-Windows-Setup.exe"));
+fn stable_version(text: &str) -> Option<[u32; 3]> {
+    let mut parts = text.split('.');
+    let mut version = [0; 3];
+    for n in &mut version {
+        let s = parts.next()?;
+        if s.len() > 6 || (s.len() > 1 && s.starts_with('0')) || !s.bytes().all(|b| b.is_ascii_digit()) {
+            return None;
+        }
+        *n = s.parse().ok()?;
+    }
+    parts.next().is_none().then_some(version)
+}
+
+fn open_setup(ctx: &Desk, version: &str, api: bool) -> Res<V> {
+    use std::{io::Read, os::windows::fs::{MetadataExt, OpenOptionsExt}};
+    let installed = stable_version(env!("CARGO_PKG_VERSION")).ok_or("本机版本号无效")?;
+    if !stable_version(version).is_some_and(|v| v > installed) {
+        return Err("请重新检测稳定版。".into());
+    }
+    if !ctx.pending.lock().map_err(err)?.is_empty() {
+        return Err("请等当前识别完成后再更新。".into());
+    }
+    let root = ctx.base.parent().ok_or("缺少程序目录")?;
+    let path = root.join("cheese-ocr-Windows-Setup.exe");
+    let wrong = "安装助手缺失或版本不一致，请从发布页获取完整包。";
+    let meta = path.symlink_metadata().map_err(|_| wrong)?;
+    if !meta.is_file() || meta.file_attributes() & 0x400 != 0 || meta.len() != SETUP.len() as u64 {
+        return Err(wrong.into());
+    }
+    // Hold a read-only sharing lock until CreateProcess has opened the checked file.
+    let mut file = fs::OpenOptions::new().read(true).share_mode(1).open(&path).map_err(|_| wrong)?;
+    let mut bytes = vec![];
+    (&mut file).take(SETUP.len() as u64 + 1).read_to_end(&mut bytes).map_err(err)?;
+    if bytes != SETUP { return Err(wrong.into()); }
+    Command::new(&path).current_dir(root)
+        .args([if ctx.gpu { "GPU" } else { "CPU" }, version, if api { "api" } else { "raw" }])
+        .spawn().map_err(|_| "无法打开安装助手。请检查 .NET Framework 4.8 或到发布页下载。")?;
+    Ok(V::Null)
+}
+
+#[cfg(test)]
+#[test]
+fn setup_accepts_only_stable_versions() {
+    assert_eq!(stable_version("1.10.0"), Some([1, 10, 0]));
+    for input in ["1.3", "1.3.0-beta", "1.3.0.0", "1.03.1", "1.2.3 ", "1.2.+3", "1..9", "../a"] {
+        assert_eq!(stable_version(input), None);
+    }
+    assert!(SETUP.starts_with(b"MZ"));
+}
+
 fn bring(app: &AppHandle) {
     if let Some(w) = app.get_webview_window("main") {
         let _ = w.show();
@@ -512,14 +781,15 @@ fn command(app: AppHandle, mut req: V) -> Res<V> {
                 .skip(1)
                 .find(|a| matches!(a.as_str(), "--capture" | "--paste" | "--codes"));
             Ok(
-                json!({"view":view::render(),"files":ctx.register(argv)?,"boot":boot,"out":ctx.out,"full":ctx.full,"gpu":ctx.gpu,
+                json!({"view":view::render(),"files":ctx.register(argv)?,"boot":boot,"out":ctx.out,"gpu":ctx.gpu,
                 "history":ctx.history.lock().map_err(err)?.clone(),"version":env!("CARGO_PKG_VERSION")}),
             )
         }
         "components" => component_table(&ctx.base),
+        "install_stable" => open_setup(&ctx, text(&req, "version"), req["api"] == true),
         "devices" => {
             let result = if ctx.gpu {
-                probe_devices(&ctx.base)
+                probe_devices(&ctx.base, &ctx.overlay)
             } else {
                 Err("未安装 GPU 运行库，请使用 CPU".into())
             };
@@ -570,6 +840,12 @@ fn command(app: AppHandle, mut req: V) -> Res<V> {
             Ok(V::Null)
         }
         "page" => ctx.page(&req),
+        "review_ready" => {
+            ctx.review_ready.store(true, Ordering::Release);
+            Ok(V::Null)
+        }
+        "review_load" => review::load(&ctx.folder(&req)?),
+        "review_save" => review::save(&ctx.folder(&req)?, req["value"].take()),
         "index" => read_json(&ctx.folder(&req)?.join("index.json")),
         "export" => exports::save_as(&ctx.base, &ctx.folder(&req)?, &req),
         "document" => {
@@ -677,29 +953,29 @@ async fn dispatch(app: AppHandle, req: V) -> Res<V> {
         .map_err(err)?
 }
 
+fn cpu_runtime(root: &Path) -> Res<PathBuf> {
+    let base = root.join("app");
+    if !base.join("ppsv3-env/python.exe").is_file()
+        || !base.join("ppsv3-tables/crop60.py").is_file()
+        || !root.join("overlay/worker67.py").is_file()
+    {
+        return Err("找不到配套的 cheeseocrV1.1 运行库，请完整解压正式版后再启动。".into());
+    }
+    Ok(base)
+}
+
+fn ui_context() -> tauri::Context<tauri::Wry> {
+    tauri::generate_context!()
+}
+
 fn start() -> Res<()> {
     use tauri::menu::{Menu, MenuItem};
     use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
     let exe = std::env::current_exe().map_err(err)?;
     let root = exe.parent().ok_or("找不到程序目录")?.to_path_buf();
-    let base = if root.join("app/ppsv3-env/python.exe").is_file() {
-        root.join("app")
-    } else {
-        root.clone()
-    };
-    let out = if base == root {
-        root.join("output/工作台")
-    } else {
-        root.join("识别结果")
-    };
-    let cache = if base == root {
-        root.join("output/工作台设置")
-    } else {
-        root.join("用户设置")
-    };
-    if !base.join("ppsv3-env/python.exe").exists() {
-        return Err("找不到运行库，请将压缩包全部解压后再运行 cheese-ocr.exe。".into());
-    }
+    let base = cpu_runtime(&root)?;
+    let out = root.join("识别结果");
+    let cache = root.join("用户设置");
     let desk = Desk::new(base, out, cache)?;
     let app = tauri::Builder::default()
         .manage(desk)
@@ -710,7 +986,7 @@ fn start() -> Res<()> {
             let quit = MenuItem::with_id(app, "quit", "退出 cheese-ocr", true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&show, &shot, &paste, &quit])?;
             let mut tray = TrayIconBuilder::new()
-                .tooltip("cheese-ocr 识读工作台")
+                .tooltip("cheese-ocr · cheeseocrV1.1")
                 .menu(&menu)
                 .show_menu_on_left_click(false);
             if let Some(icon) = app.default_window_icon() {
@@ -759,20 +1035,17 @@ fn start() -> Res<()> {
                     if ctx.tray.lock().map(|v| *v).unwrap_or_default() {
                         api.prevent_close();
                         let _ = w.hide();
-                    } else if ctx
-                        .pending
-                        .lock()
-                        .map(|p| !p.is_empty())
-                        .unwrap_or_default()
+                    } else if ctx.review_ready.load(Ordering::Acquire)
+                        && w.emit("shortcut", "quit").is_ok()
                     {
+                        // Before the JS listener is registered, a failed startup must still close.
                         api.prevent_close();
-                        let _ = w.emit("shortcut", "quit");
                     }
                 }
                 _ => (),
             }
         })
-        .build(tauri::generate_context!())
+        .build(ui_context())
         .map_err(err)?;
     app.run(|app, event| {
         if matches!(event, tauri::RunEvent::Exit) {
@@ -802,6 +1075,85 @@ fn main() {
 mod tests {
     use super::*;
     #[test]
+    #[ignore = "requires the companion app and local device probe"]
+    fn gpu_probe_uses_the_companion_environment() {
+        let root = PathBuf::from(std::env::var_os("CHEESE_TEST_GPU").unwrap());
+        let base = cpu_runtime(&root).unwrap();
+        let overlay = root.join("overlay");
+        let data = probe_devices(&base, &overlay).unwrap();
+        assert!(overlay.join("worker69.py").is_file());
+        assert!(data["available"] == true || !text(&data, "reason").is_empty());
+        if data["available"] == true {
+            assert!(text(&data, "detail").contains("cheeseocrV1.1"));
+            assert!(!text(&data, "name").is_empty());
+        }
+    }
+
+    #[test]
+    fn editor_assets_are_offline() {
+        let context = ui_context();
+        let ui = Path::new(env!("CARGO_MANIFEST_DIR")).join("ui");
+        let mut fonts = 0;
+        for entry in fs::read_dir(ui.join("fonts")).unwrap() {
+            let path = entry.unwrap().path();
+            let key = path.strip_prefix(&ui).unwrap().to_path_buf().into();
+            let data = context.assets().get(&key).expect("missing local asset");
+            let bytes = fs::read(&path).unwrap();
+            assert!(data.as_ref() == bytes.as_slice(), "changed asset: {path:?}");
+            if matches!(
+                path.extension().and_then(|v| v.to_str()),
+                Some("ttf" | "otf")
+            ) {
+                fonts += 1;
+            }
+        }
+        assert_eq!(fonts, 6);
+        for name in [
+            "editor66",
+            "fonts66",
+            "ipa66",
+            "typeset66",
+            "page66",
+            "desk",
+        ] {
+            let key = PathBuf::from(format!("{name}.js")).into();
+            assert!(context.assets().get(&key).is_some(), "{name}");
+        }
+        let html = view::render();
+        for name in [
+            "layout-mode",
+            "line-mode",
+            "font66",
+            "box66",
+            "grid66",
+            "ipa66",
+            "reflow66",
+        ] {
+            assert_eq!(html.matches(&format!("id=\"{name}\"")).count(), 1);
+        }
+    }
+
+    #[test]
+    fn interactive_manual_is_bundled() {
+        let context = ui_context();
+        let ui = Path::new(env!("CARGO_MANIFEST_DIR")).join("ui");
+        for entry in fs::read_dir(ui.join("manual")).unwrap() {
+            let file = entry.unwrap().path();
+            let key = file.strip_prefix(&ui).unwrap().to_path_buf().into();
+            let data = context.assets().get(&key).expect("missing manual asset");
+            assert_eq!(data.as_ref(), fs::read(&file).unwrap().as_slice());
+        }
+        for name in ["help.html", "guide68.js"] {
+            assert!(context.assets().get(&PathBuf::from(name).into()).is_some());
+        }
+        let view = view::render();
+        assert!(!view.contains("{{manual}}"));
+        for id in ["guide-open68", "guide68", "handbook", "query", "reading"] {
+            assert_eq!(view.matches(&format!("id=\"{id}\"")).count(), 1);
+        }
+    }
+
+    #[test]
     fn legacy_package_is_distinct_from_broken_metadata() {
         let base = std::env::temp_dir().join(stamp());
         fs::create_dir(&base).unwrap();
@@ -821,6 +1173,28 @@ mod tests {
         }
         fs::remove_file(file).unwrap();
         fs::remove_dir(base).unwrap();
+    }
+
+    #[test]
+    fn preview_layout_projects_geometry_and_unicode_references_per_block() {
+        let mut data = json!({"overall_ocr_res":{"rec_texts":["𠀀口"]},
+            "layout_v1":{"version":1,"width":110,"height":100,"blocks":[
+                {"kind":"table","id":"t1","source":"geometry","box":[5,0,105,90],
+                 "borderless":true,"xs":[5,55,105],"ys":[0,90],"em":18,"header_rows":0,"cells":[
+                    {"r":0,"c":0,"rs":1,"cs":1,"align":"center","html":"not passed",
+                     "runs":[{"i":0,"a":0,"b":1,"text":"not passed"}]},
+                    {"r":0,"c":1,"rs":1,"cs":1,"align":"center","runs":[{"i":0,"a":1,"b":2}]}]},
+                {"kind":"line","box":[0,0,4,4],"runs":[{"i":0,"a":1,"b":3}]},
+                {"kind":"line","box":[0,0,4,4],"runs":[{"i":7}]}]}});
+        let layout = preview_layout::project(&data).unwrap();
+        assert_eq!(layout["blocks"].as_array().unwrap().len(), 1);
+        assert_eq!(layout["blocks"][0]["cells"][1]["runs"][0]["b"], 2);
+        assert_eq!(layout["blocks"][0]["borderless"], true);
+        assert!(!layout.to_string().contains("not passed"));
+        assert_eq!(layout["warnings"].as_array().unwrap().len(), 1);
+        data["layout_v1"]["version"] = json!(2);
+        assert!(preview_layout::project(&data).is_none());
+        assert!(preview_layout::project(&json!({})).is_none());
     }
 
     #[test]

@@ -2,6 +2,7 @@
   <div class="brand" title="cheese-ocr" aria-label="cheese-ocr"><svg class="stamp" viewBox="0 0 60 32" aria-hidden="true"><rect width="60" height="32" rx="2" fill="#ffbf05"/><g fill="var(--paper)"><circle cx="13" cy="0" r="5"/><circle cx="15" cy="19" r="5.4"/><circle cx="33" cy="11" r="3"/><path d="M36 32a11 11 0 0 1 22 0Z M60 7a4 4 0 0 0 0 8Z"/></g></svg><span>cheese-ocr</span></div>
   <nav id="sections" aria-label="功能导航">{{nav}}</nav>
   <div class="top-actions">
+    <button id="guide-open68" title="使用教程 (F1)" aria-keyshortcuts="F1" aria-haspopup="dialog">@guide@使用教程</button>
     <button id="credits-open" aria-haspopup="dialog" title="贡献者与鸣谢">@heart@鸣谢</button>
     <button id="output" title="打开识别结果目录" aria-label="结果目录">@folder@<span>结果目录</span></button>
     <button data-tab="settings" title="设置" aria-label="设置">@settings@<span>设置</span></button>
@@ -15,8 +16,8 @@
     <div id="queue" class="scroll"></div>
     <div class="config" id="config">
       <div class="between"><label for="strategy">识别方式</label><button class="link" id="area">@mask@<span>忽略区域</span></button></div>
-      <select id="strategy"><option value="scan">整页识别</option><option value="mixed">文档原文与图片识别</option><option value="native">仅提取文档原文</option><option value="images">仅识别文档内图片</option></select>
-      <div id="modes" class="segment"><button data-mode="text" class="on">快速文字</button><button data-mode="structure">完整排版</button></div>
+      <select id="strategy"><option value="scan">整页识别 · 快速文字</option><option value="mixed">文档原文与图片识别</option><option value="native">仅提取文档原文</option><option value="images">仅识别文档内图片</option></select>
+    <div class="between" id="scan67"><label id="layout-option" class="inline" title="还原有线表格、无框词表和正文段落"><input type="checkbox" autocomplete="off" id="restore-layout" checked>结构还原</label><button id="symbol-options67" class="link" title="调整送气、星号和调值复核">符号设置</button></div>
       <div class="formrow"><label>文档页码<input id="pages" spellcheck="false" placeholder="全部" title="例如 1,3-5；留空处理全部页"></label><label>分辨率<select id="dpi"><option value="150">150 DPI</option><option value="200" selected>200 DPI</option><option value="240">240 DPI</option><option value="300">300 DPI</option><option value="400">400 DPI</option></select></label></div>
       <details><summary>更多选项</summary><label>打开密码<input type="password" id="password" autocomplete="off" placeholder="仅限加密文档，不保存"></label><label class="inline"><input type="checkbox" id="skipdone" checked> 跳过已成功的文件</label></details>
       <div class="actions"><button class="primary grow" id="start" title="开始识别 (Ctrl+Enter)">@play@开始识别</button><button id="cancel" title="停止本批任务" hidden class="icon">@stop@</button></div>
@@ -42,7 +43,21 @@
       <div class="quick"><button class="link" data-act="capture">@clip@截图识别</button><i></i><button class="link" data-act="paste">@paste@粘贴图片<kbd>Ctrl V</kbd></button></div>
     </div></div>
     <div id="review" hidden>
-      <div class="bar"><button class="icon" id="side-btn" title="展开或收起文件队列" aria-expanded="true">@list@</button><b id="docname"></b><div class="grow"></div><button id="prev" class="icon" title="上一页">@back@</button><select id="page" aria-label="页码"></select><button id="next" class="icon" title="下一页">@next@</button><button id="open" class="icon" title="打开当前结果目录">@open@</button></div>
+      <div class="bar"><button class="icon" id="side-btn" title="展开或收起文件队列" aria-expanded="true">@list@</button><b id="docname"></b><div class="grow"></div><span id="saved66" role="status"></span><button id="save" title="保存校订稿 (Ctrl+S)">@check@保存校订</button><button id="prev" class="icon" title="上一页">@back@</button><select id="page" aria-label="页码"></select><button id="next" class="icon" title="下一页">@next@</button><button id="open" class="icon" title="打开当前结果目录">@open@</button></div>
+      <div id="edit-tools" role="group" aria-label="排版校订工具">
+        <button id="undo66" class="icon" title="撤销 (Ctrl+Z)" disabled>@redo@</button><button id="redo66" class="icon" title="重做 (Ctrl+Y)" disabled>@redo@</button>
+        <span class="sep66"></span>
+        <select id="font66" aria-label="字体" title="先选中文字修改字体；未选文字时应用于当前框"><option value="">自动字体</option></select>
+        <select id="size66" aria-label="字号（磅）" title="字号（磅）"><option value="0">自动字号</option></select>
+        <button id="bold66" aria-label="加粗" aria-pressed="false" title="加粗 (Ctrl+B)"><b>B</b></button>
+        <select id="align66" title="对齐方式" aria-label="对齐方式"><option value="left">左对齐</option><option value="center">居中</option><option value="right">右对齐</option></select>
+        <span class="sep66"></span>
+        <button id="box66" title="在纸页上拖出文字框，或点一下使用默认大小" aria-pressed="false">@plus@文字框</button>
+        <button id="table66" title="插入可编辑表格">@plus@表格</button>
+        <button id="grid66" hidden aria-haspopup="dialog" title="插入单元格或增删整行、整列">行列操作</button>
+        <button id="del66" class="icon" title="删除当前文字框或表格" hidden>@clear@</button>
+        <div class="grow"></div><button id="reflow66" title="按本页校订稿重新排版、打印或另存 PDF">@paper@重排预览</button>
+      </div>
       <div class="pair">
         <section class="original" aria-label="原图校对">
           <div class="between subbar"><strong>原图</strong><div class="tools"><button id="dezoom" class="icon" title="缩小 (Ctrl+−)">@minus@</button><button class="scale" id="scale" title="按预览原始像素显示">100%</button><button id="zoom" class="icon" title="放大 (Ctrl++)">@plus@</button><button class="icon" id="zoom-fit" title="适合窗口 (Ctrl+0)">@fit@</button></div></div>
@@ -53,20 +68,25 @@
           <div class="footnote" id="zoom-tip">Ctrl + 滚轮缩放<span>拖动平移</span></div>
         </section>
         <section class="result" aria-label="识别结果">
-          <div class="subbar between"><select id="format" aria-label="校对文本显示方式"><option value="raw">逐行原文</option><option value="md">Markdown</option><option value="paragraph">合并段落</option><option value="flow">去除换行</option><option value="codes">附标码位</option></select><div class="tools"><button id="line-mode" aria-controls="line-view text" class="link" hidden>编辑</button><button class="icon" id="save" title="另存当前页校订稿到结果目录">@edit@</button><button class="icon" id="copy" title="复制本页文本">@copy@</button></div></div>
-          <div class="viewer scroll" id="line-view" tabindex="0" aria-label="逐行原文和插图，按原图排布。点击文字可校订，缩放与原图同步。" hidden>
-            <div class="line-canvas"><svg id="line-sheet" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" role="group" aria-label="本页文字和插图"></svg></div>
+          <div class="subbar between" id="proof-head">
+            <div class="view66" role="group" aria-label="校对模式"><button id="layout-mode" aria-pressed="true">排版</button><button id="line-mode" aria-pressed="false">逐行</button></div>
+            <select id="format" aria-label="其他文本视图"><option value="raw">校订稿</option><option value="md">Markdown</option><option value="paragraph">合并段落</option><option value="flow">去除换行</option><option value="codes">附标码位</option></select>
+            <div class="tools"><button class="icon" id="save-page" title="另存本页文字到结果目录">@down@</button><button class="icon" id="copy" title="复制本页文本">@copy@</button></div>
+          </div>
+          <div class="viewer scroll" id="line-view" tabindex="0" aria-label="排版校订区，点击文字或单元格即可编辑" hidden>
+            <div class="line-canvas"><div id="line-sheet" role="group" aria-label="本页文字和插图"></div></div>
           </div>
           <textarea class="scroll" id="text" spellcheck="false" aria-label="识别结果，可编辑" placeholder="此页未检出文字"></textarea>
-          <div class="between footnote"><span id="characters"></span><button class="link" id="whole">复制整份</button></div>
+          <div class="between footnote"><span id="characters"></span><button class="link" id="audits67" hidden></button><button class="link" id="whole">复制整份原稿</button></div>
         </section>
       </div>
+      <div id="ipa66"></div>
       <div class="bar bottom"><span id="pageinfo"></span><div class="grow"></div>
         <div class="export-actions" role="group" aria-label="导出整份文档">
           <button id="txt" title="另存整份纯文本">@down@TXT</button>
           <button id="md" title="另存整份 Markdown">@down@Markdown</button>
           <button id="docx" title="另存整份 Word 文档（.docx），包含识别到的插图" aria-label="导出整份 Word 文档（.docx）">@down@Word</button>
-          <button id="pdftext">纯文字 PDF</button><button id="pdf" class="primary">@down@可搜索 PDF</button>
+          <button id="pdftext" title="使用原始识别文字，不含校订">原文 PDF</button><button id="pdf" class="primary" title="原始扫描页和原始识别文字；校订内容请用重排预览">@down@可搜索 PDF</button>
         </div>
       </div>
     </div>
@@ -114,7 +134,7 @@
     <button class="icon" id="choice-close" title="关闭并仅手动检测">@close@</button></div>
   <p id="choice-about">考虑到有些用户不希望程序随时联网，默认只在你点击「检测更新」时联网检查。</p>
   <p id="choice-scope">如果开启，程序会立即检查一次，以后每次启动时再检查一次。运行期间不会定时检查，也不会自动下载或安装更新。</p>
-  <p id="choice-data">程序只向 GitHub 读取公开的版本清单。GitHub 可以看到你的 IP 地址，但不会收到你的文档、识别结果或本机版本号。</p>
+  <p id="choice-data">自动检测只向 GitHub 读取公开的版本清单。GitHub 可以看到你的 IP 地址，但不会收到你的文档、识别结果或本机版本号。</p>
   <p id="choice-where">随时可以在「设置 → 组件更新」中更改。</p>
   <div class="dialog-actions"><button id="choice-manual" class="primary" autofocus>仅手动检测</button><button id="choice-auto">开启自动检测</button></div>
 </dialog>
@@ -127,6 +147,11 @@
     <tbody id="update-rows"></tbody>
   </table>
   <p id="update-source"></p>
+  <section id="update-offer" aria-labelledby="update-package" hidden>
+    <strong id="update-package"></strong>
+    <span>安装助手会自动下载、校验和解压，GPU 分卷会一起处理。旧版和原记录留在原处，不会覆盖或搬移。</span>
+    <button id="update-install" class="primary">安装新版…</button>
+  </section>
   <p id="release-error" role="alert" hidden>无法打开浏览器。请在 GitHub 上访问 Chunliang-Li/cheese-ocr-updates 的 Releases 页面。</p>
   <div class="between"><button id="update-releases" class="link" title="在浏览器中打开 GitHub 更新仓库的发布页">查看 GitHub 发布@open@</button>
     <button id="update-retry" class="primary">重新检测</button></div>
@@ -142,6 +167,18 @@
         <dt>运行与界面</dt><dd><strong>ONNX Runtime、Tauri</strong><span>Windows 本地推理与桌面框架</span></dd>
       </dl>
       <p>感谢《中国少数民族语言参考语法》系列作者、《语音学教程》的林焘、王理嘉两位老师，以及《全国汉语方言用字总表》的编纂者。</p>
+      <details class="upstreams81">
+        <summary>开源项目与资料致谢</summary>
+        <dl>
+          <dt>识别与推理</dt><dd>百度飞桨团队与社区的 PaddleOCR、PaddlePaddle、PaddleX；ONNX 社区及微软 ONNX Runtime 团队。</dd>
+          <dt>图像与文本</dt><dd>CPython、NumPy、OpenCV、Pillow、pyclipper、RapidFuzz、PyYAML、Unicode 与 ZXing-C++ 的贡献者。</dd>
+          <dt>文档处理</dt><dd>PDFium、pypdfium2 社区，以及 Artifex 的 PyMuPDF 和 MuPDF。</dd>
+          <dt>记音参考</dt><dd>XingheOCR 的记音指南；国际语音协会的 IPA Kiel 音标表。改编音标数据沿用 CC BY-SA 4.0。</dd>
+          <dt>校订字体</dt><dd>Fandol 团队（Clerk Ma、Jie Su）、SIL Global 的 Doulos SIL、Noto CJK 与 Google Fonts 提供的 Noto Sans JP。</dd>
+          <dt>桌面与打包</dt><dd>Rust、Tauri、Serde、7-Zip、libarchive、Swift、PyInstaller 社区，以及 macOS 社区移植和原排版代码的贡献者。</dd>
+        </dl>
+        <small>具体来源、改动和许可见随附的贡献者、第三方声明与字体许可。</small>
+      </details>
       <div class="support">
         <button data-project title="前往 GitHub 的 Chunliang-Li/cheese-ocr，在项目页右上角点 Star">@star@给作者点个 Star@open@</button>
         <span>在 GitHub 项目页右上角点 Star</span>
@@ -161,4 +198,36 @@
 <div id="overlay" hidden>松开即添加文件</div><div id="toast" role="status" hidden></div>
 <dialog id="area-dialog"><div class="between"><h2>忽略区域</h2><button class="icon" id="area-close" title="关闭">@close@</button></div><p>在预览中拖框，或填写百分比坐标。识别前遮挡该区域，按相对位置应用到本批页面，不修改原件。</p><div class="area-stage"><div id="area-picture"><img id="area-img" alt="用于选择忽略区域的预览"><div id="rects"></div></div></div><div id="coords"><label>左 %<input type="number" value="0"></label><label>上 %<input type="number" value="0"></label><label>右 %<input type="number" value="100"></label><label>下 %<input type="number" value="5"></label><button id="area-add">添加</button></div><div class="between"><button id="area-clear">移除全部</button><button class="primary" id="area-ok">应用</button></div></dialog>
 <dialog id="confirm"><h2 id="confirm-title"></h2><p id="confirm-text"></p><form method="dialog" class="centerrow"><button value="cancel" autofocus>取消</button><button value="ok" class="primary">确定</button></form></dialog>
+<dialog id="symbol67" aria-labelledby="symbol-title67">
+  <form method="dialog"><div class="between"><h2 id="symbol-title67">符号复核</h2><button class="icon" value="cancel" title="关闭">@close@</button></div>
+    <p>仅影响之后的整页识别。保留初读记录，校对时可逐项对照。</p>
+    <label>旧式送气斜撇<select id="aspiration67"><option value="prime">保留斜撇　p′　t′　k′</option><option value="quote">左单引号　p‘　t‘　k‘</option><option value="ipa">标准 IPA　pʰ　tʰ　kʰ</option><option value="off">不复核送气</option></select></label>
+    <label class="inline"><input type="checkbox" id="star67" checked>语言学星号 * </label>
+    <label class="inline"><input type="checkbox" id="tail67" checked>方括号末尾的上标调值</label>
+    <label class="inline"><input type="checkbox" id="pinyin67" checked>补全普通话列漏读的拼音声调</label>
+    <div class="dialog-actions"><button class="primary" value="done">完成</button></div>
+  </form>
+</dialog>
+<dialog id="revisions67" aria-labelledby="changes-title67">
+  <div class="between"><h2 id="changes-title67">自动复核记录</h2><button id="review-close67" class="icon" title="关闭">@close@</button></div>
+  <p>本页识别时的改动。点击一行对照原图，不会覆盖手动校订。</p><div id="events67" class="scroll"></div>
+</dialog>
+<dialog id="grid-dialog66" class="dlg66" aria-labelledby="grid-title66">
+  <form method="dialog"><h2 id="grid-title66">编辑表格</h2>
+    <div id="new-grid66"><label>行数<input id="rows66" type="number" min="1" max="60" value="3" required></label><label>列数<input id="cols66" type="number" min="1" max="24" value="3" required></label></div>
+    <div id="change-grid66">
+      <div class="cell-options66">
+        <strong>只拆分当前单元格</strong>
+        <label id="move-tail66" class="inline"><input type="checkbox" id="split-text66">将光标后的文字移到新格</label>
+        <span id="cell-hint66">在两段文字中间放置光标，还可以同时拆分文字。</span>
+      </div>
+      <button value="addCellRight">右侧插入单元格</button><button value="addCellBelow">下方插入单元格</button>
+      <strong class="whole-grid66">整行或整列</strong>
+      <button value="addRow">下方插入行</button><button value="addCol">右侧插入列</button><button value="delRow">删除当前行</button><button value="delCol">删除当前列</button>
+    </div>
+    <div class="dialog-actions"><button value="cancel" formnovalidate>取消</button><button value="create" id="create66" class="primary">插入表格</button></div>
+  </form>
+</dialog>
 <dialog id="draft-dialog" aria-labelledby="draft-title" aria-describedby="draft-info"><h2 id="draft-title">导出整份文档</h2><p id="draft-info"></p><form method="dialog" class="dialog-actions"><button value="cancel" autofocus>取消</button><button value="original">只导出原稿</button><button id="include" value="edited" class="primary">含校订导出</button></form></dialog>
+<template id="guide-page68">{{manual}}</template>
+<dialog id="guide68" aria-label="使用教程"><div id="guide-host68"></div></dialog>

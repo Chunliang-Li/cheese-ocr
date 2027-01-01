@@ -72,7 +72,9 @@ def rewrite_images(out, stem, md, data):
 def export_page(runner, src, out, num, total, dpi, result):
     stem = f"page-{num:05d}"
     cfg = runner.cfg
-    data = result.json["res"]
+    data = getattr(runner, "page_data", None)
+    if data is None:
+        data = result.json["res"]
     ocr = data["overall_ocr_res"]
     for part in (data, ocr, data["layout_det_res"]):
         part.update(input_path=src.name, page_index=num-1)
@@ -86,26 +88,50 @@ def export_page(runner, src, out, num, total, dpi, result):
     if not md.strip() and raw.strip():
         warnings.append("版面 Markdown 为空，保留检测行文本")
     md = rebuild_markdown(data, md)
-    if not raw.strip():
+    audit = data.get("visual_review_v1", {})
+    if not raw.strip() and not audit.get("whole_image"):
         warnings.append("无文字检出，请核对是否为空白页")
+    layout = getattr(runner, "layout_v1", None)
+    fragments = [t["pred_html"] for t in tables]
+    if layout is not None:
+        warnings.extend(layout["warnings"])
+        if any(b["kind"] == "table" for b in layout["blocks"]):
+            try:
+                from layout_markdown import compose
+                revised, html, notes = compose(data, md, layout)
+                if not revised.strip() or not html:
+                    raise ValueError("空表格输出")
+                md, fragments = revised, html
+                warnings.extend(notes)
+            except Exception as exc:
+                warnings.append(f"表格版面稿写出失败（{type(exc).__name__}），保留原稿")
+        data["layout_v1"] = layout
     assets = []
-    for j, table in enumerate(tables, 1):
+    for j, fragment in enumerate(fragments, 1):
         name = f"{stem}-table-{j:02d}.html"
         # OCR content is untrusted. Standalone table pages allow no scripts or remote requests.
         head = ('<!doctype html><meta charset="utf-8">'
                 '<meta http-equiv="Content-Security-Policy" content="default-src &apos;none&apos;; '
                 'img-src &apos;self&apos;; style-src &apos;unsafe-inline&apos;">'
                 '<style>table{border-collapse:collapse}td,th{padding:.4em;border:1px solid #999}</style>')
-        write(out/name, head + table["pred_html"])
+        write(out/name, head + fragment)
         assets.append(name)
     record = dict(page=num, page_count=total, dpi=dpi, pipeline=getattr(runner, "pipeline_name", "PP-StructureV3"),
                   model=cfg["profile"], weight=cfg["files"]["recognizer.pdparams"],
                   mode=cfg["mode"], views=cfg["views"], device=cfg["device"],
                   dictionary=cfg["dictionary"], classes=cfg["num_classes"],
                   recognition_crops=runner.rec.count, cell_rereads=runner.table_recognition_pipeline.cell_reads,
-                  lines=len(ocr["rec_texts"]), blocks=len(data["parsing_res_list"]), tables=len(tables),
+                  lines=len(ocr["rec_texts"]), blocks=len(data["parsing_res_list"]), tables=len(fragments),
                   table_files=assets, file=stem+".json", warnings=warnings)
-    for key in ("backend", "layout_backend", "line_input", "threads", "graphs", "buffer_cache", "device_note"):
+    if audit:
+        record.update(visual_reviews=len(audit.get("changes", ())), figure_count=int(bool(audit.get("figure"))),
+                      image_only=bool(audit.get("whole_image")))
+    if layout is not None:
+        record.update(restore_layout=True, layout_version=1, model_tables=len(tables),
+                      restored_tables=sum(b["kind"] == "table" for b in layout["blocks"]),
+                      layout_ms=layout["elapsed_ms"], layout_rereads=layout["rereads"])
+    for key in ("backend", "layout_backend", "line_input", "threads", "graphs", "buffer_cache", "device_note",
+                "memory_mode", "dynamic_width", "cpu_sessions", "noise_review", "bracket_guard", "review_fallbacks"):
         if key in cfg:
             record[key] = cfg[key]
     data.update(page_count=total, lingocr=record)
@@ -163,6 +189,30 @@ def snapshot(runner):
                 table_recognition_pipeline=Meta(cell_reads=tables.cell_reads, warnings=list(tables.warnings)))
 
 
+def prepare_page(runner, image, result, restore_layout=False):
+    """Keep OCR, including optional cell reads, on the engine owner thread."""
+    state = snapshot(runner)
+    # Only whole scans reach this entry. Native and mixed PDF crops keep the original OCR.
+    if state.pipeline_name == "cheese-ocr-text" and hasattr(runner, "lines"):
+        try:
+            from review59 import refine
+            refine(image, result, runner.lines, state.table_recognition_pipeline.warnings)
+        except Exception as exc:
+            state.table_recognition_pipeline.warnings.append(
+                f"专项复核未完成（{type(exc).__name__}），请核对原图")
+    if not restore_layout or result.json["res"].get("visual_review_v1", {}).get("whole_image"):
+        return state
+    state.page_data = result.json["res"]
+    try:
+        from layout_restore import restore_page
+        reader = getattr(runner, "lines", None) or getattr(runner.rec, "reader", None)
+        state.layout_v1 = restore_page(image, state.page_data, reader)
+    except Exception as exc:
+        state.table_recognition_pipeline.warnings.append(
+            f"版面还原失败（{type(exc).__name__}），已保留原始文字和版面")
+    return state
+
+
 def save_result(state, src, out, number, total, dpi, result, explain, image, preview):
     dims = image.shape[:2]
     row, body, raw = export_page(state, src, out, number, total, dpi, result)
@@ -196,7 +246,7 @@ def mask_regions(image, areas):
 
 
 def run_document(runner, src, folder, page_spec=None, dpi=200, *, explain=False, preview=False,
-                 progress=None, cancelled=None, areas=(), started=None, paused=None):
+                 progress=None, cancelled=None, areas=(), started=None, paused=None, restore_layout=False):
     """Reader → single owner of Paddle → ordered writer. At most one future on either side."""
     from concurrent.futures import ThreadPoolExecutor
     source = PageSource(src, page_spec, dpi)
@@ -240,12 +290,13 @@ def run_document(runner, src, folder, page_spec=None, dpi=200, *, explain=False,
                         future = reader.submit(source.read, pages[i+1]) if i+1 < len(pages) else None
                         mask_regions(image, areas)
                         result = runner.page(image)
+                        state = prepare_page(runner, image, result, restore_layout)
                         if pending:
                             done, pending = pending, None
                             done.result()
-                        pending = writer.submit(commit, begin, snapshot(runner), src, folder, number,
+                        pending = writer.submit(commit, begin, state, src, folder, number,
                                                 source.count, actual_dpi, result, explain, image, preview)
-                        del image, result
+                        del state, image, result
                 finally:
                     if pending:
                         pending.result()
@@ -255,21 +306,18 @@ def run_document(runner, src, folder, page_spec=None, dpi=200, *, explain=False,
     return index
 
 
-def process_pdfs(files, out, device, profile, page_spec, dpi, views=1, *, mode="structure", explain=False):
+def process_pdfs(files, out, device, profile, page_spec, dpi, views=1, *, mode="text", explain=False, restore_layout=True):
+    from local_recognizer import text_runner
+    if mode != "text":
+        raise ValueError("CPU 精简版仅支持快速文字")
     for src in files:
         with closing(PageSource(src, page_spec, dpi)) as source:
             source.open()
-    if mode == "text":
-        from local_recognizer import text_runner as factory
-    elif mode == "structure":
-        from local_recognizer import layout_runner as factory
-    else:
-        raise ValueError("无效的识别模式")
     print(f"正在加载本机 {profile} · {mode}…", flush=True)
-    with closing(factory(device, profile, views)) as runner:
+    with closing(text_runner(device, profile, views)) as runner:
         print("output:", out.resolve(), flush=True)
         if len(files) > 1:
             out.mkdir(parents=True, exist_ok=False)
         for idx, src in enumerate(files, 1):
             folder = out if len(files)==1 else out / f"{idx:03d}-{src.stem[:72]}"
-            run_document(runner, src, folder, page_spec, dpi, explain=explain)
+            run_document(runner, src, folder, page_spec, dpi, explain=explain, restore_layout=restore_layout)

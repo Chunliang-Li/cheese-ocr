@@ -1,24 +1,27 @@
 #!/bin/bash
+# SPDX-License-Identifier: AGPL-3.0-only
 set -euo pipefail
 cd "$(dirname "$0")"
-exe=".build/cheese-ocr-v1.1.0-macOS-arm64.app/Contents/MacOS/CheeseOCR"
-if [[ ! -x "$exe" ]]; then bash ./build.sh; fi
-mkdir -p .build/checks
-function swift_test() {
-    local name="$1"
-    shift
-    swiftc -target arm64-apple-macos13.4 -swift-version 5 -module-cache-path .build/cache -O "$@" "Tests/$name.swift" -o ".build/checks/$name"
-    ".build/checks/$name"
-}
-swift_test DocumentTests Sources/Documents.swift
-swift_test LineTests Sources/Lines.swift
-swift_test DetectorTests Sources/Detector.swift
-swift_test LinguisticsTests Sources/Linguistics.swift
-swiftc -target arm64-apple-macos13.4 -swift-version 5 -module-cache-path .build/cache Sources/Documents.swift Tests/Fixtures.swift -o .build/checks/fixtures
-.build/checks/fixtures .build/checks/samples
-bash Tests/CLITests.sh "$exe" .build/checks/samples
-
-bash Tests/LayoutCLI.sh "$exe" .build/checks/samples
-swift_test LayoutDetrTests Sources/FullTensor.swift Sources/LayoutDetr.swift
-swift_test SlanetTests Sources/FullTensor.swift Sources/LayoutSlanet.swift
-bash Tests/FullTests.sh "$exe"
+source ./check.sh
+app="$PWD/.build/$appName.app"
+exe="$app/Contents/MacOS/CheeseOCR"
+[[ -x "$exe" ]] || fail "请先运行 bash build.sh。"
+codesign --verify --deep --strict --verbose=2 "$app"
+"$app/Contents/Helpers/cheese-cpu" --self-test
+work=$(mktemp -d "${TMPDIR:-/tmp}/CheeseTests.XXXXXXXX")
+trap 'rm -rf "$work"' EXIT
+flags=(-target arm64-apple-macos15.0 -swift-version 5 -parse-as-library -module-cache-path "$work/cache")
+for test in Document Line Linguistics; do
+    src=${test}s
+    if [[ $test == Linguistics ]]; then src=Linguistics; fi
+    swiftc "${flags[@]}" "Sources/$src.swift" "Tests/${test}Tests.swift" -o "$work/$test"
+    "$work/$test"
+done
+swiftc "${flags[@]}" Sources/Documents.swift Tests/Fixtures.swift -o "$work/fixtures"
+"$work/fixtures" "$work/samples"
+bash Tests/CLITests.sh "$exe" "$work/samples"
+"$exe" --cli --mode layout -o "$work/排版.docx" Resources/LayoutSample.png
+unzip -tq "$work/排版.docx"
+"$exe" --cli --mode layout -o "$work/排版.json" Resources/LayoutSample.png
+"$python" -IB -c 'import json,sys; p=json.load(open(sys.argv[1],encoding="utf-8"))["pages"][0]; plan=p["layout"];assert p["lines"] and "cheeseocrV1.1" in plan["modelsUsed"] and any(b["kind"]=="table" for b in plan["blocks"])' "$work/排版.json"
+echo "应用和 CLI 复测完成。请再用 GUI 核对新旧文档、导出、取消和重启。"

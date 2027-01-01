@@ -1,0 +1,86 @@
+{
+  "graphs": {
+    "det.onnx": "e6260ca39b7e0738c2f1a8701aff40da1ebedae7c978af7aeb75263652ef4ceb",
+    "cls.onnx": "ee3f047f54fc43c8fe586996fb9d5cb84f9771101b7ba4eccbfa86304c03e720",
+    "rec.onnx": "02820d5e251d5ac7de9b8767396f32b8c29f4538e25a3fca39a64c36bc46443e",
+    "ling45/han.onnx": "9b8257d08bce171413f0195b81ff56474583a93323423e13e232fddb99d60f1f",
+    "ling45/cell.onnx": "f4e8ef82088af562a1192b5b4289c07abccc744094425f45c16c94c6f6ae8416",
+    "ling45/local.onnx": "ca2fec231d64d19b53d93961272aab2acfdf84d2681ff40683bee9a4c6f0bace",
+    "ling45/boundary.onnx": "9f133a962dc7e315e043621f9dd8e837818d669701d1885d4ee7d2fe8145b24d",
+    "ling45/side.onnx": "0aed8e5a6051a23ae0d518b8fe18fca09a1e025c29f98cd74c4a5d567916f8af",
+    "ling45/shape.onnx": "49799139528c26a7437fa650048e52b445c54fbe0833115b1d935c1eb78c159a",
+    "ling45/apex.onnx": "edf7fbbecd8fe7e1e73ac38104ee0f87575b36cdbdba0d53174103c492a49cba",
+    "ling45/margin.onnx": "210c4d9e99e6b2be40d5a42901808865a0f43e0d15aad615f7535434f70e07e4",
+    "ling45/phon21.onnx": "0ba2c5e91beb9197d2a3d929f4b556671c8426ab903a803a40552cd7b861fe1b",
+    "ling45/phon36.onnx": "6be39526fd6adc8f7a70c520eb0268d6e581dc0419abfc65111795cea0117814",
+    "ling45/phon40.onnx": "1794b2c6378f5b15fe0f4ed91bdd6248c1990ccb222d81be02cbf02d3751e43b",
+    "ling45/phon44.onnx": "2d21cda2ad29d2d1d2bec136dd7b329777beafcee9807d8144deac978d1c91d4",
+    "ling45/index.onnx": "56584c8ad804370e2a29f208bd37d0dd86165ccd6566518a762c3d627d140394"
+  },
+  "runtime": {
+    "onnxruntime-1.32.0.dist-info/METADATA": "206f37f65f1b4e61890ea454b9c66f352a4ccff3f43fcce6b857d7816e68a983",
+    "onnxruntime-1.32.0.dist-info/WHEEL": "1a9f3a5de102f19bf0005d0de545de9e5cc56b984c2ab5fc88ff8293ef5cc2c2",
+    "onnxruntime-1.32.0.dist-info/top_level.txt": "ce4fdf2447a4ad39bd0cbc57d8bc067a0a2456a3fa6e5a8f845a0c22e87436ff",
+    "onnxruntime/LICENSE": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674",
+    "onnxruntime/Privacy.md": "8c26e1fc8581d9553e475250fe014e3d1e5ea4ae9f1cb084a068ff8601703dc9",
+    "onnxruntime/ThirdPartyNotices.txt": "bf8073fd6a112ac2a656bb60799652127e881689e51d37ad20df446cd5188b2d",
+    "onnxruntime/__init__.py": "0594c7fdec78001001d198f5f4ed905c7b3d7eeaf80b69373e1215ed4798f2c3",
+    "onnxruntime/capi/__init__.py": "b91a78a4cb5fa1ac81859804b2216a1420f5dd8e8b528f3615d66c417f17f0b2",
+    "onnxruntime/capi/_ld_preload.py": "962e9c6d9eb88437d49dd6ade26a6b516ce8c0b6b7450770d2ad84e7ab171701",
+    "onnxruntime/capi/_pybind_state.py": "9db5299d49dcc01bf9a60240f32ba00d82510384d37c2d206983840f98c3f920",
+    "onnxruntime/capi/build_and_package_info.py": "e9dbfb08592f7b4dcd38d978adbc7c45c015f2288cd25aeadd828b7627c6579c",
+    "onnxruntime/capi/onnxruntime_inference_collection.py": "d8238915120038b6367a9c4e90c0947316d679962dccc489a054755ba0b2456e",
+    "onnxruntime/capi/onnxruntime_providers_shared.dll": "f5d764608b85d8715bceb373517ca7fe48d214b47f3bab8937e3ce6661c86572",
+    "onnxruntime/capi/onnxruntime_pybind11_state.pyd": "645ce3a13646dc58ce7fd12cb9c9fb11f811c2169fcffeeab98cf63f0db4070b",
+    "onnxruntime/capi/onnxruntime_validation.py": "a7d02f7973eeefc07e15de303ad0528acbd6de56ae32641ff42c498abb6d7e4f",
+    "onnxruntime/capi/version_info.py": "f269b55535c5f31831e8df2f14d7b44e28a4f6a760f55be2f5fdf66cf13d92dc",
+    "flatbuffers-26.12.11.dist-info/METADATA": "584cce2444f861d05d9222b6b3fb1ab1cb9ffb729b4150fcbcbd6217b823bbaf",
+    "flatbuffers-26.12.11.dist-info/WHEEL": "98e75747d0b7c0c568bfb71263c3d8f970b3a374a6996087bc642be5cb09a1aa",
+    "flatbuffers-26.12.11.dist-info/licenses/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "flatbuffers-26.12.11.dist-info/top_level.txt": "5175562c0f32b3a1dea93cfaadf29eb28714aba967f992fc9a1642fdcab90447",
+    "flatbuffers/__init__.py": "bc966ba9938e4ca74134c6bf89329403a5891bf73f373286a455ce7b5220b62c",
+    "flatbuffers/_version.py": "c9a9903febcde60bc830d1d2ac6eec9eda773d0b64057273fcae81774d0f05d6",
+    "flatbuffers/builder.py": "14ce5dba96fe28f98fe3cf5cbb2d2f11e833dd0abe4a4c8206572efec1ad9c29",
+    "flatbuffers/compat.py": "8a1052a560c248bfaf80b4b266d72ef0b5f7648df0cfd2e1b6a22d6361906608",
+    "flatbuffers/encode.py": "d8eaf79a05910242625a0f868186ac0d4e33207a505375b4e9f9888706f3e6e3",
+    "flatbuffers/flexbuffers.py": "c85f16af82e8f1625bfa98fd34d6886312f0ce51c7c93ae833488ef1fc83c1b5",
+    "flatbuffers/number_types.py": "8a33b441c262bb19507a0a0139e774bfd9b40ddcd36475b1a5305952acec5870",
+    "flatbuffers/packer.py": "2cd5b29bc620151a878dc3de1a9618de29c21961fa5e76e440ab403ed14455ab",
+    "flatbuffers/table.py": "7226139aafc2cc0b98a5bdca0159e5ef933ce2278285f6f22a77be7451f3c305",
+    "flatbuffers/util.py": "991550d55a07a7430930db514d4195cc02f03784ff0be535e2d31b8fdf69cb60"
+  },
+  "ling45": {
+    "ling45/rules.json": "bb824e4abfe63c3dd39306ea8fca8dd6e659560118baf973674c1e10e6761ed5",
+    "ling45/alphabet.json": "5cdf997f9f84303140756ec6133dac602464d857e0740f98bcacbe108e313965"
+  },
+  "ling46": {
+    "ling46/encoder46.onnx": "a282c84dae29226715c24aeb57c7d2a677244a5477909b8c3640e1086ea6b989",
+    "ling46/encoder46.json": "ca7173a5d94db1b9745049d507fb1829a578f083c2b8f4adbe0d4ab72625959c",
+    "ling46/round2/residual.onnx": "aa423a0b09f15afb8aaee49d3ad2622a396b7feb81c0850ee35a4623f300ddcc",
+    "ling46/round2/cpu.json": "fdccab6c8ea72c5052469de05579c20a3332eee6cc7b679380a0f522602c336e",
+    "ling46/round2/model.json": "e1700d58fb32085c19b8dc4dfc842e02eecb9ff7ebeeeaa406dcb2751fea71d3",
+    "ling46/detail/detail.onnx": "4d2c317a2e00ad1b3e26b913c546773dcac8bb44ffd6accbd5a94df396a0d41c",
+    "ling46/detail/cpu.json": "fab4e20ad781ef30a0dd06b1387205a9de4607fa847fc1cd3b3434d5ab8dd199"
+  },
+  "reader46": {
+    "ling46/__init__.py": "92e4ebc837ab2f9ed3ba0ef823f0b6abbff754f0d24c7ec28eca60af177acc21",
+    "ling46/roi46.py": "6fd03997619e4cad2139b09d9cf3367ad5b0e9cd7890931519c381fc4ed1d8ed"
+  },
+  "reader49": {
+    "ling49/pool.py": "e70da6269bc0ef45848af3aeb852b1589362655118a69c5b2431e7b82c07b9a3",
+    "ling49/groups49.py": "467bfd8208d93f24177f377bbb4f6c2d0f04dfc9195ab298301c679e04eb3960",
+    "ling49/__init__.py": "47a57f5b6f2b2e683f91646c1abbf77194ddfb58846cd93eeb5b7717ceecf1bc",
+    "ling49/aspiration48.py": "c7323ee8e4b8a96c1c5e280f7a0cb753a124d292aa73713d54cb9ab299e3bfe6",
+    "ling49/ink47.py": "b1098b0bda0248f9582b6f5a8a829bd607c9bb388ba08e97146d33156bfdb036"
+  },
+  "ling49": {
+    "ling49/cpu.json": "47972222bef3f35a460523fca3fb97e9b6654dc94611aa78e1d152bd7b40817f",
+    "ling49/symbol.onnx": "7593aeb36608ea6f9f540ba0863127c2500bd07cb4ffedefc381d37e918c55d7",
+    "ling49/stair49.onnx": "c1d3aa9e5aba74e4f62fbd9f559867b5b3f68c7b053d5310d89db2939cb604d9"
+  },
+  "reader51": {
+    "ling51/__init__.py": "69c9c4becb503252f9c86065305cd5c06ad93bf00e2710b4289ba4f895ed19fd",
+    "ling51/forest54b.npz": "cc81044a0ddca9894ab9a43b426dd0bf0035e8ca68d6c8d4e519cce0c69f9ccd",
+    "ling51/speck53.npz": "082f2a0a587201d0163015b512a67cd4caded0a8da264b0e991cb95915fde6ac"
+  }
+}

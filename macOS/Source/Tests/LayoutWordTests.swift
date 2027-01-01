@@ -1,5 +1,4 @@
- // 2026-12-29 distribution edit: type both optional test dimensions explicitly for Swift 6.4. No production code changes.
-// SPDX-License-Identifier: LicenseRef-CheeseOCR-Free-Distribution-1.0
+// SPDX-License-Identifier: AGPL-3.0-only
 import Foundation
 import CoreGraphics
 import ImageIO

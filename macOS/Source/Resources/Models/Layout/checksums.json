@@ -1,8 +1,0 @@
-{
-  "PP-DocLayout-L": "95730824e39491e1a56b40560c4288ca8ca96caea77ff16ebbfa289adb8c9b7a",
-  "PP-LCNet_x1_0_table_cls": "f02bf087e924dadfb109e3b7887d7d56dc961b80e08c64cacf1030f97345b3c3",
-  "RT-DETR-L_wired_table_cell_det": "7048b77b99e1b2d5cfecdb321fe9f6c45349c8a0139861aed96c353b981da868",
-  "RT-DETR-L_wireless_table_cell_det": "335e8074ee2957d4f19f754ac4431fb2aec96429ec139643f95dad3a554b7e32",
-  "SLANeXt_wired": "5676fd64059c020f49e952cd9913d94c9caf6de1a38418707dfa30565723777a",
-  "SLANeXt_wireless": "6e3d88e30ddb43b0c1ceb39be9ff9503d1f28fb67f90a5bccb6bbf54a3e97c9d"
-}

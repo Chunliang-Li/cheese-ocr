@@ -1742,10 +1742,11 @@ dependencies = [
 
 [[package]]
 name = "cheese-ocr"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "base64 0.22.1",
  "chrono",
+ "miniz_oxide 0.8.9",
  "rfd",
  "serde",
  "serde_json",

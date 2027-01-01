@@ -1,0 +1,85 @@
+{
+  "version": "1.26.0",
+  "source": "https://files.pythonhosted.org/packages/ef/26/a417b7a1cdbbf56a389bfcd399255be23f30e5721e3e519472fe8dde9c99/onnxruntime_gpu-1.26.0-cp311-cp311-win_amd64.whl",
+  "sha256": "cc5329aad02d9745cc3ae9cdb185bfa1aad242a7bf89b8c471280002ec40f98a",
+  "bytes": 226539455,
+  "target": "CPython 3.11 Windows x64, CUDA 12.8, cuDNN 9",
+  "files": {
+    "onnxruntime/LICENSE": [
+      1094,
+      "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674"
+    ],
+    "onnxruntime/Privacy.md": [
+      2490,
+      "bfb7712b075f3f07e3ebee5dc2a296d1de32dbf71ad28663f73d1538cb6c3b08"
+    ],
+    "onnxruntime/ThirdPartyNotices.txt": [
+      331175,
+      "fb0af774b4d7cffc5b9d046f2aaeade2f37df2f80abf8033c95dfffcc77a8866"
+    ],
+    "onnxruntime/__init__.py": [
+      17731,
+      "68a550ceb214e04edd388d154ace91a89c52e084ffd3751086bcaa215c94e990"
+    ],
+    "onnxruntime/capi/__init__.py": [
+      251,
+      "b91a78a4cb5fa1ac81859804b2216a1420f5dd8e8b528f3615d66c417f17f0b2"
+    ],
+    "onnxruntime/capi/_ld_preload.py": [
+      413,
+      "962e9c6d9eb88437d49dd6ade26a6b516ce8c0b6b7450770d2ad84e7ab171701"
+    ],
+    "onnxruntime/capi/_pybind_state.py": [
+      1533,
+      "9db5299d49dcc01bf9a60240f32ba00d82510384d37c2d206983840f98c3f920"
+    ],
+    "onnxruntime/capi/build_and_package_info.py": [
+      81,
+      "5417e02741a4647efd5f7c63c24f1ba311a577cc8b14c40cd3fa9a187961453b"
+    ],
+    "onnxruntime/capi/onnxruntime.dll": [
+      16401208,
+      "c9acf06b9e68578fe147aa4e08c8ddb5a5ae93a335586880abdb7ef8dc5d8894"
+    ],
+    "onnxruntime/capi/onnxruntime_collect_build_info.py": [
+      2109,
+      "b03f19d92d794074afb8ed63eed82a24a78e44351ab70cd49b3bc2f148fd7003"
+    ],
+    "onnxruntime/capi/onnxruntime_inference_collection.py": [
+      69094,
+      "5447da37a3fc2ebb8bd15a9dde0e0e9f94d6dc6acaae0507a1ea54a585d72a74"
+    ],
+    "onnxruntime/capi/onnxruntime_providers_cuda.dll": [
+      340577592,
+      "4e3c68d9bbf2bfba982e1ab7dd56b7e6e3334f1c9ed8aae7a16cb8972627bf16"
+    ],
+    "onnxruntime/capi/onnxruntime_providers_shared.dll": [
+      21816,
+      "0e59fd4bc40772d37f9950438996dd4ac10641d843125c493f16d44bf63c4abc"
+    ],
+    "onnxruntime/capi/onnxruntime_pybind11_state.pyd": [
+      17548088,
+      "15b309a1af982e84c9c5aa839481b0d4384c7f7822e39a65852da909ffc97b9a"
+    ],
+    "onnxruntime/capi/onnxruntime_validation.py": [
+      6949,
+      "a7d02f7973eeefc07e15de303ad0528acbd6de56ae32641ff42c498abb6d7e4f"
+    ],
+    "onnxruntime/capi/version_info.py": [
+      80,
+      "4fcea0314f632ce250886b39d1930cb97766204b543bce2697d4583c14700d3a"
+    ],
+    "onnxruntime_gpu-1.26.0.dist-info/METADATA": [
+      5588,
+      "c58580ce9525f810817d8bab675213eba009bf12639285bc2b76b6ea7c3aa98f"
+    ],
+    "onnxruntime_gpu-1.26.0.dist-info/WHEEL": [
+      102,
+      "cb89fdffaebd7386502f24f9e8c1e373f2546e7c2d6997cc54cc9cc1e379e7ba"
+    ],
+    "onnxruntime_gpu-1.26.0.dist-info/top_level.txt": [
+      12,
+      "ce4fdf2447a4ad39bd0cbc57d8bc067a0a2456a3fa6e5a8f845a0c22e87436ff"
+    ]
+  }
+}

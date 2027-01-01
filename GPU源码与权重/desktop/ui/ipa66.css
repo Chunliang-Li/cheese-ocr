@@ -1,0 +1,95 @@
+/* 常用带与分类面板都参与布局，不悬浮在校对文字上。 */
+.ipa66-root {
+  container-type: inline-size;
+  min-width: 0;
+  height: 44px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding-inline: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--paper);
+  user-select: none;
+}
+.ipa66-root.ipa66-open {
+  height: 154px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 40px minmax(0, 1fr) 25px;
+  gap: 0;
+  align-items: stretch;
+}
+.ipa66-root [hidden] { display: none !important; }
+.ipa66-header, .ipa66-strip, .ipa66-tabs, .ipa66-list {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 3px;
+}
+.ipa66-header { gap: 10px; }
+.ipa66-strip, .ipa66-tabs, .ipa66-list {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+  overscroll-behavior: contain;
+}
+.ipa66-root button {
+  flex: none;
+  min-height: 32px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  font-size: 13px;
+  touch-action: manipulation;
+}
+.ipa66-root button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.ipa66-root .ipa66-toggle { padding-inline: 6px 9px; font-weight: 600; }
+.ipa66-toggle::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.ipa66-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+.ipa66-root .ipa66-tab { color: var(--sub); padding-inline: 10px; }
+.ipa66-root .ipa66-tab[aria-pressed="true"] {
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--wash);
+  box-shadow: inset 0 -2px var(--accent);
+}
+.ipa66-list {
+  min-height: 0;
+  align-content: flex-start;
+  flex-wrap: wrap;
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+  gap: 4px;
+}
+.ipa66-root .ipa66-key {
+  min-width: clamp(30px, 4cqw, 40px);
+  padding-inline: 5px;
+  background: var(--surface);
+  font: 20px/1.35 "Doulos SIL", var(--face);
+}
+.ipa66-list .ipa66-key { min-height: 36px; min-width: 36px; padding-inline: 8px; }
+.ipa66-root button:not(:disabled):hover { background: var(--wash); border-color: var(--line-strong); color: var(--ink); }
+.ipa66-root button:not(:disabled):active { background: var(--under); border-color: var(--focus); }
+.ipa66-hint, .ipa66-empty { color: var(--sub); font-size: 12px; line-height: 22px; }
+.ipa66-hint { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: right; }
+.ipa66-open .ipa66-hint { text-align: left; }
+.ipa66-empty { padding: 7px 4px; }
+@container (max-width: 810px) {
+  .ipa66-root:not(.ipa66-open) .ipa66-hint { display: none; }
+  .ipa66-header { grid-column: 1 / -1; gap: 6px; }
+  .ipa66-strip { gap: 2px; }
+  .ipa66-root .ipa66-tab { padding-inline: 7px; }
+}
+@media (max-height: 650px) {
+  .ipa66-root.ipa66-open { height: 114px; }
+}
+

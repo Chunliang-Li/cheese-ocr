@@ -16,10 +16,10 @@ else
     lib="$work/layout.so"
     "$compiler" "${args[@]}" -fPIC -shared Sources/LayoutBridge.cpp -o "$lib"
 fi
-python3 Tests/BridgeTest.py "$lib" -v
+"${PYTHON:-python3}" -IB Tests/BridgeTest.py "$lib" -v
 if [[ "$(uname -s)" == Darwin ]]; then
     "$compiler" "${args[@]}" -c Sources/LayoutBridge.cpp -o "$work/layout.o"
-    swiftc -module-cache-path .build/cache -swift-version 5 -import-objc-header Sources/LayoutBridge.h -parse-as-library \
+    swiftc -target arm64-apple-macos15.0 -module-cache-path "$work/cache" -swift-version 5 -import-objc-header Sources/LayoutBridge.h -parse-as-library \
         Sources/Layout.swift Sources/LayoutVision.swift Sources/LayoutMarkdown.swift \
         Tests/LayoutTests.swift "$work/layout.o" -lc++ -o "$work/layout-tests"
     "$work/layout-tests"

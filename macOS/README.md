@@ -1,54 +1,41 @@
-# cheese-ocr v1.1.0 · macOS arm64
+# cheese-ocr 1.2.0 · Apple 芯片 Mac 构建源码
 
-**Apple 芯片 Mac，macOS 13.4 或以上。** 本目录为 v1.1.0（构建 6）的原生 Swift 和 C++ 源码。应用包请以 [Releases](https://github.com/Chunliang-Li/cheese-ocr/releases) 已公开的版本为准。完整应用自带模型和运行库，不需另装 Python 或 Office。感谢 **Sumyez** 帮忙编译。
+**这是源码包，不是已经编译的 `.app`。** 应用与引擎 1.2.0，识别模型 **cheeseocrV1.1**。包含识别权重、轻量版面处理、Swift 与 C++ 源码、Python 后端及 13 份离线构建依赖。无需下载旧版应用、拼接旧源码或另外准备布局权重。
 
-## 软件许可
+本次为构建 8。Mac 组合程序及对应源码按 [GNU AGPL 第 3 版](Source/LICENSE) 提供。可独立授权的自研模型等材料适用[《cheese-ocr 软件免费分发许可 1.0》](Source/Resources/Licenses/CheeseOCR-Free-Distribution-1.0.txt)，不限制 AGPL 及上游授予的权利。详细范围见[分项说明](Source/Resources/Licenses/Mac-说明.md)。
 
-本次发行的 Mac 应用自有部分采用[软件免费分发许可 1.0](LICENSE)。可以免费分享和修改，也可以使用软件开展收费识别、整理与校对工作。按本许可取得的软件不得付费转卖、收费下载、设为付费会员专享，或与收费商品、服务捆绑销售。分享时请按许可保留署名、正文与变更记录。
+## 编译前先确认
 
-[授权范围与第三方说明](Source/Resources/Licenses/授权范围与第三方说明.md) · [贡献者](Source/Resources/Licenses/CONTRIBUTORS.md) · [使用说明](Source/Resources/使用说明.txt)。独立模型及第三方代码、运行库、素材的既有许可不变；本许可不撤销既往取得的任何有效授权。
+- Apple 芯片 Mac，**macOS 15.0 及以上**，原生 arm64 终端。旧版的 macOS 13.4 要求不适用于本包：随附 OpenCV 要求 15.0，ONNX Runtime 要求 14.0。Intel Mac 和通过 Rosetta 启动的终端不适用。
+- 已安装 Xcode Command Line Tools（macOS SDK 15+），运行 `xcode-select -p` 检查。若未安装，先执行 `xcode-select --install` 并完成系统提示。
+- 安装 [Python 官方 macOS 安装包](https://www.python.org/downloads/macos/)中的 **CPython 3.11 universal2**，需包含 `venv`、`ensurepip`、`pip` 和 `setuptools`（≥42）。用 3.12、3.13 或 Xcode 附带的其他版本不能套用这套 wheel。构建脚本优先识别 python.org 的 3.11，也可 `export PYTHON=/实际路径/python3.11`。
+- 以上系统工具和 Python 本体不随源码分发。准备好后，构建与测试无需联网，不改系统 Python；应用内的识别进程会独立打包。建议使用本机可写目录，预留 4 GB 空间，不要在云盘同步目录中编译。
 
-## 从源码构建
+## 从压缩包到本地应用
 
-在 Apple 芯片 Mac 上安装 Xcode 或 Command Line Tools，并使用原生终端。仅运行 `bash Source/test-frontend.sh` 时，无需模型、应用包或动态库。
-
-### 运行库和模型
-
-Git 仓库保留 ONNX Runtime 头文件、许可、文字识别、检测和方向模型，不提交预编译动态库、应用包或样例 PDF。完整构建还需要两类文件，摘要见 [Support/SHA256SUMS](Source/Support/SHA256SUMS)。
-
-**1. ONNX Runtime。** 配套源码附件 `cheese-ocr-v1.1.0-macOS-arm64-r2-source.zip` 中含构建时使用的 arm64 动态库。取得该附件后，把 ZIP 放到本目录的上一级，在本目录执行以下命令提取并核验。该库的签名会影响文件摘要，请勿直接用重签后的应用包内文件替换。
+将 `cheese-ocr-v1.2.0-macOS-arm64-source.zip` 与对应的 `.sha256` 文件放进“下载”。在终端运行以下命令，创建新的临时构建目录，不会覆盖既有成品。
 
 ```bash
-archive="../cheese-ocr-v1.1.0-macOS-arm64-r2-source.zip"
-printf '%s  %s\n' "d858c789508a3682d487e322b21d63bebb9415ca4824ad5f97b947b4ded3e5c5" "$archive" | shasum -a 256 -c - &&
-  unzip -n -j "$archive" "cheese-ocr-v1.1.0-macOS-arm64-r2-source/Source/Vendor/ORT/lib/libonnxruntime.1.23.2.dylib" -d Source/Vendor/ORT/lib &&
-  (cd Source && printf '%s\n' '7745dad2f02e2956791ca84a1fb226bc73bd88a53ecd8a2b2471da536c60a6d4  Vendor/ORT/lib/libonnxruntime.1.23.2.dylib' | shasum -a 256 -c -)
+cd "$HOME/Downloads" &&
+shasum -a 256 -c cheese-ocr-v1.2.0-macOS-arm64-source.zip.sha256 &&
+work=$(mktemp -d "$HOME/CheeseBuild.XXXXXXXX") &&
+ditto -x -k cheese-ocr-v1.2.0-macOS-arm64-source.zip "$work" &&
+cd "$work/cheese-ocr-v1.2.0-macOS-arm64/Source" &&
+bash check.sh &&
+bash build.sh &&
+open -R ".build/cheese-ocr-v1.2.0-macOS-arm64.app"
 ```
 
-如需内置普通话示例，可以从同一源码附件还原 `Source/Resources/普通话与方言.pdf`，不影响其他文件的识别。
+若已解压，直接进入解压后的 `Source` 目录，运行 `bash check.sh && bash build.sh`。构建先校验版本、源码、模型和依赖，再测试原始后端、冻结后的识别程序、C++ 版面及 Swift 界面组件。任何必要步骤失败都会停止，不会用旧应用替代。若 Finder 曾生成额外文件，请在新的本地目录中重新解压，不要绕过校验。
 
-**2. 六份版面模型。** 可选以下任一种来源，不需要重复下载：
+## 交付前检查
 
-1. 将同版 `cheese-ocr-v1.1.0-macOS-arm64.app` 或历史 `cheese-ocr-v1.0.0-macOS-arm64-preview.2.app` 放在本目录，与 `Source` 并排；
-2. 将 `CheeseOCR-v1.0.0-preview.2-macOS-arm64.zip` 或原始 `CheeseOCR-Mac-1.2.0-arm64.zip` 放在本目录的上一级，即与解压出的源码目录并排，无须解压模型包；
-3. 按[版面模型说明](Source/LAYOUT.md)准备并校验 `Source/Resources/Models/Layout/` 下的模型。
+1. 在刚才的 `Source` 目录运行 `bash test.sh`。
+2. 在访达打开生成的 `.app`，点「试读两页示例」和「试读图表样页」。核对页码、可编辑表格、插图、Word 导出与取消后重新识别。参阅[使用说明](Source/Resources/使用说明.txt)。
+3. 核对无误后运行 `bash package-release.sh`，它会在 `.build/release.*` 新目录生成应用 ZIP 和 SHA-256，并解压复验。请勿把这个源码压缩包改名作为应用包。
 
-### 测试与编译
+默认是本机 ad hoc 临时签名，并非 Developer ID 签名或 Apple 公证。系统可能阻止来源未验证的应用；请先核实来源，不要关闭系统安全检查。对外分发前应由发布者复核授权、签名状态并提供对应源码。脚本不访问账户、不上传或触发外部构建。
 
-从本说明所在目录执行：
+## 当前验证边界
 
-```bash
-bash Source/test-frontend.sh &&
-bash build-mac.sh &&
-open -R "Source/.build/cheese-ocr-v1.1.0-macOS-arm64.app"
-```
-
-验证后执行 `bash Source/package-release.sh`。脚本核对架构、构建号、许可证与签名，并在独立目录生成应用 ZIP 和校验值。默认是临时签名，不是 Developer ID 签名或 Apple 公证。
-
-## 版本与来源
-
-本版基于社区移植的 Swift、SwiftUI 与 C++ 工程。保留原有校对及导出功能、编译者加入的 SDK 探测和 Swift 6.4 Word 自测修复。前端版本取自应用的 Info.plist；引擎、文字识别模型和版面组件的版本仍为 1.0.0。
-
-本次资源发行复用 Mac 上已编译的 64 位 ARM 程序，调整应用属性、许可与本地化资源并重新做临时签名，不是一次新的 Swift 编译。命令行帮助里的旧版本字符串及未命中本地化时的旧文字属于原二进制，系统与组件检测以应用属性为准。原始测试记录不代表本次重签版本通过 Mac 真机测试。
-
-[开发说明](Source/README.md) · [模型与布局](Source/LAYOUT.md) · [依赖及许可](Source/Resources/Licenses/授权范围与第三方说明.md)
+在 Windows 上已验证组合识别器的合成单行、整页、轻量版面、双向管道与表格提示，已编译测试可移植 C++ 版面部分，并检查离线依赖的架构和摘要。此包仅供重新编译，已经打包的应用另行提供。Mac 原生构建的版本、自动测试和签名情况以对应应用的构建记录为准；自动测试不代替人工 GUI 验收，也不是 Apple 公证。参阅[开发与复验说明](Source/README.md)及[许可和变更说明](Source/Resources/Licenses/Mac-说明.md)。

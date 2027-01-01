@@ -24,7 +24,7 @@ import pdf_document as base
 
 
 BOOKS = {".pdf", ".xps", ".oxps", ".epub", ".mobi", ".fb2", ".cbz"}
-_OPTIONS = ("explain", "preview", "started", "progress", "cancelled", "paused", "areas")
+_OPTIONS = ("explain", "preview", "started", "progress", "cancelled", "paused", "areas", "restore_layout")
 
 
 @contextmanager
@@ -58,6 +58,7 @@ class _Line:
     source: str
     angle: int = -1
     visible: bool = True
+    source_index: int = -1
 
 
 def _corners(box):
@@ -127,7 +128,7 @@ def _ocr_lines(ocr, canvas, offset=(0, 0)):
         box = pdf.Rect(min(xs), min(ys), max(xs), max(ys)) & canvas
         if not box.is_empty:
             yield _Line(text, box, poly, sources[i] if i < len(sources) else "ocr",
-                        angles[i] if i < len(angles) else -1)
+                        angles[i] if i < len(angles) else -1, source_index=i)
 
 
 def _duplicate(line, others):
@@ -195,7 +196,7 @@ def _page(page, dpi, strategy, runner, options):
     actual_dpi = round(72 * scale, 2)
     if strategy == "full":
         result = runner.page(image)
-        return base.snapshot(runner), result, image, actual_dpi
+        return base.prepare_page(runner, image, result, options.get("restore_layout", False)), result, image, actual_dpi
 
     ignored = []
     for area in areas:
@@ -221,7 +222,7 @@ def _page(page, dpi, strategy, runner, options):
                     crop[b-y0:d-y0, a-x0:c-x0] = 255
             if crop.min() == 255:
                 continue
-            result = runner.page(crop)
+            result = getattr(runner, "region", runner.page)(crop)
             count += runner.rec.count
             rereads += runner.table_recognition_pipeline.cell_reads
             warnings.extend(runner.table_recognition_pipeline.warnings)
@@ -354,7 +355,7 @@ def _page_data(src, folder, n, row):
     w, h = row["width"], row["height"]
     if not all(math.isfinite(v) and v > 0 for v in (w, h)):
         raise ValueError("结果索引缺少有效的原图宽高")
-    return pdf.Rect(0, 0, w, h), data["overall_ocr_res"]
+    return pdf.Rect(0, 0, w, h), data["overall_ocr_res"], data.get("layout_v1")
 
 
 def _text_chunks(value, font, invisible):
@@ -374,7 +375,7 @@ def _text_chunks(value, font, invisible):
         yield value[start:], False
 
 
-def _write_line(sheet, line, matrix, font, invisible):
+def _write_line(sheet, line, matrix, font, invisible, supplementary=None):
     # Work in displayed (rotated) page space. TextWriter falls back to Noto for
     # missing glyphs, including Chao tone letters. A single fixed font cannot.
     poly = line.poly if len(line.poly) == 4 else _corners(line.box)
@@ -401,7 +402,10 @@ def _write_line(sheet, line, matrix, font, invisible):
         else:
             writer = pdf.TextWriter(sheet.rect)
             chunks.append((pen, value, writer))
-            _, pen = writer.append(pen, value, fontsize=size, font=font)
+            if supplementary is not None and not invisible:
+                pen = supplementary.append(writer, pen, value, font, size)
+            else:
+                _, pen = writer.append(pen, value, fontsize=size, font=font)
     advance = pen.x - basepoint.x
     if advance <= 0:
         return
@@ -458,9 +462,10 @@ def searchable(src: Path, folder: Path, dest: Path, password="", *, mode="layere
         font = pdf.Font("cjk")
         mapping = []
         has_text = False
+        supplementary = None
         for n, row in _rows(folder, len(doc)):
             page = doc[n-1]
-            canvas, ocr = _page_data(src, folder, n, row)
+            canvas, ocr, layout = _page_data(src, folder, n, row)
             lines = list(_ocr_lines(ocr, canvas))
             has_text |= bool(lines)
             if layered:
@@ -470,13 +475,29 @@ def searchable(src: Path, folder: Path, dest: Path, password="", *, mode="layere
                     continue
             sheet = layer.new_page(width=page.rect.width, height=page.rect.height)
             matrix = canvas.torect(sheet.rect)
+            if not layered and layout is not None:
+                try:
+                    from layout_restore import validate
+                    from layout_pdf import draw_layout, SupplementaryHan
+                    validate(layout, ocr, row["width"], row["height"])
+                    supplementary = supplementary or SupplementaryHan()
+                    handled = draw_layout(sheet, layout, ocr, matrix, font, supplementary)
+                    lines = [s for s in lines if s.source_index not in handled]
+                except Exception as exc:
+                    # A failed draw may have emitted a partial page. Discard it, never overprint.
+                    import warnings
+                    warnings.warn(f"第 {n} 页布局不可用（{type(exc).__name__}），改用原行框")
+                    layer.delete_page(-1)
+                    sheet = layer.new_page(width=page.rect.width, height=page.rect.height)
             for line in lines:
-                _write_line(sheet, line, matrix, font, layered)
+                _write_line(sheet, line, matrix, font, layered, supplementary if layout is not None else None)
             mapping.append((n, sheet.number))
         if not has_text:
             raise ValueError("成功页没有可导出的文字")
         if mapping:
             layer.subset_fonts()  # never subset fonts of the original PDF
+            if supplementary is not None:
+                supplementary.finish(layer)
         if layered:
             _overlay(doc, layer, mapping)
             _save_new(doc, dest, dict(encryption=pdf.PDF_ENCRYPT_KEEP))

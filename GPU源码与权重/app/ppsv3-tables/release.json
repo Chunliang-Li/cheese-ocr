@@ -1,11 +1,29 @@
 {
   "name": "cheese-ocr",
-  "version": "1.0.0",
-  "default": "cheese-ocr-V1",
-  "sha256": "af1f6f8ee84ddd08d20767b9d5e1a95d5498f2681bb516edd46d7078bfecf449",
-  "dictionary": "1aa1987a5b76e7813f0a05f6aa80d2d2187faa3f6673566f9ba90ead872afcbe",
-  "classes": 19650,
+  "version": "1.2.0",
+  "default": "cheeseocrV1.1",
+  "sha256": "6213ab3e1690df2af6cbbbbfaa543a8db4cbc2ced6c4ae59de857e2ada3188aa",
+  "dictionary": "5cdf997f9f84303140756ec6133dac602464d857e0740f98bcacbe108e313965",
+  "classes": 20901,
   "views": 1,
-  "device": "auto",
-  "training": false
+  "device": "cpu",
+  "training": false,
+  "variant": "cheeseocrV1.1-FP32-R2",
+  "base": "cheese-ocr-V1",
+  "text": "cheeseocrV1.1",
+  "table": "Ling45",
+  "review": "Ling44",
+  "optical_sha256": "ee9323654525ea732437076e65db66b710db873fb30c9b1263a29d2376492992",
+  "detail_sha256": "835fb3d482f6535ec6fc5f9a160aa21578847759be6ebe765c6961796640f145",
+  "memory_policy": "shared-auto",
+  "precision": "FP32",
+  "dynamic_width": true,
+  "derived_from": "c07344ff3400a7d199713925ed8e9de4386c659d3d6b90a2b522672082113940",
+  "optical_base": "Ling49",
+  "noise_review": "R2",
+  "bracket_guard": true,
+  "review_models": {
+    "ling51/forest54b.npz": "cc81044a0ddca9894ab9a43b426dd0bf0035e8ca68d6c8d4e519cce0c69f9ccd",
+    "ling51/speck53.npz": "082f2a0a587201d0163015b512a67cd4caded0a8da264b0e991cb95915fde6ac"
+  }
 }

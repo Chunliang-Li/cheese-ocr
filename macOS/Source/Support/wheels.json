@@ -1,0 +1,93 @@
+[
+  {
+    "name": "onnxruntime",
+    "version": "1.32.0",
+    "filename": "onnxruntime-1.32.0-cp311-cp311-macosx_14_0_arm64.whl",
+    "sha256": "366b9e53d07812cc5c92822cecf7563b76a8a0f32ba3bb8dd232a206ac3bcb6c",
+    "url": "https://files.pythonhosted.org/packages/b7/5d/50be370b540a6cb9ea173503f5418e8315dfe5757400ad7720542d348b94/onnxruntime-1.32.0-cp311-cp311-macosx_14_0_arm64.whl"
+  },
+  {
+    "name": "numpy",
+    "version": "2.3.5",
+    "filename": "numpy-2.3.5-cp311-cp311-macosx_14_0_arm64.whl",
+    "sha256": "ffe22d2b05504f786c867c8395de703937f934272eb67586817b46188b4ded6d",
+    "url": "https://files.pythonhosted.org/packages/4d/1a/e85f0eea4cf03d6a0228f5c0256b53f2df4bc794706e7df019fc622e47f1/numpy-2.3.5-cp311-cp311-macosx_14_0_arm64.whl"
+  },
+  {
+    "name": "opencv-python-headless",
+    "version": "5.1.0.95",
+    "filename": "opencv_python_headless-5.1.0.95-cp37-abi3-macosx_15_0_arm64.whl",
+    "sha256": "512f5c704eeedd0c550cf2daca42e4312f6d30bb047680f1563c661eb9ee7e82",
+    "url": "https://files.pythonhosted.org/packages/a7/76/95bb6ecdb317bf839fc653d26055df7355b9290876ffebc0a8a68f0c8740/opencv_python_headless-5.1.0.95-cp37-abi3-macosx_15_0_arm64.whl"
+  },
+  {
+    "name": "pillow",
+    "version": "13.0.0",
+    "filename": "pillow-13.0.0-cp311-cp311-macosx_11_0_arm64.whl",
+    "sha256": "37290fbef0c73e2d51d594eb78fded7dc7170d1c3ad0a890269e6fd8c8c4e061",
+    "url": "https://files.pythonhosted.org/packages/0b/d2/2c12cb4fbb5d95f38d1001ff3d95fafcb830077018cba40e56a8f932dfbc/pillow-13.0.0-cp311-cp311-macosx_11_0_arm64.whl"
+  },
+  {
+    "name": "rapidfuzz",
+    "version": "4.0.1",
+    "filename": "rapidfuzz-4.0.1-cp311-cp311-macosx_11_0_arm64.whl",
+    "sha256": "0604eb59663f62ce1268c7e7d218440dd97e0b8debf8632b35a74284052c5b39",
+    "url": "https://files.pythonhosted.org/packages/9b/19/6592b435e1d19b934c439105e44c86c4b9b9948a50f2dda4900bff351220/rapidfuzz-4.0.1-cp311-cp311-macosx_11_0_arm64.whl"
+  },
+  {
+    "name": "pyclipper",
+    "version": "1.4.0",
+    "filename": "pyclipper-1.4.0-cp311-cp311-macosx_10_9_universal2.whl",
+    "sha256": "adcb7ca33c5bdc33cd775e8b3eadad54873c802a6d909067a57348bcb96e7a2d",
+    "url": "https://files.pythonhosted.org/packages/de/e3/64cf7794319b088c288706087141e53ac259c7959728303276d18adc665d/pyclipper-1.4.0-cp311-cp311-macosx_10_9_universal2.whl"
+  },
+  {
+    "name": "pyinstaller",
+    "version": "6.22.3",
+    "filename": "pyinstaller-6.22.3-py3-none-macosx_10_13_universal2.whl",
+    "sha256": "052f4a1cd4f81092ccb7a18fe8ebc9ecf832a5917317e39fb3775af4e959b253",
+    "url": "https://files.pythonhosted.org/packages/ec/af/898f70947e27f8e65d55183c780e77112e023c0b4a6fba6255d4d563a27d/pyinstaller-6.22.3-py3-none-macosx_10_13_universal2.whl"
+  },
+  {
+    "name": "pyinstaller-hooks-contrib",
+    "version": "2026.11",
+    "filename": "pyinstaller_hooks_contrib-2026.11-py3-none-any.whl",
+    "sha256": "20709535dc4e30d19b1767097ce622f40e12c3112b88d084a1289d01f1183f1b",
+    "url": "https://files.pythonhosted.org/packages/7d/4b/999373355238e75063445b3ac917c03047a4e9ced0e9d470180553a0c250/pyinstaller_hooks_contrib-2026.11-py3-none-any.whl"
+  },
+  {
+    "name": "flatbuffers",
+    "version": "26.12.11",
+    "filename": "flatbuffers-26.12.11-py3-none-any.whl",
+    "sha256": "d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3",
+    "url": "https://files.pythonhosted.org/packages/e6/7f/bcc7654037a71c703a330be75a85a76b0b548c8d0edbfe092a662d268724/flatbuffers-26.12.11-py3-none-any.whl"
+  },
+  {
+    "name": "packaging",
+    "version": "26.4",
+    "filename": "packaging-26.4-py3-none-any.whl",
+    "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl"
+  },
+  {
+    "name": "protobuf",
+    "version": "7.37.1",
+    "filename": "protobuf-7.37.1-cp310-abi3-macosx_10_9_universal2.whl",
+    "sha256": "e68478a816f168492354ee05fea56fd114ecf3d19014a9e8bd2afb15ecb82713",
+    "url": "https://files.pythonhosted.org/packages/ec/5e/92e4f253cdc5a3c5ff1ddddef8342294480e75d7fd36cf3b0329ee21fa67/protobuf-7.37.1-cp310-abi3-macosx_10_9_universal2.whl"
+  },
+  {
+    "name": "altgraph",
+    "version": "0.17.5",
+    "filename": "altgraph-0.17.5-py2.py3-none-any.whl",
+    "sha256": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597",
+    "url": "https://files.pythonhosted.org/packages/a9/ba/000a1996d4308bc65120167c21241a3b205464a2e0b58deda26ae8ac21d1/altgraph-0.17.5-py2.py3-none-any.whl"
+  },
+  {
+    "name": "macholib",
+    "version": "1.16.4",
+    "filename": "macholib-1.16.4-py2.py3-none-any.whl",
+    "sha256": "da1a3fa8266e30f0ce7e97c6a54eefaae8edd1e5f86f3eb8b95457cae90265ea",
+    "url": "https://files.pythonhosted.org/packages/c7/d1/a9f36f8ecdf0fb7c9b1e78c8d7af12b8c8754e74851ac7b94a8305540fc7/macholib-1.16.4-py2.py3-none-any.whl"
+  }
+]

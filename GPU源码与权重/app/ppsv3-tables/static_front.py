@@ -107,14 +107,18 @@ def _boxes(prob, h, w):
     return boxes
 
 
-def _crop(image, poly):
+def crop_transform(poly):
     # Refit after rounding/clipping to the page; do not warp the int16 box directly.
     points, _ = _quad(poly.astype(np.int32))
     a, b, c, d = points
     w = int(max(np.linalg.norm(a - b), np.linalg.norm(c - d)))
     h = int(max(np.linalg.norm(a - d), np.linalg.norm(b - c)))
     dst = np.float32([[0, 0], [w, 0], [w, h], [0, h]])
-    matrix = cv2.getPerspectiveTransform(points, dst)
+    return w, h, cv2.getPerspectiveTransform(points, dst)
+
+
+def _crop(image, poly):
+    w, h, matrix = crop_transform(poly)
     crop = cv2.warpPerspective(image, matrix, (w, h), flags=cv2.INTER_CUBIC,
                                borderMode=cv2.BORDER_REPLICATE)
     if crop.shape[0] / crop.shape[1] >= 1.5:
@@ -122,7 +126,7 @@ def _crop(image, poly):
     return np.ascontiguousarray(crop)
 
 
-def _orient(crops, classify):
+def _orient(crops, classify, exact=True):
     angles = []
     for start in range(0, len(crops), 8):
         batch = crops[start:start + 8]
@@ -136,14 +140,18 @@ def _orient(crops, classify):
         angles.extend(scores.argsort(axis=1)[:, -1].tolist())  # Topk picks 1 on ties
     for i, angle in enumerate(angles):
         if angle:
-            # PaddleX rotates about (w/2, h/2), not the pixel center of cv2.flip.
+            if exact:
+                # A permutation of pixel centres: no interpolation, edge loss or black seam.
+                crops[i] = cv2.rotate(crops[i], cv2.ROTATE_180)
+                continue
+            # Retain the old PaddleX affine transform only for compatibility.
             h, w = crops[i].shape[:2]
             mat = cv2.getRotationMatrix2D((w / 2, h / 2), 180, 1.0)
             crops[i] = cv2.warpAffine(crops[i], mat, (w, h), flags=cv2.INTER_CUBIC)
     return angles
 
 
-def extract(image, detect, classify):
+def extract(image, detect, classify, exact=True):
     """Return aligned int16 quads, 0/1 orientations and contiguous BGR crops.
 
     Both callbacks take NCHW float32. No detections returns three empty lists
@@ -167,5 +175,5 @@ def extract(image, detect, classify):
         if crop.size:
             polys.append(poly)
             crops.append(crop)
-    angles = _orient(crops, classify)
+    angles = _orient(crops, classify, exact)
     return polys, angles, crops

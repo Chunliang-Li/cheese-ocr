@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-CheeseOCR-Free-Distribution-1.0
+// SPDX-License-Identifier: AGPL-3.0-only
 import SwiftUI
 import AppKit
 import UniformTypeIdentifiers
@@ -70,7 +70,7 @@ struct CheeseApplication: App {
                 Divider()
                 Button("贡献者与鸣谢…") { studio.authorPanel = .credits }
                 Button("关注作者…") { studio.authorPanel = .follow }
-                Button("查看开源许可") { NSWorkspace.shared.open(resources.appendingPathComponent("Licenses")) }
+                Button("软件许可与第三方声明") { NSWorkspace.shared.open(resources.appendingPathComponent("Licenses")) }
                 Link("查看 GitHub 项目", destination: projectHomepage)
             }
         }
@@ -133,7 +133,7 @@ struct Workspace: View {
                 ProjectStar().buttonStyle(.plain).fixedSize()
                 Divider().frame(height: 13).padding(.horizontal, 4)
                 Image(systemName:"lock.fill").font(.system(size:10))
-                Text("本机识别  ·  Cheese-ocr-V1  ·  CPU").fixedSize()
+                Text("本机识别  ·  cheeseocrV1.1  ·  CPU").fixedSize()
             }.font(.system(size:11.5)).foregroundStyle(.secondary).padding(.horizontal,16).frame(height:30)
         }
         .background(Color(nsColor:.windowBackgroundColor))
@@ -162,7 +162,7 @@ struct Workspace: View {
                 Image(nsImage:NSApplication.shared.applicationIconImage).resizable().frame(width:32,height:32)
                 VStack(alignment:.leading,spacing:1) {
                     Text("cheese-ocr").font(.system(size:16,weight:.bold))
-                    Text("语言学识读工作台 · v1.0.0").font(.system(size:11)).foregroundStyle(.secondary)
+                    Text("语言学识读工作台 · v1.2.0").font(.system(size:11)).foregroundStyle(.secondary)
                 }
             }.frame(width:192,alignment:.leading)
             Button { studio.open() } label: { Label("添加文件",systemImage:"folder.badge.plus") }.help("添加图片、PDF 或文件夹  ⌘O")
@@ -235,7 +235,7 @@ struct Workspace: View {
                 Text("识别设置").fontWeight(.semibold)
                 Picker("模式",selection:$studio.method) {
                     ForEach(Method.allCases,id:\.self) { method in Text(method.rawValue).tag(method) }
-                }.help("完整排版用 PP-DocLayout-L 分区，按表格类型识别结构和单元格，交给 Cheese 逐格重读。整页识别自动判栏，双栏文献强制分栏，按行切分适合规整的单栏扫描件。单行音标用于裁好的横排文字行。")
+                }.help("完整排版将轻量表格和段落分析与 Mac 几何校验相结合，必要时逐格重读。整页识别适合普通扫描件，双栏文献按左右栏切行，按行切分适合单栏书页。单行音标用于裁好的横排文字行。")
                 HStack(spacing:9) {
                     Text("页码")
                     TextField("全部，如 1,3-5",text: Binding(get:{ studio.current?.selection ?? "" },set:{ studio.setRange($0) }))
@@ -253,7 +253,7 @@ struct Workspace: View {
                     #if CHEESE_VISION
                     if #available(macOS 26.0, *) {
                         Toggle("尝试系统版面增强", isOn: $studio.useVision)
-                            .help("使用 Vision 提供额外版面信息。失败时仍按本地算法处理，文字始终由 Cheese 识别。")
+                            .help("使用 Vision 提供额外版面信息。失败时仍按本地算法处理，文字始终由 cheeseocrV1.1 识别。")
                     }
                     #endif
                 }

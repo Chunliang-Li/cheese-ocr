@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-CheeseOCR-Free-Distribution-1.0
+// SPDX-License-Identifier: AGPL-3.0-only
 import Foundation
 import CoreGraphics
 
@@ -39,7 +39,7 @@ struct ModelRegion: Codable {
 struct ModelTable: Codable {
     let group: Int
     let wired: Bool
-    let classificationScore: Float
+    let classificationScore: Float?
     let detectedCells: Int
     var structureScore: Float?
     var rows, cols, predictedCells: Int?

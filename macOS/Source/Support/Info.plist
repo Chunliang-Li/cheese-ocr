@@ -5,15 +5,15 @@
 	<key>CFBundleName</key>
 	<string>cheese-ocr</string>
 	<key>CFBundleDisplayName</key>
-	<string>cheese-ocr v1.1.0</string>
+	<string>cheese-ocr v1.2.0</string>
 	<key>CFBundleExecutable</key>
 	<string>CheeseOCR</string>
 	<key>CFBundleIdentifier</key>
 	<string>org.cheeseocr.mac.community.full</string>
 	<key>CFBundleVersion</key>
-	<string>6</string>
+	<string>8</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.1.0</string>
+	<string>1.2.0</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon.icns</string>
 	<key>CFBundleDevelopmentRegion</key>
@@ -26,13 +26,13 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>LSMinimumSystemVersion</key>
-	<string>13.4</string>
+	<string>15.0</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSScreenCaptureUsageDescription</key>
 	<string>仅在你点击截图识别时读取框选区域，用于本机文字识别。</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>cheese-ocr · Chunliang-Li · Mac 版软件免费分发许可 1.0，第三方组件另计</string>
+	<string>Chunliang-Li/cheese-ocr · 基于社区移植 · Mac 组合程序 AGPL-3.0-only · 独立模型许可见帮助</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>

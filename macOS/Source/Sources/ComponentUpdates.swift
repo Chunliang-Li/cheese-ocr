@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-CheeseOCR-Free-Distribution-1.0
+// SPDX-License-Identifier: AGPL-3.0-only
 import Foundation
 import SwiftUI
 
@@ -254,7 +254,7 @@ private let updatePrivacy = "检测时只从 GitHub 读取公开清单。GitHub 
             HStack {
                 Text("组件更新").font(.title2.bold())
                 Spacer()
-                Text("macOS arm64（CPU）· 前端预览 2").foregroundStyle(.secondary)
+                Text("macOS arm64（CPU）· v1.2.0").foregroundStyle(.secondary)
             }
             HStack(spacing: 8) {
                 if updates.checking && !reduceMotion { ProgressView().controlSize(.small).accessibilityHidden(true) }
@@ -278,7 +278,7 @@ private let updatePrivacy = "检测时只从 GitHub 读取公开清单。GitHub 
                     GridRow {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(component.title).fontWeight(.medium)
-                            if component == .model { Text("Cheese-ocr-V1").font(.callout).foregroundStyle(.secondary) }
+                            if component == .model { Text("cheeseocrV1.1").font(.callout).foregroundStyle(.secondary) }
                         }.frame(minHeight: 36)
                         Text(updates.installed[component]?.text ?? "—").monospacedDigit()
                             .accessibilityLabel("本机版本：" + (updates.installed[component]?.text ?? "未知"))
@@ -290,7 +290,7 @@ private let updatePrivacy = "检测时只从 GitHub 读取公开清单。GitHub 
             }
             Divider()
             if updates.baseline {
-                Text("未附独立版本表，除界面外按 v1.0.0 整包基线比较。").font(.callout).foregroundStyle(.secondary)
+                Text("未附独立版本表，引擎和模型按 1.0.0 基线比较。").font(.callout).foregroundStyle(.secondary)
             }
             Text(updatePrivacy).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 12) {

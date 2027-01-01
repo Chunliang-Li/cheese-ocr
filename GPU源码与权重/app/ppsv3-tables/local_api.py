@@ -135,8 +135,11 @@ def _upload(data, pdf=False):
 
 def _options(data):
     mode = data.get("mode", "text")
-    if mode not in ("text", "structure"):
-        raise ApiError(400, "mode 仅支持 text 或 structure")
+    if mode != "text":
+        raise ApiError(400, "CPU 精简版的 mode 仅支持 text")
+    restore = data.get("restore_layout", True)
+    if not isinstance(restore, bool):
+        raise ApiError(400, "restore_layout 必须是布尔值")
     pages = data.get("pages")
     if pages is not None:
         if not isinstance(pages, str) or not 0 < len(pages) <= 1024:
@@ -149,7 +152,7 @@ def _options(data):
             count += int(section[2] or section[1]) - int(section[1]) + 1
         if count > MAX_PAGES:
             raise ApiError(413, f"单任务最多 {MAX_PAGES} 页")
-    return dict(mode=mode, pages=pages, strategy="scan", dpi=200, device="auto")
+    return dict(mode=mode, pages=pages, strategy="scan", dpi=200, device="auto", restore_layout=restore)
 
 
 def _artifact(folder, name, limit):
@@ -411,7 +414,7 @@ class _Handler(BaseHTTPRequestHandler):
         if self.command == "GET":
             if route in ("/api/ocr/get_options", "/api/doc/get_options"):
                 doc = route.startswith("/api/doc/")
-                options = {"mode": ["text", "structure"], "strategy": "scan", "dpi": 200,
+                options = {"mode": ["text"], "restore_layout": True, "strategy": "scan", "dpi": 200,
                            "device": "auto", "max_bytes": MAX_UPLOAD, "formats": ["PDF"] if doc else list(IMAGES)}
                 if doc:
                     options.update(download=list(DOWNLOADS), max_pages=MAX_PAGES, retention_seconds=RETENTION)
@@ -426,7 +429,7 @@ class _Handler(BaseHTTPRequestHandler):
         if route.startswith("/api/doc/"):
             op = route[len("/api/doc/"):]
             if op == "upload":
-                _fields(data, "base64", "mode", "pages")
+                _fields(data, "base64", "mode", "pages", "restore_layout")
                 return {"code": 100, "data": jobs.submit(data, pdf=True).key}
             if op in ("result", "download", "clear", "cancel"):
                 if op == "download":
@@ -440,7 +443,7 @@ class _Handler(BaseHTTPRequestHandler):
             try:
                 if route != "/api/ocr":
                     return self._codes(data, route.endswith("/generate"))
-                _fields(data, "base64", "mode")
+                _fields(data, "base64", "mode", "restore_layout")
                 job = jobs.submit(data, pdf=False)
                 if not job.ready.wait(IMAGE_TIMEOUT):
                     job.stop.set()

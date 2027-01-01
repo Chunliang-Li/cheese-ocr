@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>cheese-ocr · 使用教程</title>
+  <link rel="stylesheet" href="manual/book.css">
+  <script defer src="manual/scan.js"></script>
+  <script defer src="manual/proof.js"></script>
+  <script defer src="manual/extras.js"></script>
+  <script defer src="manual/book.js"></script>
+</head>
+<body>
+<div id="handbook">
+  <header class="bar">
+    <button id="contents" aria-expanded="false" aria-controls="rail" title="展开或收起目录" aria-label="目录" data-symbol="list"></button>
+    <button id="cover" title="回到教程首页">
+      <svg viewBox="0 0 32 28" aria-hidden="true"><path fill="#ffbf05" d="M4 4q6-2 12 2t12-2v18q-6-2-12 2-6-4-12-2z"/><path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" d="M16 24Q10 19 2 21V3Q10 1 16 6Q22 1 30 3V21Q22 19 16 24V6"/><path stroke="#523500" stroke-width="1.5" d="M6 9h6m-6 4h5m8-3 2 2 5-5"/></svg>
+      使用教程
+    </button>
+    <div class="search" role="search">
+      <label data-symbol="search" for="query" aria-label="搜索教程"></label>
+      <input id="query" type="text" inputmode="search" placeholder="搜索操作、问题或快捷键" spellcheck="false" autocomplete="off" maxlength="120" aria-label="搜索操作、问题或快捷键" aria-keyshortcuts="Control+k" aria-controls="reading">
+      <kbd>Ctrl K</kbd>
+      <button id="clear-query" aria-label="清除搜索" title="清除搜索" data-symbol="close" hidden></button>
+    </div>
+    <button id="exit" title="关闭教程，回到工作台 (Esc)" aria-label="关闭教程" data-symbol="close" hidden>关闭</button>
+  </header>
+  <div class="spread">
+    <nav id="rail" aria-label="教程目录">
+      <button id="home" data-symbol="home">教程首页</button>
+      <div class="directory">分类目录<button id="expand">全部展开</button></div>
+      <div id="groups"></div>
+    </nav>
+    <main id="reading" tabindex="-1" aria-label="教程正文"></main>
+    <p id="status" role="status" class="visually-hidden"></p>
+  </div>
+  <dialog id="enlarge" aria-label="操作图放大查看">
+    <div class="picture-bar"><b></b><button id="scale-image" data-symbol="zoom">放大细看</button><button id="close-image" autofocus data-symbol="close" aria-label="关闭大图">关闭</button></div>
+    <div class="pan" tabindex="0"><img alt=""></div>
+    <div class="legend"></div>
+  </dialog>
+  <template id="lead-art">
+    <svg viewBox="0 0 220 132" aria-hidden="true" fill="none" stroke="#233140" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M48 22h100v108H48z" fill="#ffd450" transform="rotate(-10 100 74)"/>
+      <path d="M63 16h98v116H63z" fill="#fff"/><path d="M76 31h38m-38 7h65" stroke-width="2.5"/>
+      <path d="M76 49h72v63H76zM76 70h72m-72 21h72M99 49v63" stroke="#a0a9af" stroke-width="1.3"/>
+      <path d="M82 59h10m-10 21h10m-10 21h10m14 0h26"/>
+      <path d="m155 93 26 25c5 4 12-3 8-8l-26-25" fill="#ffbf05" stroke-width="2.4"/>
+      <circle cx="137" cy="66" r="34" fill="#ffdc71" stroke-width="2.2"/><circle cx="137" cy="66" r="28" fill="#fff"/>
+      <path d="M107 67a30 30 0 0 0 30 29" stroke-width="1.3"/>
+      <text x="137" y="72" text-anchor="middle" stroke="none" fill="#233140" font-family="Georgia, serif" font-size="39">ŋ</text>
+      <path d="M191 49h8m-4-4v8M24 82h8m-4-4v8m5-64 4 4m145 6 6-7m-13 0 2-8"/>
+    </svg>
+  </template>
+</div>
+</body>
+</html>

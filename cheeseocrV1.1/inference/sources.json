@@ -1,0 +1,1817 @@
+{
+  "model": "cheeseocrV1.1",
+  "graphs": [
+    {
+      "graph": "app/ppsv3-tables/static_cpu/cls.onnx",
+      "graph_sha256": "ee3f047f54fc43c8fe586996fb9d5cb84f9771101b7ba4eccbfa86304c03e720",
+      "initializers": 152,
+      "inputs": [
+        {
+          "name": "v147",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            3,
+            80,
+            160
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "v400",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            2
+          ]
+        }
+      ],
+      "purpose": "行方向分类",
+      "source_kind": "upstream_inference",
+      "upstream": "PP-LCNet_x1_0_textline_ori",
+      "upstream_pdiparams_sha256": "0de2bcf996cf553e2b848dd7b1769dafffc6917b1ccdf55c1d8efe7909fbf743",
+      "source_url": "https://huggingface.co/PaddlePaddle/PP-LCNet_x1_0_textline_ori"
+    },
+    {
+      "graph": "app/ppsv3-tables/static_cpu/det.onnx",
+      "graph_sha256": "e6260ca39b7e0738c2f1a8701aff40da1ebedae7c978af7aeb75263652ef4ceb",
+      "initializers": 250,
+      "inputs": [
+        {
+          "name": "v163",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            3,
+            null,
+            null
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "v602",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            1,
+            null,
+            null
+          ]
+        }
+      ],
+      "purpose": "文字行检测",
+      "source_kind": "upstream_inference",
+      "upstream": "PP-OCRv6_small_det",
+      "upstream_pdiparams_sha256": "5043d4ccc8d63402ccea8feefcee4db57077431a873e78d2191836a178a492da",
+      "source_url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det"
+    },
+    {
+      "graph": "app/ppsv3-tables/static_cpu/ling45/apex.onnx",
+      "graph_sha256": "edf7fbbecd8fe7e1e73ac38104ee0f87575b36cdbdba0d53174103c492a49cba",
+      "initializers": 39,
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            1,
+            48,
+            48
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            7
+          ]
+        }
+      ],
+      "record": {
+        "path": "output/ling24/frozen.json",
+        "sha256": "0c1e25e4ed7aeb996c515f0d561b4c0026e441f4c70d4d829f8eb472d35d862d",
+        "group": "assets",
+        "key": "apex.pdparams"
+      },
+      "purpose": "上部附标复核",
+      "source_kind": "checkpoint_missing",
+      "source": "output/ling24/apex.pdparams",
+      "source_sha256": "44a3bbac03a967dad8b9d1a46ae6242d72ce3b0e268f3e4e9ea6a60cb278efed",
+      "metadata_field": "weights_sha256",
+      "source_references": [
+        {
+          "path": "ppsv3-tables/ling24/train24.py",
+          "sha256": "b7450bc02edbf1d011af9b01894a0fa940bb923b494c35cb5f9f73ba92c60cb1",
+          "evidence": "file_reference"
+        }
+      ]
+    },
+    {
+      "graph": "app/ppsv3-tables/static_cpu/ling45/boundary.onnx",
+      "graph_sha256": "9f133a962dc7e315e043621f9dd8e837818d669701d1885d4ee7d2fe8145b24d",
+      "initializers": 36,
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            1,
+            48,
+            64
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            2
+          ]
+        }
+      ],
+      "record": {
+        "path": "output/ling22/frozen.json",
+        "sha256": "e0388a2cf70181df566490f982e0c547827aa86cfb996154eb51a0196f820a5c",
+        "group": "assets",
+        "key": "boundary.pdparams"
+      },
+      "purpose": "边界复核",
+      "source_kind": "checkpoint_missing",
+      "source": "output/ling22/boundary.pdparams",
+      "source_sha256": "8e604d9b6187a4a6cb2a1c90d0af13efd8b385ea7d7fbc437bf321291314227f",
+      "metadata_field": "weights_sha256",
+      "source_references": [
+        {
+          "path": "ppsv3-tables/ling22/train22.py",
+          "sha256": "d1ad59a0ce727d1843dd3ebd6406e331e4616f3fc162c121cbf615a9fca70f85",
+          "evidence": "file_reference"
+        }
+      ]
+    },
+    {
+      "graph": "app/ppsv3-tables/static_cpu/ling45/cell.onnx",
+      "graph_sha256": "f4e8ef82088af562a1192b5b4289c07abccc744094425f45c16c94c6f6ae8416",
+      "initializers": 46,
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            1,
+            32,
+            32
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            5
+          ]
+        }
+      ],
+      "purpose": "单元格识别",
+      "source_kind": "training_checkpoint",
+      "source": "output/ling45/cell.pdparams",
+      "source_sha256": "2ea2ad56a7b6a0db1e3fefc09a96d6ab1f1ba905bd601cdc2481c9a4204a3c43",
+      "metadata_field": "weights_sha256",
+      "checkpoint_buffers": 42,
+      "identical_raw_buffers": 42,
+      "source_references": [
+        {
+          "path": "ppsv3-tables/ling45/cells45.py",
+          "sha256": "57f2e85afba8ad7eb53a6b79ec45a0c5c63d80065e168d89c009ac4627ae44a4",
+          "evidence": "file_reference"
+        }
+      ]
+    },
+    {
+      "graph": "app/ppsv3-tables/static_cpu/ling45/han.onnx",
+      "graph_sha256": "9b8257d08bce171413f0195b81ff56474583a93323423e13e232fddb99d60f1f",
+      "initializers": 43,
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            1,
+            32,
+            32
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            192
+          ]
+        }
+      ],
+      "record": {
+        "path": "output/ling21/frozen.json",
+        "sha256": "e0c4663769177581ccf847b998f9178c17bb0fb235fa02f0890364940cedea1e",
+        "group": "assets",
+        "key": "weights/han.pdparams"
+      },
+      "purpose": "汉字特征编码",
+      "source_kind": "checkpoint_missing",
+      "source": "output/ling21/weights/han.pdparams",
+      "source_sha256": "2b1b8b4fbe96e86521c13d0d14ad15eda575b3300bed5b12162834d6e830dce1",
+      "metadata_field": "weights_sha256",
+      "source_references": [
+        {
+          "path": "ppsv3-tables/ling21/han21.py",
+          "sha256": "83d4dd15488d51ae597e3102cbb2fecb091f68a5c2c527be6d58af29eb1628a8",
+          "evidence": "file_and_record"
+        }
+      ]
+    },
+    {
+      "graph": "app/ppsv3-tables/static_cpu/ling45/index.onnx",
+      "graph_sha256": "56584c8ad804370e2a29f208bd37d0dd86165ccd6566518a762c3d627d140394",
+      "initializers": 3,
+      "inputs": [
+        {
+          "name": "query",
+          "dtype": "tensor(float)",
+          "shape": [
+            "batch",
+            192
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "values",
+          "dtype": "tensor(float)",
+          "shape": [
+            "batch",
+            12
+          ]
+        },
+        {
+          "name": "matches",
+          "dtype": "tensor(int64)",
+          "shape": [
+            "batch",
+            12
+          ]
+        }
+      ],
+      "record": {
+        "path": "output/ling21/frozen.json",
+        "sha256": "e0c4663769177581ccf847b998f9178c17bb0fb235fa02f0890364940cedea1e",
+        "group": "assets",
+        "key": "weights/templates.npz"
+      },
+      "purpose": "汉字检索索引",
+      "source_kind": "embedding_bank",
+      "source": "output/ling21/weights/templates.npz",
+      "source_sha256": "5e8a20e87887eb4a5dc79b1f62d1451e54bace2a37f7daff235d5b9492188afc",
+      "metadata_field": "source_sha256",
+      "arrays": {
+        "bank": {
+          "shape": [
+            118089,
+            192
+          ],
+          "dtype": "float32"
+        },
+        "labels": {
+          "shape": [
+            118089
+          ],
+          "dtype": "int32"
+        }
+      },
+      "relation": "bank.T / labels.astype(int64) / TopK=12",
+      "source_references": [
+        {
+          "path": "ppsv3-tables/ling21/freeze21.py",
+          "sha256": "7bbd2e497870ed1d06538adee062a080b2566688ed1d83b3533018612ab6142e",
+          "evidence": "file_reference"
+        },
+        {
+          "path": "ppsv3-tables/ling21/han21.py",
+          "sha256": "83d4dd15488d51ae597e3102cbb2fecb091f68a5c2c527be6d58af29eb1628a8",
+          "evidence": "file_and_record"
+        }
+      ]
+    },
+    {
+      "graph": "app/ppsv3-tables/static_cpu/ling45/local.onnx",
+      "graph_sha256": "ca2fec231d64d19b53d93961272aab2acfdf84d2681ff40683bee9a4c6f0bace",
+      "initializers": 26,
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            1,
+            28,
+            32
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            46
+          ]
+        }
+      ],
+      "record": {
+        "path": "output/ling21/frozen.json",
+        "sha256": "e0c4663769177581ccf847b998f9178c17bb0fb235fa02f0890364940cedea1e",
+        "group": "assets",
+        "key": "weights/local/best1.pdparams"
+      },
+      "purpose": "局部调号分类",
+      "source_kind": "checkpoint_missing",
+      "source": "output/ling21/weights/local/best1.pdparams",
+      "source_sha256": "86912768724f3ba5351915314639dd961cae7aa5636ed9d5a3bf97fb92102a40",
+      "metadata_field": "weights_sha256",
+      "source_references": [
+        {
+          "path": "ppsv3-tables/ling21/local21.py",
+          "sha256": "edc4c973a14365ef5af10b79e092a3a5fab354dda73886555601cadf2f6ecc77",
+          "evidence": "file_and_record"
+        }
+      ]
+    },
+    {
+      "graph": "app/ppsv3-tables/static_cpu/ling45/margin.onnx",
+      "graph_sha256": "210c4d9e99e6b2be40d5a42901808865a0f43e0d15aad615f7535434f70e07e4",
+      "initializers": 34,
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            1,
+            48,
+            80
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            9
+          ]
+        }
+      ],
+      "record": {
+        "path": "output/ling25/frozen.json",
+        "sha256": "e15a46d990bba7de391ad3770e1c70b9e7158e41cb5f807d6dcc1f7d77347cc6",
+        "group": "assets",
+        "key": "margin.pdparams"
+      },
+      "purpose": "边缘附标复核",
+      "source_kind": "checkpoint_missing",
+      "source": "output/ling25/margin.pdparams",
+      "source_sha256": "54ba3f772c83cdf2d4fbb6da2f1873b16e1f48665c48408691014441649f57ba",
+      "metadata_field": "weights_sha256",
+      "source_references": [
+        {
+          "path": "ppsv3-tables/ling25/train25.py",
+          "sha256": "eef20db75f381defe65b8fc82a9323938d983e1dd8573d0bed5ab14df13e8731",
+          "evidence": "file_reference"
+        }
+      ]
+    },
+    {
+      "graph": "app/ppsv3-tables/static_cpu/ling45/phon21.onnx",
+      "graph_sha256": "0ba2c5e91beb9197d2a3d929f4b556671c8426ab903a803a40552cd7b861fe1b",
+      "initializers": 50,
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            1,
+            48,
+            "W"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            "T",
+            249
+          ]
+        }
+      ],
+      "record": {
+        "path": "output/ling21/frozen.json",
+        "sha256": "e0c4663769177581ccf847b998f9178c17bb0fb235fa02f0890364940cedea1e",
+        "group": "assets",
+        "key": "weights/phon.pdparams"
+      },
+      "epoch": 14,
+      "purpose": "基础音标分支",
+      "source_kind": "checkpoint_missing",
+      "source": "output/ling21/weights/phon.pdparams",
+      "source_sha256": "0b413215491c496271f2675b8e8cfa24689bb836e8a5d3c6565c9f3ff3e55e01",
+      "metadata_field": "weights_sha256",
+      "source_references": [
+        {
+          "path": "ppsv3-tables/ling21/phon21.py",
+          "sha256": "18f72b0c807292243408e364e70bde2e9af8ce53b9bdc30978cf8384a56caa04",
+          "evidence": "file_and_record"
+        }
+      ]
+    },
+    {
+      "graph": "app/ppsv3-tables/static_cpu/ling45/phon36.onnx",
+      "graph_sha256": "6be39526fd6adc8f7a70c520eb0268d6e581dc0419abfc65111795cea0117814",
+      "initializers": 50,
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            1,
+            48,
+            "W"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            "T",
+            249
+          ]
+        }
+      ],
+      "record": {
+        "path": "output/ling36/frozen.json",
+        "sha256": "aa0113bd5347fa0c7921e97e9f5fd4e6f4418920df743b2082b0e4670cdce4d1",
+        "group": "files",
+        "key": "phon.pdparams"
+      },
+      "epoch": 4,
+      "purpose": "音标分支 A",
+      "source_kind": "checkpoint_missing",
+      "source": "output/ling36/phon.pdparams",
+      "source_sha256": "d3a152b6fe3f842efffd81070628be214b9725bc5eab807bd1dee9c020ba3105",
+      "metadata_field": "weights_sha256",
+      "source_references": [
+        {
+          "path": "ppsv3-tables/ling34/fit36.py",
+          "sha256": "10ebf3c55dac33c34ec48be6cf27ea344a2471a68e66d27f29c79f805258f6a5",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling34/fit34.py",
+          "sha256": "eed8bb8e0eef9d2eec86e8343b97b672f572300d09b73fa7e2e263bde02dde8a",
+          "evidence": "record_only"
+        }
+      ]
+    },
+    {
+      "graph": "app/ppsv3-tables/static_cpu/ling45/phon40.onnx",
+      "graph_sha256": "1794b2c6378f5b15fe0f4ed91bdd6248c1990ccb222d81be02cbf02d3751e43b",
+      "initializers": 50,
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            1,
+            48,
+            "W"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            "T",
+            249
+          ]
+        }
+      ],
+      "record": {
+        "path": "output/ling40/frozen.json",
+        "sha256": "be8324158c39eb06358502829f6fae512bb14aa5d7997f5dec5f871e78ef74f9",
+        "group": "files",
+        "key": "phon.pdparams"
+      },
+      "epoch": 7,
+      "purpose": "音标分支 B",
+      "source_kind": "checkpoint_missing",
+      "source": "output/ling40/phon.pdparams",
+      "source_sha256": "074502a256ded6b57caf4df998b694947da07bfad606671cc23e6e9db0439f15",
+      "metadata_field": "weights_sha256",
+      "source_references": [
+        {
+          "path": "ppsv3-tables/ling37/train40.py",
+          "sha256": "352e345633c3f11353dba57fa0e4dd4fbaa5c7469e1bf585379f6b7fb3ab36db",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling37/fit37.py",
+          "sha256": "7c14934894e5ebd7128110ec82592599253dafb9443c5a610668b76a8d35cb24",
+          "evidence": "record_only"
+        }
+      ]
+    },
+    {
+      "graph": "app/ppsv3-tables/static_cpu/ling45/phon44.onnx",
+      "graph_sha256": "2d21cda2ad29d2d1d2bec136dd7b329777beafcee9807d8144deac978d1c91d4",
+      "initializers": 50,
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            1,
+            48,
+            "W"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            "T",
+            249
+          ]
+        }
+      ],
+      "record": {
+        "path": "output/ling44/frozen.json",
+        "sha256": "1b799216a5c51293f1905a47bcc6548aa5abf899bd3df17cef7183ffa1ac8117",
+        "group": "files",
+        "key": "phon.pdparams"
+      },
+      "epoch": 5,
+      "purpose": "音标分支 C",
+      "source_kind": "training_checkpoint",
+      "source": "output/ling44/phon.pdparams",
+      "source_sha256": "c8c4ea0f05d82d21fd4d40922af5a6be3f4ded96020425acc04f2d474bfa3ec8",
+      "metadata_field": "weights_sha256",
+      "checkpoint_buffers": 47,
+      "identical_raw_buffers": 47,
+      "source_references": [
+        {
+          "path": "ppsv3-tables/ling41/train44.py",
+          "sha256": "470173cc8c7361ddbc68b0265e8b2fb2c7cce94422ef2c5539946fb02176bf4e",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling41/fit41.py",
+          "sha256": "1d0342c69cb3a67ec066a3267d125962dcadd4c30fe28e7c2a695a2c7faf55ba",
+          "evidence": "file_and_record"
+        }
+      ]
+    },
+    {
+      "graph": "app/ppsv3-tables/static_cpu/ling45/shape.onnx",
+      "graph_sha256": "49799139528c26a7437fa650048e52b445c54fbe0833115b1d935c1eb78c159a",
+      "initializers": 34,
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            1,
+            48,
+            48
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            6
+          ]
+        }
+      ],
+      "record": {
+        "path": "output/ling23/frozen.json",
+        "sha256": "ad8c77c2e5fadf074ff301e3a6770591b80d72551cbe879a2936cd6ba54451f9",
+        "group": "assets",
+        "key": "shape.pdparams"
+      },
+      "purpose": "近形复核",
+      "source_kind": "checkpoint_missing",
+      "source": "output/ling23/shape.pdparams",
+      "source_sha256": "9296ddf6f99510775bab5a8f602ddb5ac01c8bfffa6fca3b7da868d64f09b888",
+      "metadata_field": "weights_sha256",
+      "source_references": [
+        {
+          "path": "ppsv3-tables/ling22/train23.py",
+          "sha256": "86b4fe3fa79b1d858bd91f236b3472d00d53dfb6e4cac4406b687736debf153a",
+          "evidence": "file_reference"
+        }
+      ]
+    },
+    {
+      "graph": "app/ppsv3-tables/static_cpu/ling45/side.onnx",
+      "graph_sha256": "0aed8e5a6051a23ae0d518b8fe18fca09a1e025c29f98cd74c4a5d567916f8af",
+      "initializers": 33,
+      "inputs": [
+        {
+          "name": "x",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            2,
+            36,
+            60
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "y",
+          "dtype": "tensor(float)",
+          "shape": [
+            "N",
+            2
+          ]
+        }
+      ],
+      "record": {
+        "path": "output/ling22b/frozen.json",
+        "sha256": "8bba71d70c8ecc61de5af340e05cbb277611024f9fab56a5812d2e2d0b2fcb4b",
+        "group": "assets",
+        "key": "side.pdparams"
+      },
+      "purpose": "侧位复核",
+      "source_kind": "checkpoint_missing",
+      "source": "output/ling22b/side.pdparams",
+      "source_sha256": "3d96ca99279c3d821a5c9b215c53c5f4cea66b82ffe7c9f518d08983ecd45a9f",
+      "metadata_field": "weights_sha256",
+      "source_references": [
+        {
+          "path": "ppsv3-tables/ling22/train22b.py",
+          "sha256": "2135779b89d2d3617a30d42d9e82f410ffa009a6709887ac25766abd9a4de6c7",
+          "evidence": "file_reference"
+        }
+      ]
+    },
+    {
+      "graph": "app/ppsv3-tables/static_cpu/ling46/detail/detail.onnx",
+      "graph_sha256": "4d2c317a2e00ad1b3e26b913c546773dcac8bb44ffd6accbd5a94df396a0d41c",
+      "initializers": 33,
+      "inputs": [
+        {
+          "name": "img",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            2,
+            32,
+            32
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "feat22",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            44
+          ]
+        }
+      ],
+      "purpose": "细节分类",
+      "source_kind": "training_checkpoint",
+      "source": "output/ling46/detail/detail.pdparams",
+      "source_sha256": "835fb3d482f6535ec6fc5f9a160aa21578847759be6ebe765c6961796640f145",
+      "metadata_field": "source_sha256",
+      "checkpoint_buffers": 32,
+      "identical_raw_buffers": 32,
+      "source_references": [
+        {
+          "path": "ppsv3-tables/ling46/detail46.py",
+          "sha256": "0c0def5aff77fc0a8e5ff136abf69e3b4e412916eec8c83a05d149962f4fffe9",
+          "evidence": "file_reference"
+        },
+        {
+          "path": "ppsv3-tables/ling46/detail_cpu46.py",
+          "sha256": "3867643fe805cc39691faf873a8daa48496ead524601de036d3bcaabc2bf666f",
+          "evidence": "file_reference"
+        }
+      ]
+    },
+    {
+      "graph": "app/ppsv3-tables/static_cpu/ling46/encoder46.onnx",
+      "graph_sha256": "a282c84dae29226715c24aeb57c7d2a677244a5477909b8c3640e1086ea6b989",
+      "initializers": 426,
+      "inputs": [
+        {
+          "name": "v337",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            3,
+            48,
+            null
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ling20.Div323",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            null,
+            120
+          ]
+        },
+        {
+          "name": "small46",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            null,
+            55
+          ]
+        },
+        {
+          "name": "other_id",
+          "dtype": "tensor(int64)",
+          "shape": [
+            null,
+            null
+          ]
+        },
+        {
+          "name": "other_prob",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            null
+          ]
+        }
+      ],
+      "epoch": 4,
+      "purpose": "基座与纠错特征提取",
+      "source_kind": "training_checkpoint",
+      "source": "app/ppsv3-tables/models/cheese-ocr-V1/cheese-ocr-V1.pdparams",
+      "source_sha256": "af1f6f8ee84ddd08d20767b9d5e1a95d5498f2681bb516edd46d7078bfecf449",
+      "metadata_field": "weights_sha256",
+      "checkpoint_buffers": 342,
+      "identical_raw_buffers": 342,
+      "source_references": [
+        {
+          "path": "ppsv3-tables/ling20/v2/contract.py",
+          "sha256": "d2e38a3c306ccb8d88ce932040a260a7aa4e967463bdb3e42519592f741981ef",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/prepare_v2.py",
+          "sha256": "55db58586709a2f7c92d0077cde571bbc77b1cbcc018ded8f371f430a676031d",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/bench.py",
+          "sha256": "2696af5cd292571a980f5a7f04172d09ac4eb3dd94581acbedd694d6b39c12a1",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/fit.py",
+          "sha256": "af543bfb70b562476009863160c3dbb6b6958f5ef3dd0d75898b3ea52ea7c15a",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/temporal.py",
+          "sha256": "c9d0e39a751148f6a8ee0f22efd00ac555d2a2e92d4e3142634c4dde861de136",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/train_temporal.py",
+          "sha256": "09de9c0dfd69bae31e2c2ddbff35fc6dee714e7c8188e8f73f25aaea1f85f9cf",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling46/encoder46.py",
+          "sha256": "eed8bca191a3f46c22ed6180fd95edd7d48cf17847ae4b914e9ef6f813dd967f",
+          "evidence": "file_reference"
+        }
+      ]
+    },
+    {
+      "graph": "app/ppsv3-tables/static_cpu/ling46/round2/residual.onnx",
+      "graph_sha256": "aa423a0b09f15afb8aaee49d3ad2622a396b7feb81c0850ee35a4623f300ddcc",
+      "initializers": 48,
+      "inputs": [
+        {
+          "name": "ink",
+          "dtype": "tensor(float)",
+          "shape": [
+            "B",
+            1,
+            48,
+            "W"
+          ]
+        },
+        {
+          "name": "h",
+          "dtype": "tensor(float)",
+          "shape": [
+            "B",
+            "T",
+            120
+          ]
+        },
+        {
+          "name": "ln",
+          "dtype": "tensor(float)",
+          "shape": [
+            "B",
+            "T",
+            55
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "y42",
+          "dtype": "tensor(float)",
+          "shape": [
+            "B",
+            "T",
+            17
+          ]
+        }
+      ],
+      "purpose": "残差纠错",
+      "source_kind": "training_checkpoint",
+      "source": "output/ling46/round2/residual.pdparams",
+      "source_sha256": "ee9323654525ea732437076e65db66b710db873fb30c9b1263a29d2376492992",
+      "metadata_field": "source_sha256",
+      "checkpoint_buffers": 40,
+      "identical_raw_buffers": 40,
+      "source_references": [
+        {
+          "path": "ppsv3-tables/ling46/fit46.py",
+          "sha256": "54ea1f76d43bb3e0d49746bff3c48cb7705bbc4acc9186ec1862c5985913631e",
+          "evidence": "file_reference"
+        },
+        {
+          "path": "ppsv3-tables/ling46/export46.py",
+          "sha256": "b66035448b280fc82a0810144aa417cd54da3c70829981b2a90e00ddc3bb634a",
+          "evidence": "file_reference"
+        }
+      ]
+    },
+    {
+      "graph": "app/ppsv3-tables/static_cpu/ling49/stair49.onnx",
+      "graph_sha256": "c1d3aa9e5aba74e4f62fbd9f559867b5b3f68c7b053d5310d89db2939cb604d9",
+      "initializers": 426,
+      "inputs": [
+        {
+          "name": "v337",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            3,
+            48,
+            null
+          ]
+        },
+        {
+          "name": "full23",
+          "dtype": "tensor(int64)",
+          "shape": [
+            null
+          ]
+        },
+        {
+          "name": "next23",
+          "dtype": "tensor(int64)",
+          "shape": [
+            null
+          ]
+        },
+        {
+          "name": "full76",
+          "dtype": "tensor(int64)",
+          "shape": [
+            null
+          ]
+        },
+        {
+          "name": "next76",
+          "dtype": "tensor(int64)",
+          "shape": [
+            null
+          ]
+        },
+        {
+          "name": "full144",
+          "dtype": "tensor(int64)",
+          "shape": [
+            null
+          ]
+        },
+        {
+          "name": "next144",
+          "dtype": "tensor(int64)",
+          "shape": [
+            null
+          ]
+        },
+        {
+          "name": "full185",
+          "dtype": "tensor(int64)",
+          "shape": [
+            null
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ling20.Div323",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            null,
+            120
+          ]
+        },
+        {
+          "name": "small46",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            null,
+            55
+          ]
+        },
+        {
+          "name": "other_id",
+          "dtype": "tensor(int64)",
+          "shape": [
+            null,
+            null
+          ]
+        },
+        {
+          "name": "other_prob",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            null
+          ]
+        }
+      ],
+      "epoch": 4,
+      "purpose": "按宽度调度的特征图",
+      "source_kind": "training_checkpoint",
+      "source": "app/ppsv3-tables/models/cheese-ocr-V1/cheese-ocr-V1.pdparams",
+      "source_sha256": "af1f6f8ee84ddd08d20767b9d5e1a95d5498f2681bb516edd46d7078bfecf449",
+      "metadata_field": "weights_sha256",
+      "checkpoint_buffers": 342,
+      "identical_raw_buffers": 342,
+      "source_references": [
+        {
+          "path": "ppsv3-tables/ling20/v2/contract.py",
+          "sha256": "d2e38a3c306ccb8d88ce932040a260a7aa4e967463bdb3e42519592f741981ef",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/prepare_v2.py",
+          "sha256": "55db58586709a2f7c92d0077cde571bbc77b1cbcc018ded8f371f430a676031d",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/bench.py",
+          "sha256": "2696af5cd292571a980f5a7f04172d09ac4eb3dd94581acbedd694d6b39c12a1",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/fit.py",
+          "sha256": "af543bfb70b562476009863160c3dbb6b6958f5ef3dd0d75898b3ea52ea7c15a",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/temporal.py",
+          "sha256": "c9d0e39a751148f6a8ee0f22efd00ac555d2a2e92d4e3142634c4dde861de136",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/train_temporal.py",
+          "sha256": "09de9c0dfd69bae31e2c2ddbff35fc6dee714e7c8188e8f73f25aaea1f85f9cf",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling46/encoder46.py",
+          "sha256": "eed8bca191a3f46c22ed6180fd95edd7d48cf17847ae4b914e9ef6f813dd967f",
+          "evidence": "file_reference"
+        },
+        {
+          "path": "ppsv3-tables/ling49/stages49.py",
+          "sha256": "5e814172cdb0b6f3341c05dd45a1783ac3a337eef499ea1ceb246802790759fa",
+          "evidence": "file_reference"
+        }
+      ]
+    },
+    {
+      "graph": "app/ppsv3-tables/static_cpu/ling49/symbol.onnx",
+      "graph_sha256": "7593aeb36608ea6f9f540ba0863127c2500bd07cb4ffedefc381d37e918c55d7",
+      "initializers": 28,
+      "inputs": [
+        {
+          "name": "img",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            2,
+            32,
+            32
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "feat19",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            2
+          ]
+        }
+      ],
+      "purpose": "符号复核",
+      "source_kind": "training_checkpoint",
+      "source": "output/ling47/symbol/symbol.pdparams",
+      "source_sha256": "d650929ee9e9a920805675846ec501ffbb916d4a6a305100eae0a20fbbf8f3c3",
+      "metadata_field": "source_sha256",
+      "checkpoint_buffers": 27,
+      "identical_raw_buffers": 27,
+      "source_references": [
+        {
+          "path": "ppsv3-tables/ling47/fit47.py",
+          "sha256": "eebc6dd381477435d889df7f53edd704c6b772afc7a3738b8eb63f5afa35d7b3",
+          "evidence": "file_reference"
+        },
+        {
+          "path": "ppsv3-tables/ling47/export47.py",
+          "sha256": "8ce7256e4e66c7dee780ea888a7ae36b7c717d460c6ef61b4b3df57721dfdf34",
+          "evidence": "file_reference"
+        }
+      ]
+    },
+    {
+      "graph": "app/ppsv3-tables/static_cpu/rec.onnx",
+      "graph_sha256": "02820d5e251d5ac7de9b8767396f32b8c29f4538e25a3fca39a64c36bc46443e",
+      "initializers": 424,
+      "inputs": [
+        {
+          "name": "v337",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            3,
+            48,
+            null
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ling20.ArgMax343",
+          "dtype": "tensor(int64)",
+          "shape": [
+            null,
+            null
+          ]
+        },
+        {
+          "name": "confidence",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            null
+          ]
+        }
+      ],
+      "epoch": 4,
+      "purpose": "基座导出图（启动校验，不重复建会话）",
+      "source_kind": "training_checkpoint",
+      "source": "app/ppsv3-tables/models/cheese-ocr-V1/cheese-ocr-V1.pdparams",
+      "source_sha256": "af1f6f8ee84ddd08d20767b9d5e1a95d5498f2681bb516edd46d7078bfecf449",
+      "metadata_field": "weights_sha256",
+      "checkpoint_buffers": 342,
+      "identical_raw_buffers": 342,
+      "source_references": [
+        {
+          "path": "ppsv3-tables/ling20/v2/contract.py",
+          "sha256": "d2e38a3c306ccb8d88ce932040a260a7aa4e967463bdb3e42519592f741981ef",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/prepare_v2.py",
+          "sha256": "55db58586709a2f7c92d0077cde571bbc77b1cbcc018ded8f371f430a676031d",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/bench.py",
+          "sha256": "2696af5cd292571a980f5a7f04172d09ac4eb3dd94581acbedd694d6b39c12a1",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/fit.py",
+          "sha256": "af543bfb70b562476009863160c3dbb6b6958f5ef3dd0d75898b3ea52ea7c15a",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/temporal.py",
+          "sha256": "c9d0e39a751148f6a8ee0f22efd00ac555d2a2e92d4e3142634c4dde861de136",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/train_temporal.py",
+          "sha256": "09de9c0dfd69bae31e2c2ddbff35fc6dee714e7c8188e8f73f25aaea1f85f9cf",
+          "evidence": "file_and_record"
+        }
+      ]
+    },
+    {
+      "graph": "gpu-runtime/base-top.onnx",
+      "graph_sha256": "970f18c5213078fe449659c2179fa2d7d8046c065cfc3dc4a781bb67f803dad8",
+      "initializers": 427,
+      "inputs": [
+        {
+          "name": "v337",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            3,
+            48,
+            null
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ling20.Div323",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            null,
+            120
+          ]
+        },
+        {
+          "name": "small46",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            null,
+            55
+          ]
+        },
+        {
+          "name": "other_id",
+          "dtype": "tensor(int64)",
+          "shape": [
+            null,
+            null
+          ]
+        },
+        {
+          "name": "other_prob",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            null
+          ]
+        }
+      ],
+      "epoch": 4,
+      "purpose": "GPU 基座调度图",
+      "source_kind": "training_checkpoint",
+      "source": "app/ppsv3-tables/models/cheese-ocr-V1/cheese-ocr-V1.pdparams",
+      "source_sha256": "af1f6f8ee84ddd08d20767b9d5e1a95d5498f2681bb516edd46d7078bfecf449",
+      "metadata_field": "weights_sha256",
+      "checkpoint_buffers": 342,
+      "identical_raw_buffers": 342,
+      "source_references": [
+        {
+          "path": "ppsv3-tables/ling20/v2/contract.py",
+          "sha256": "d2e38a3c306ccb8d88ce932040a260a7aa4e967463bdb3e42519592f741981ef",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/prepare_v2.py",
+          "sha256": "55db58586709a2f7c92d0077cde571bbc77b1cbcc018ded8f371f430a676031d",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/bench.py",
+          "sha256": "2696af5cd292571a980f5a7f04172d09ac4eb3dd94581acbedd694d6b39c12a1",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/fit.py",
+          "sha256": "af543bfb70b562476009863160c3dbb6b6958f5ef3dd0d75898b3ea52ea7c15a",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/temporal.py",
+          "sha256": "c9d0e39a751148f6a8ee0f22efd00ac555d2a2e92d4e3142634c4dde861de136",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/train_temporal.py",
+          "sha256": "09de9c0dfd69bae31e2c2ddbff35fc6dee714e7c8188e8f73f25aaea1f85f9cf",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling46/encoder46.py",
+          "sha256": "eed8bca191a3f46c22ed6180fd95edd7d48cf17847ae4b914e9ef6f813dd967f",
+          "evidence": "file_reference"
+        }
+      ]
+    },
+    {
+      "graph": "gpu-runtime/stair-top.onnx",
+      "graph_sha256": "b85196d3b13bcd8541724036f038e0b6fb64bf95e42c6ade13c88a5618e61031",
+      "initializers": 427,
+      "inputs": [
+        {
+          "name": "v337",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            3,
+            48,
+            null
+          ]
+        },
+        {
+          "name": "full23",
+          "dtype": "tensor(int64)",
+          "shape": [
+            null
+          ]
+        },
+        {
+          "name": "next23",
+          "dtype": "tensor(int64)",
+          "shape": [
+            null
+          ]
+        },
+        {
+          "name": "full76",
+          "dtype": "tensor(int64)",
+          "shape": [
+            null
+          ]
+        },
+        {
+          "name": "next76",
+          "dtype": "tensor(int64)",
+          "shape": [
+            null
+          ]
+        },
+        {
+          "name": "full144",
+          "dtype": "tensor(int64)",
+          "shape": [
+            null
+          ]
+        },
+        {
+          "name": "next144",
+          "dtype": "tensor(int64)",
+          "shape": [
+            null
+          ]
+        },
+        {
+          "name": "full185",
+          "dtype": "tensor(int64)",
+          "shape": [
+            null
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ling20.Div323",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            null,
+            120
+          ]
+        },
+        {
+          "name": "small46",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            null,
+            55
+          ]
+        },
+        {
+          "name": "other_id",
+          "dtype": "tensor(int64)",
+          "shape": [
+            null,
+            null
+          ]
+        },
+        {
+          "name": "other_prob",
+          "dtype": "tensor(float)",
+          "shape": [
+            null,
+            null
+          ]
+        }
+      ],
+      "epoch": 4,
+      "purpose": "GPU 宽度调度图",
+      "source_kind": "training_checkpoint",
+      "source": "app/ppsv3-tables/models/cheese-ocr-V1/cheese-ocr-V1.pdparams",
+      "source_sha256": "af1f6f8ee84ddd08d20767b9d5e1a95d5498f2681bb516edd46d7078bfecf449",
+      "metadata_field": "weights_sha256",
+      "checkpoint_buffers": 342,
+      "identical_raw_buffers": 342,
+      "source_references": [
+        {
+          "path": "ppsv3-tables/ling20/v2/contract.py",
+          "sha256": "d2e38a3c306ccb8d88ce932040a260a7aa4e967463bdb3e42519592f741981ef",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/prepare_v2.py",
+          "sha256": "55db58586709a2f7c92d0077cde571bbc77b1cbcc018ded8f371f430a676031d",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/bench.py",
+          "sha256": "2696af5cd292571a980f5a7f04172d09ac4eb3dd94581acbedd694d6b39c12a1",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/fit.py",
+          "sha256": "af543bfb70b562476009863160c3dbb6b6958f5ef3dd0d75898b3ea52ea7c15a",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/temporal.py",
+          "sha256": "c9d0e39a751148f6a8ee0f22efd00ac555d2a2e92d4e3142634c4dde861de136",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling20/v2/train_temporal.py",
+          "sha256": "09de9c0dfd69bae31e2c2ddbff35fc6dee714e7c8188e8f73f25aaea1f85f9cf",
+          "evidence": "file_and_record"
+        },
+        {
+          "path": "ppsv3-tables/ling46/encoder46.py",
+          "sha256": "eed8bca191a3f46c22ed6180fd95edd7d48cf17847ae4b914e9ef6f813dd967f",
+          "evidence": "file_reference"
+        },
+        {
+          "path": "ppsv3-tables/ling49/stages49.py",
+          "sha256": "5e814172cdb0b6f3341c05dd45a1783ac3a337eef499ea1ceb246802790759fa",
+          "evidence": "file_reference"
+        }
+      ]
+    }
+  ],
+  "fitted_assets": [
+    {
+      "path": "app/ppsv3-tables/ling51/speck53.npz",
+      "sha256": "082f2a0a587201d0163015b512a67cd4caded0a8da264b0e991cb95915fde6ac",
+      "purpose": "噪点分类树",
+      "arrays": {
+        "trees": {
+          "shape": [
+            48
+          ],
+          "dtype": "int32"
+        },
+        "nodes": {
+          "shape": [
+            237652,
+            5
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "app/ppsv3-tables/ling51/forest54b.npz",
+      "sha256": "cc81044a0ddca9894ab9a43b426dd0bf0035e8ca68d6c8d4e519cce0c69f9ccd",
+      "purpose": "抗污复核树",
+      "arrays": {
+        "trees": {
+          "shape": [
+            56
+          ],
+          "dtype": "int32"
+        },
+        "nodes": {
+          "shape": [
+            755610,
+            5
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "app/ppsv3-tables/visual59/square59.npz",
+      "sha256": "c468531ecb0ff1eee837c54457c0e61551180b62b8eaa4be58abc6949bf44ca4",
+      "purpose": "方形区域分类树",
+      "arrays": {
+        "root": {
+          "shape": [
+            80
+          ],
+          "dtype": "int32"
+        },
+        "left": {
+          "shape": [
+            58990
+          ],
+          "dtype": "int32"
+        },
+        "right": {
+          "shape": [
+            58990
+          ],
+          "dtype": "int32"
+        },
+        "feature": {
+          "shape": [
+            58990
+          ],
+          "dtype": "int16"
+        },
+        "cut": {
+          "shape": [
+            58990
+          ],
+          "dtype": "float64"
+        },
+        "value": {
+          "shape": [
+            58990
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "app/ppsv3-tables/visual59/print/square59.npz",
+      "sha256": "94117b547d2524e82448f8f5081548f25de593fa67273615fc72219457881d4d",
+      "purpose": "印刷区域分类树",
+      "arrays": {
+        "root": {
+          "shape": [
+            80
+          ],
+          "dtype": "int32"
+        },
+        "left": {
+          "shape": [
+            76036
+          ],
+          "dtype": "int32"
+        },
+        "right": {
+          "shape": [
+            76036
+          ],
+          "dtype": "int32"
+        },
+        "feature": {
+          "shape": [
+            76036
+          ],
+          "dtype": "int16"
+        },
+        "cut": {
+          "shape": [
+            76036
+          ],
+          "dtype": "float64"
+        },
+        "value": {
+          "shape": [
+            76036
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "overlay/asp67.npz",
+      "sha256": "27ba02ae71665ec592ecc12489ca406b32b1797188fe27d85638c279ff9fca22",
+      "purpose": "送气符号复核树",
+      "arrays": {
+        "root": {
+          "shape": [
+            64
+          ],
+          "dtype": "int32"
+        },
+        "feature": {
+          "shape": [
+            65718
+          ],
+          "dtype": "int16"
+        },
+        "threshold": {
+          "shape": [
+            65718
+          ],
+          "dtype": "float64"
+        },
+        "left": {
+          "shape": [
+            65718
+          ],
+          "dtype": "int32"
+        },
+        "right": {
+          "shape": [
+            65718
+          ],
+          "dtype": "int32"
+        },
+        "prob": {
+          "shape": [
+            65718
+          ],
+          "dtype": "float32"
+        }
+      }
+    },
+    {
+      "path": "overlay/star67.npz",
+      "sha256": "12f71588e26dc0f4700ee0623f59b69a3e93402bc172e3cf52fa0c323c22c181",
+      "purpose": "星号复核网络",
+      "arrays": {
+        "w0": {
+          "shape": [
+            384,
+            96
+          ],
+          "dtype": "float32"
+        },
+        "b0": {
+          "shape": [
+            96
+          ],
+          "dtype": "float32"
+        },
+        "w1": {
+          "shape": [
+            96,
+            48
+          ],
+          "dtype": "float32"
+        },
+        "b1": {
+          "shape": [
+            48
+          ],
+          "dtype": "float32"
+        },
+        "w2": {
+          "shape": [
+            48,
+            1
+          ],
+          "dtype": "float32"
+        },
+        "b2": {
+          "shape": [
+            1
+          ],
+          "dtype": "float32"
+        }
+      }
+    },
+    {
+      "path": "overlay/tail67.npz",
+      "sha256": "699b0167246521904fd50806fb6180d4a187bb7945e7587840f33673a6f28047",
+      "purpose": "末尾调值复核网络",
+      "arrays": {
+        "w0": {
+          "shape": [
+            10,
+            1,
+            3,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "b0": {
+          "shape": [
+            10
+          ],
+          "dtype": "float32"
+        },
+        "w1": {
+          "shape": [
+            16,
+            10,
+            3,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "b1": {
+          "shape": [
+            16
+          ],
+          "dtype": "float32"
+        },
+        "w2": {
+          "shape": [
+            24,
+            16,
+            3,
+            3
+          ],
+          "dtype": "float32"
+        },
+        "b2": {
+          "shape": [
+            24
+          ],
+          "dtype": "float32"
+        },
+        "w3": {
+          "shape": [
+            88,
+            241
+          ],
+          "dtype": "float32"
+        },
+        "b3": {
+          "shape": [
+            88
+          ],
+          "dtype": "float32"
+        },
+        "w4": {
+          "shape": [
+            21,
+            88
+          ],
+          "dtype": "float32"
+        },
+        "b4": {
+          "shape": [
+            21
+          ],
+          "dtype": "float32"
+        }
+      }
+    },
+    {
+      "path": "overlay/pinyin67.npz",
+      "sha256": "e492dec23235ae73817dcdaa05abd407865b2fd35b04f3c0676c0dc78e5859dc",
+      "purpose": "拼音附标特征库",
+      "arrays": {
+        "features": {
+          "shape": [
+            8968,
+            144
+          ],
+          "dtype": "float16"
+        },
+        "classes": {
+          "shape": [
+            8968
+          ],
+          "dtype": "uint8"
+        }
+      }
+    }
+  ],
+  "missing_training_checkpoints": [
+    "output/ling21/weights/han.pdparams",
+    "output/ling21/weights/local/best1.pdparams",
+    "output/ling21/weights/phon.pdparams",
+    "output/ling22/boundary.pdparams",
+    "output/ling22b/side.pdparams",
+    "output/ling23/shape.pdparams",
+    "output/ling24/apex.pdparams",
+    "output/ling25/margin.pdparams",
+    "output/ling36/phon.pdparams",
+    "output/ling40/phon.pdparams"
+  ],
+  "shared_initializer_count": 426,
+  "gpu_extra_constant": "one69",
+  "base_dictionary_classes": 19650,
+  "extended_alphabet_classes": 20901,
+  "bundle": "inference",
+  "included_files": [
+    "app/engine/models/cls/inference.yml",
+    "app/engine/models/det/inference.yml",
+    "app/ppsv3-tables/ling51/forest54b.npz",
+    "app/ppsv3-tables/ling51/speck53.npz",
+    "app/ppsv3-tables/models/cheese-ocr-V1/dict.txt",
+    "app/ppsv3-tables/models/cheese-ocr-V1/model.json",
+    "app/ppsv3-tables/static_cpu/assets.json",
+    "app/ppsv3-tables/static_cpu/cls.onnx",
+    "app/ppsv3-tables/static_cpu/det.onnx",
+    "app/ppsv3-tables/static_cpu/ling45/alphabet.json",
+    "app/ppsv3-tables/static_cpu/ling45/apex.onnx",
+    "app/ppsv3-tables/static_cpu/ling45/boundary.onnx",
+    "app/ppsv3-tables/static_cpu/ling45/cell.onnx",
+    "app/ppsv3-tables/static_cpu/ling45/han.onnx",
+    "app/ppsv3-tables/static_cpu/ling45/index.onnx",
+    "app/ppsv3-tables/static_cpu/ling45/local.onnx",
+    "app/ppsv3-tables/static_cpu/ling45/margin.onnx",
+    "app/ppsv3-tables/static_cpu/ling45/phon21.onnx",
+    "app/ppsv3-tables/static_cpu/ling45/phon36.onnx",
+    "app/ppsv3-tables/static_cpu/ling45/phon40.onnx",
+    "app/ppsv3-tables/static_cpu/ling45/phon44.onnx",
+    "app/ppsv3-tables/static_cpu/ling45/rules.json",
+    "app/ppsv3-tables/static_cpu/ling45/shape.onnx",
+    "app/ppsv3-tables/static_cpu/ling45/side.onnx",
+    "app/ppsv3-tables/static_cpu/ling46/detail/cpu.json",
+    "app/ppsv3-tables/static_cpu/ling46/detail/detail.onnx",
+    "app/ppsv3-tables/static_cpu/ling46/encoder46.json",
+    "app/ppsv3-tables/static_cpu/ling46/encoder46.onnx",
+    "app/ppsv3-tables/static_cpu/ling46/round2/cpu.json",
+    "app/ppsv3-tables/static_cpu/ling46/round2/model.json",
+    "app/ppsv3-tables/static_cpu/ling46/round2/residual.onnx",
+    "app/ppsv3-tables/static_cpu/ling49/cpu.json",
+    "app/ppsv3-tables/static_cpu/ling49/stair49.onnx",
+    "app/ppsv3-tables/static_cpu/ling49/symbol.onnx",
+    "app/ppsv3-tables/static_cpu/rec.onnx",
+    "app/ppsv3-tables/visual59/print/square59.npz",
+    "app/ppsv3-tables/visual59/square59.npz",
+    "gpu-runtime/base-top.onnx",
+    "gpu-runtime/stair-top.onnx",
+    "licenses/LICENSE-PaddleOCR.txt",
+    "licenses/LICENSE-UNICODE.txt",
+    "licenses/LICENSE-cheese-ocr-V1-Apache-2.0.txt",
+    "licenses/LICENSE-upstream.txt",
+    "overlay/asp67.npz",
+    "overlay/pinyin67.npz",
+    "overlay/star67.npz",
+    "overlay/tail67.npz"
+  ]
+}
