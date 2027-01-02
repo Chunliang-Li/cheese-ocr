@@ -1,6 +1,6 @@
 # cheese-ocr v1.2.0 · Windows x64 GPU
 
-> 本文对应工作台 v1.2.0。[最新正式版](https://github.com/Chunliang-Li/cheese-ocr/releases/latest)如未列出本版，请先使用已发布的完整包。
+> v1.2.0 两卷都要下载：[第 1 卷 .001](https://github.com/Chunliang-Li/cheese-ocr/releases/download/v1.2.0/cheese-ocr-v1.2.0-Windows-x64-GPU.7z.001)、[第 2 卷 .002](https://github.com/Chunliang-Li/cheese-ocr/releases/download/v1.2.0/cheese-ocr-v1.2.0-Windows-x64-GPU.7z.002)（合计约 1.91 GB） · [SHA-256 校验表](https://github.com/Chunliang-Li/cheese-ocr/releases/download/v1.2.0/SHA256SUMS.txt)
 
 下载 GPU 的 `.7z.001`、`.7z.002` 两卷，放入同一文件夹，用 7-Zip 打开 `.001` 解压。NVIDIA GPU 版包含 CPU 路径和 `gpu-runtime`。请保留完整目录；需要兼容 CUDA 12 的 NVIDIA 显卡与驱动。首次加载会校验运行库。默认自动选择时，16 万像素以内的单张 PNG、JPEG、BMP 走 CPU；其他任务可用显卡，显卡失效时切回 CPU。请看任务结束后的实际设备提示。
 

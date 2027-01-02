@@ -2,7 +2,7 @@
 
 **首次升级需要完整包，不要只换 EXE 或前端。** CPU 和 GPU 完整包都已包含 CheeseOCR v1.1，无需另外下载模型。
 
-> 先看[主仓正式发布页](https://github.com/Chunliang-Li/cheese-ocr/releases/latest)。如果尚未列出 v1.2.0 的完整包，请继续使用当前版本。v1.1.0 的「检测更新」只提示版本，不会自行下载或安装；没有可用更新时，显示「暂无单独发布的适用组件。」
+> [v1.2.0 正式版](https://github.com/Chunliang-Li/cheese-ocr/releases/tag/v1.2.0)已可手动下载。v1.1.0 的「检测更新」只提示版本，不会自行下载或安装；如果看到「暂无单独发布的适用组件」，请按下面的步骤安装完整包。
 
 ## 手动安装
 

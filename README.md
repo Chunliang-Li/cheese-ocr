@@ -4,17 +4,19 @@
 
 [**下载最新正式版**](https://github.com/Chunliang-Li/cheese-ocr/releases/latest) · [九项更新与配图](#本次更新) · [5 万张图的识别结果](#模型实测) · [AI贡献与声明](#ai贡献与声明) · [反馈问题](https://github.com/Chunliang-Li/cheese-ocr/issues)
 
-> 主分支是 **cheese-ocr 工作台 v1.2.0** 的源码，配套 **CheeseOCR v1.1** 模型。源码进度可能早于正式版。如果发布页仍显示 v1.1.0，说明 v1.2.0 安装包尚未公开。
+> **cheese-ocr 工作台 v1.2.0** · **CheeseOCR v1.1 模型** · [正式发布说明](https://github.com/Chunliang-Li/cheese-ocr/releases/tag/v1.2.0)
 
 ## 下载与使用
 
-在[正式发布页](https://github.com/Chunliang-Li/cheese-ocr/releases/latest)的 **Assets** 中选择完整包，已内置识别模型，无需另下权重。不要把 `Source code` 当作安装包。
+完整包内置模型，无需另下权重。Windows 用户不确定选哪一版时，建议选 CPU 版。
 
-| 你的电脑 | 选择与安装 |
-|:---|:---|
-| [Windows x64 · CPU](docs/CPU.md) | 不确定选哪个就用 CPU 版。把以 `Windows-x64-CPU.zip` 结尾的完整包解压到新文件夹，运行 `cheese-ocr.exe`。 |
-| [Windows x64 · NVIDIA GPU](docs/GPU.md) | 需要兼容 CUDA 12 的显卡和驱动。下载 GPU 包的 `.7z.001` 和 `.7z.002` 两卷，放在同一文件夹，用 7-Zip 打开 `.001` 解压。 |
-| [Apple 芯片 Mac](macOS/Source/Resources/使用说明.txt) | 选以 `macOS-arm64.zip` 结尾的应用包，用访达解压后将整个应用拖入“应用程序”。v1.2.0 要求 macOS 15 或更高版本。 |
+| 平台与使用说明 | v1.2.0 完整包 | 安装方法 |
+|:---|:---|:---|
+| [Windows x64 · CPU](docs/CPU.md) | [下载 CPU 版](https://github.com/Chunliang-Li/cheese-ocr/releases/download/v1.2.0/cheese-ocr-v1.2.0-Windows-x64-CPU.zip)（467 MB） | 解压到新文件夹，运行 `cheese-ocr.exe`。 |
+| [Windows x64 · NVIDIA GPU](docs/GPU.md) | [第 1 卷 .001](https://github.com/Chunliang-Li/cheese-ocr/releases/download/v1.2.0/cheese-ocr-v1.2.0-Windows-x64-GPU.7z.001)、[第 2 卷 .002](https://github.com/Chunliang-Li/cheese-ocr/releases/download/v1.2.0/cheese-ocr-v1.2.0-Windows-x64-GPU.7z.002)（合计 1.91 GB） | 需要兼容 CUDA 12 的显卡和驱动。两卷放在一起，用 7-Zip 打开 `.001` 解压。 |
+| [Apple 芯片 Mac](macOS/Source/Resources/使用说明.txt) | [下载 Mac 应用](https://github.com/Chunliang-Li/cheese-ocr/releases/download/v1.2.0/cheese-ocr-v1.2.0-macOS-arm64.zip)（258 MB） | 需要 macOS 15 或更高版本。用访达解压，将整个应用拖入“应用程序”。 |
+
+[Windows 离线图文教程](https://github.com/Chunliang-Li/cheese-ocr/releases/download/v1.2.0/Windows-Offline-Guide.html) · [SHA-256 校验表](https://github.com/Chunliang-Li/cheese-ocr/releases/download/v1.2.0/SHA256SUMS.txt) · [Windows 对应源码](https://github.com/Chunliang-Li/cheese-ocr/releases/download/v1.2.0/cheese-ocr-v1.2.0-Windows-x64-source.zip) · [Mac 对应源码](https://github.com/Chunliang-Li/cheese-ocr/releases/download/v1.2.0/cheese-ocr-v1.2.0-macOS-arm64-source.zip)
 
 **从 v1.1.0 升级？** 首次升级需要完整包。请先保存校订稿，退出程序并保留旧目录；设置、识别记录和校订稿不会自动迁移。[Windows 升级指南](docs/Windows-v1.1.0-to-v1.2.0.md)
 

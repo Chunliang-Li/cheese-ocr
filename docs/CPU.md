@@ -1,6 +1,6 @@
 # cheese-ocr v1.2.0 · Windows x64 CPU
 
-> 本文对应工作台 v1.2.0。[最新正式版](https://github.com/Chunliang-Li/cheese-ocr/releases/latest)如未列出本版，请先使用已发布的完整包。
+> [下载 CPU 版](https://github.com/Chunliang-Li/cheese-ocr/releases/download/v1.2.0/cheese-ocr-v1.2.0-Windows-x64-CPU.zip)（v1.2.0，约 467 MB） · [Windows 离线图文教程](https://github.com/Chunliang-Li/cheese-ocr/releases/download/v1.2.0/Windows-Offline-Guide.html) · [SHA-256 校验表](https://github.com/Chunliang-Li/cheese-ocr/releases/download/v1.2.0/SHA256SUMS.txt)
 
 选择名称以 `Windows-x64-CPU.zip` 结尾的完整包。无需 NVIDIA 显卡，也无需安装 Python 或另配推理库。
 
