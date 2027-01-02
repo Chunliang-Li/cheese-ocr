@@ -16,8 +16,8 @@
 
 Windows v1.1.0 自有桌面前端采用[软件免费分发许可 1.0](LICENSE-v1.1.0-Windows.txt)。可以商用、收费处理文件和免费分享，不能依此许可收费分发软件本身。原有引擎、文档组件和第三方代码保留各自许可；独立识别模型中作者有权授权的部分沿用 Apache-2.0。
 
-- 本版 Windows 应用对应源码和编译步骤：同一发布位置的 `cheese-ocr-v1.1.0-Windows-x64-source.zip`。原版引擎来源：[v1.0.0 提交](https://github.com/Chunliang-Li/cheese-ocr/tree/7a47ec621d632616e1328b18432846aa7fdf53cb)。前端许可见 [LICENSE](LICENSE-v1.1.0-Windows.txt)，引擎与文档组件适用的 AGPL 全文见 [LICENSE-engine-AGPL-3.0.txt](LICENSE-engine-AGPL-3.0.txt)，本次修改见 [许可与变更说明](许可与变更说明.md)。
-- 独立的 `cheese-ocr-V1` 模型目录、模型识别权重及其调用示例（含 `load_weights.py`）中作者有权授权的部分：[Apache-2.0 全文](https://github.com/Chunliang-Li/cheese-ocr/blob/v1.0.0/cheese-ocr-V1/LICENSE)。相同识别权重及其导出图不因在桌面包中另存一份而改变许可。模型许可不覆盖页面检测、方向、版面和表格等上游模型，也不把整个桌面程序改为 Apache 许可。
+- Windows v1.1.0 对应源码和编译步骤见同版发布页的 `cheese-ocr-v1.1.0-Windows-x64-source.zip`。引擎来源：[原始提交](https://github.com/Chunliang-Li/cheese-ocr/tree/7a47ec621d632616e1328b18432846aa7fdf53cb)。前端许可见 [LICENSE](LICENSE-v1.1.0-Windows.txt)，引擎与文档组件适用的 AGPL 全文见 [LICENSE-engine-AGPL-3.0.txt](LICENSE-engine-AGPL-3.0.txt)，本次修改见 [许可与变更说明](许可与变更说明.md)。
+- 独立的 `cheese-ocr-V1` 模型目录、模型识别权重及其调用示例（含 `load_weights.py`）中作者有权授权的部分：[Apache-2.0 全文](LICENSE-model-Apache-2.0.txt)。相同识别权重及其导出图不因在桌面包中另存一份而改变许可。模型许可不覆盖页面检测、方向、版面和表格等上游模型，也不把整个桌面程序改为 Apache 许可。
 - 模型及软件按现状提供，不承诺特定文献、字形、硬件上的正确率或可用性。作者对自身作品的授权不延及训练图、书籍、标注和其他受第三方权利约束的材料。本仓库和 Release 不含项目训练数据集。
 
 ## 文档扩展：PyMuPDF 与 MuPDF

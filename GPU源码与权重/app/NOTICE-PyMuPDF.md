@@ -8,6 +8,6 @@
 - SHA-256：`ebd244918798502d7b4504c90410d1711a4d7675a32584ca30f1bab419ecbffe`。
 - 原始许可声明保留于 `pymupdf-1.28.2.dist-info/COPYING` 与 `METADATA`：**Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License**。
 
-本次公开版采用 GNU AGPL 第 3 版，不含商业授权。随程序提供许可全文。[本版本完整应用源码](https://github.com/Chunliang-Li/cheese-ocr/archive/refs/tags/v1.0.0.zip)、[PyMuPDF 1.28.2 对应源码](https://files.pythonhosted.org/packages/a3/fb/b6761fa2d5266f2cdb24c3b91f4023070ab7848381417678e7a289a1d52a/pymupdf-1.28.2.tar.gz)和 [MuPDF 对应源码](https://github.com/ArtifexSoftware/mupdf/tree/1.28.2) 可免费获取。
+本次公开版采用 GNU AGPL 第 3 版，不含商业授权。随程序提供许可全文。[Windows 应用源码及构建说明](../README.md)、[PyMuPDF 1.28.2 对应源码](https://files.pythonhosted.org/packages/a3/fb/b6761fa2d5266f2cdb24c3b91f4023070ab7848381417678e7a289a1d52a/pymupdf-1.28.2.tar.gz)和 [MuPDF 对应源码](https://github.com/ArtifexSoftware/mupdf/tree/1.28.2) 可免费获取。
 
-详见[许可、构建信息及第三方来源](https://github.com/Chunliang-Li/cheese-ocr/blob/v1.0.0/THIRD_PARTY.md)。其他组件按各自的许可使用。
+分发时请同时提供对应版本的完整源码。v1.2.0 的源码附件为 `cheese-ocr-v1.2.0-Windows-x64-source.zip`，详见[许可、构建信息及第三方来源](../THIRD_PARTY.md)。其他组件按各自的许可使用。
